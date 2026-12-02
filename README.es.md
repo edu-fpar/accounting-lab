@@ -30,4 +30,6 @@ Cada juego lee sus preguntas en un archivo markdown (un juego × un tema × un n
 
 Sin instalación ni dependencias: abrir `index.html`, o `node tools/serve.js` → http://localhost:8765/.
 
+**Puntos por verificar**: las decisiones contables dudosas están listadas, cada una con una referencia, en [docs/points-a-verifier.md](docs/points-a-verifier.md). Responde citando la referencia (p. ej. `AL-ES-01`) con el hashtag **#AccountingLab**.
+
 Autor: François Parlant — [edu-fpar.github.io](https://edu-fpar.github.io)

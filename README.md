@@ -48,4 +48,6 @@ Aucune installation, aucune dépendance : ouvrir `index.html`, ou `node tools/se
 
 Notes pour les développeurs : [docs/developpeurs.md](docs/developpeurs.md).
 
+**Points à vérifier** : les choix comptables dont nous ne sommes pas sûrs sont listés, avec une référence chacun, dans [docs/points-a-verifier.md](docs/points-a-verifier.md). Réponds en citant la référence (ex. `AL-FOOT-01`) avec le hashtag **#AccountingLab**.
+
 Auteur : François Parlant — [edu-fpar.github.io](https://edu-fpar.github.io)

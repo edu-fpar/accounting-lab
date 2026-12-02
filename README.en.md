@@ -34,4 +34,6 @@ Each game reads its questions from a markdown file (one game × one theme × one
 
 No installation, no dependencies: open `index.html`, or `node tools/serve.js` → http://localhost:8765/. Tools: see the French [README](README.md) and [docs/developpeurs.md](docs/developpeurs.md).
 
+**Points to check**: the accounting choices we are not sure about are listed, each with a reference, in [docs/points-a-verifier.md](docs/points-a-verifier.md). Reply quoting the reference (e.g. `AL-UK-01`) with the hashtag **#AccountingLab**.
+
 Author: François Parlant — [edu-fpar.github.io](https://edu-fpar.github.io)

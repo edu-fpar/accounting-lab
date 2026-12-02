@@ -1,0 +1,69 @@
+# Points à vérifier — appel aux enseignant·es de comptabilité
+
+**FR** · Accounting Lab est un prototype : les contenus ont été écrits avec l'aide d'une IA et adaptés à trois pays. Certains choix comptables méritent l'avis d'un ou d'une spécialiste. Chaque point a une **référence** (`AL-…`) : réponds en la citant, sur Facebook ou ailleurs, avec le hashtag **#AccountingLab** (sans tiret : sur Facebook, un tiret coupe le hashtag).
+
+> Exemple de réponse : « #AccountingLab AL-FOOT-01 : les indemnités de mutation vont en 2… selon le règlement ANC n° … ».
+
+**EN** · Accounting Lab is a prototype: its contents were written with the help of an AI and adapted to three countries. Some accounting choices need a specialist's eye. Each point has a **reference** (`AL-…`): reply quoting it, on Facebook or elsewhere, with the hashtag **#AccountingLab**.
+
+**ES** · Accounting Lab es un prototipo: los contenidos se redactaron con ayuda de una IA y se adaptaron a tres países. Algunas decisiones contables necesitan la mirada de un especialista. Cada punto tiene una **referencia** (`AL-…`): responde citándola, en Facebook u otro sitio, con el hashtag **#AccountingLab**.
+
+Lien direct vers chaque exercice : `https://edu-fpar.github.io/accounting-lab/?lang=<fr|en|es>#<jeu>/<thème>/<niveau>?etape=<n>`.
+Fichier du contenu : `contenus/<langue>/<jeu>/<thème>-n<niveau>.md` (dépôt [edu-fpar/accounting-lab](https://github.com/edu-fpar/accounting-lab)).
+
+Statuts : ❓ à vérifier · 💬 réponse reçue · ✅ confirmé · ✏️ corrigé.
+
+---
+
+## France (PCG) — `AL-FR`
+
+| Réf. | Jeu · contenu | Choix actuel | Question | Statut |
+|---|---|---|---|---|
+| AL-FR-01 | Charge ou immo ? · `swipe/boulangerie` | Le seuil de 500 € HT est présenté comme la règle d'immobilisation. | C'est une tolérance fiscale (BOI), pas une règle du PCG : la formulation est-elle assez claire pour des étudiant·es ? | ❓ |
+| AL-FR-02 | Charge ou immo ? · `swipe/boulangerie` | Frais de notaire sur l'achat du local : « ça dépend » (option charge ou coût d'acquisition). | Option ouverte pour les frais d'acquisition des immobilisations (PCG 213-8) : bien présentée ? | ❓ |
+| AL-FR-03 | Messages client · `messages/boulangerie` | Farine = 601 (matières premières), sodas revendus = 607 (marchandises). | Distinction conforme et bien expliquée pour une boulangerie ? | ❓ |
+| AL-FR-04 | Fin d'exercice · `frise/entreprise` | Charge à payer (facture non parvenue) enregistrée hors TVA. | Faut-il montrer la TVA à régulariser (44586) dès le niveau 1 ? | ❓ |
+
+## Royaume-Uni (FRS 102) — `AL-UK`
+
+| Réf. | Jeu · contenu | Choix actuel | Question | Statut |
+|---|---|---|---|---|
+| AL-UK-01 | Tous les contenus EN | Codes nominaux par défaut de **Sage 50 UK** (0030, 1200, 2200, 2201, 4000, 7100…), cités de mémoire. Comptes sans code par défaut donnés par leur seul intitulé. | Les codes sont-ils justes ? Faut-il plutôt n'utiliser que des intitulés ? | ❓ |
+| AL-UK-02 | Expense or asset? · `swipe/boulangerie` | Le seuil français de 500 € devient la **capitalisation policy** de l'entreprise (£500). | Présentation correcte pour FRS 102 ? | ❓ |
+| AL-UK-03 | Expense or asset? · `swipe/boulangerie` | Les frais de notaire (option française) sont remplacés par les **intérêts d'emprunt pendant la construction** (FRS 102 s.25, option de capitalisation) → « it depends ». | Bon équivalent pédagogique ? | ❓ |
+| AL-UK-04 | Expense or asset? · `swipe/boulangerie` | Remplacement du moteur de la camionnette traité comme un **composant** (capitalisé). | Conforme à FRS 102 s.17 ? | ❓ |
+| AL-UK-05 | Spot the error · `erreur/entreprise` | Cas 1 : la TVA récupérable va dans un seul compte (2201) qu'il s'agisse d'une charge ou d'une immobilisation : seule la ligne de charge est fautive. | Correct ? | ❓ |
+| AL-UK-06 | Spot the error · `erreur/entreprise` | Cas 3 : paie britannique (brut £2,000 ; PAYE £190 ; NI salarié £76 ; net £1,734). | Montants et comptes vraisemblables ? | ❓ |
+| AL-UK-07 | Spot the error · `erreur/entreprise` | Cas 4 : la formation exonérée de TVA devient une **vente de livres à taux zéro** (code T0 au lieu de T1). | Bon équivalent ? | ❓ |
+| AL-UK-08 | Year-end adjustments · `frise/entreprise` | Accrual enregistré **sans TVA** (récupérable seulement à réception de la facture). | Correct ? | ❓ |
+| AL-UK-09 | Client messages · `messages/boulangerie` | La distinction 601/607 n'existant pas, farine = « Purchases – ingredients (cost of sales) » ; canettes pour le personnel = **Staff welfare**. | Imputations vraisemblables pour une petite société ? | ❓ |
+| AL-UK-10 | Client messages · `messages/boulangerie` | Le compte courant d'associé devient le **director's loan account** ; l'acompte reçu = payments received on account. | Correct ? | ❓ |
+
+## Espagne (PGC 2007) — `AL-ES`
+
+| Réf. | Jeu · contenu | Choix actuel | Question | Statut |
+|---|---|---|---|---|
+| AL-ES-01 | ¿Gasto o inmovilizado? · `swipe/boulangerie` | Pas de seuil légal : l'explication repose sur la durée d'utilisation et l'importance relative ; petit outillage = gasto par défaut. | Présentation correcte ? | ❓ |
+| AL-ES-02 | ¿Gasto o inmovilizado? · `swipe/boulangerie` | Les frais de notaire (inclus obligatoirement dans le coût en Espagne) sont remplacés par une **étude de laboratoire** (pain sans gluten) : activer (200) ou non (620) → « depende ». | Bon équivalent ? Conditions d'activation bien rappelées ? | ❓ |
+| AL-ES-03 | ¿Gasto o inmovilizado? · `swipe/boulangerie` | Moteur remplacé = « mayor valor » de l'élément de transport (218) ; licence et site web en 206 ; formation en 649. | Comptes justes ? | ❓ |
+| AL-ES-04 | El error primero · `erreur/entreprise` | Salaire : brut 2000 ; cotisation salariale 130 (476) ; IRPF 240 (4751) ; net 1630 (465). Remise sur facture : compte piège 708. | Correct ? | ❓ |
+| AL-ES-05 | Cierre del ejercicio · `frise/entreprise` | Facture non reçue : 628 / 4109, sans IVA avant la facture. Les intérêts courus d'un placement sont remplacés par un contrat de maintenance facturé en fin de contrat (4309 / 705). | Comptes justes ? Le remplacement s'imposait-il (546 / 547) ? | ❓ |
+| AL-ES-06 | La app del banco · `banque/boulangerie` | Chèque émis remplacé par un **pagaré** ; plein de carburant avec IVA (628 123,97 + 472 26,03). | Vraisemblable ? | ❓ |
+| AL-ES-07 | Balanza, torres, fontanería · `boulangerie` | Les prélèvements de Sonia deviennent des **dividendes**, ce qui suppose une S.L. | Faut-il l'expliciter dans le contenu ? | ❓ |
+
+## Foot (FR) — `AL-FOOT`
+
+| Réf. | Jeu · contenu | Choix actuel | Question | Statut |
+|---|---|---|---|---|
+| AL-FOOT-01 | Charge ou immo ? · `swipe/foot` | Indemnité de transfert d'un joueur en **205**, amortie sur la durée du contrat (3 saisons). | Quel compte selon le règlement ANC propre aux clubs (indemnités de mutation) ? | ❓ |
+| AL-FOOT-02 | Charge ou immo ? · `swipe/foot` | Honoraires d'agent liés au transfert : « ça dépend » (frais d'acquisition : option charge ou immobilisation) ; prolongation de contrat = charge. | L'option s'applique-t-elle aux droits de joueurs ? | ❓ |
+| AL-FOOT-03 | Charge ou immo ? · `swipe/foot` | Indemnité de prêt d'un joueur = charge de la saison (sans compte précis). | Compte et traitement ? | ❓ |
+| AL-FOOT-04 | Charge ou immo ? · `swipe/foot` | Pelouse hybride en 212 alors que le stade est municipal (« bien d'autrui » simplifié). | Faut-il parler d'agencements sur biens d'autrui / de convention avec la commune ? | ❓ |
+| AL-FOOT-05 | Fin d'exercice · `frise/foot` | Solde des droits TV à recevoir : 4181 / 706, hors TVA (c'est dit). | 4181 ou 4687 ? | ❓ |
+| AL-FOOT-06 | Fin d'exercice · `frise/foot` | Prime de qualification à payer : charges sociales seulement mentionnées. | Faut-il les chiffrer ? | ❓ |
+| AL-FOOT-07 | Les tours du bilan · `tours/fff` | Bilans réels FFF 2021-2025 regroupés en postes ; écarts d'arrondi de ±1 k€ corrigés. Lecture « la trésorerie a été placée à long terme » (baisse des disponibilités, hausse des immobilisations financières). | Lecture prudente et juste ? | ❓ |
+| AL-FOOT-08 | Clés de répartition · `cles/foot-feminin` | Les déplacements plus longs de la section féminine sont attribués à la rareté des équipes féminines ; avec une clé « km » appliquée à tout, la section paraît déficitaire à tort. | Hypothèses réalistes pour un club amateur ? | ❓ |
+
+---
+
+*Ajouter un point* : une ligne dans le bon tableau, la référence suivante, statut ❓. *Après une réponse* : passer le statut à 💬, puis ✅ ou ✏️ avec un lien vers la réponse et la modification.
