@@ -38,13 +38,18 @@ const LANGS = ['fr', 'en', 'es'];
    Exécutée dans la page ; aides : wait(ms), click(sel), key(k). Un jeu absent : pas d'écran réponse. */
 const ACTIONS = {
   swipe: `click('[data-a="charge"]'); await wait(900);`,
-  erreur: `click('#app button.choice, #app .opt'); await wait(700);`,
-  cles: `click('#app button.choice, #app .opt'); await wait(700);`,
-  banque: `click('#app button.choice, #app .opt'); await wait(700);`,
-  trio: `click('#app button.choice, #app .opt'); await wait(700);`,
+  erreur: `click('tr.pick[data-i="1"]'); await wait(200); click('#verif'); await wait(700);`,
+  cles: `click('#app button.btn:not(.primary)'); await wait(700);`,
+  banque: `click('#app .fb ~ * button, #app button:not(.btn)'); await wait(700);`,
+  messages: `click('#app .qr'); await wait(2600);`,
+  live: `click('#app .qr'); await wait(2600);`,
+  photofilm: `click('#app .pf-uni'); await wait(900);`,
+  balance: `click('#b-ok'); await wait(900);`,
+  tours: `click('#t3-table'); await wait(900);`,
+  webtoon: `click('#wt-start'); await wait(1200);`,
 };
-/* Écran de départ d'un jeu, si l'accueil du jeu n'est pas le meilleur moment (ex. ?etape=3). */
-const DEPART = { };
+/* Écran de départ d'un jeu, si l'accueil du jeu n'est pas le meilleur moment. */
+const DEPART = { banque: '/boulangerie/1?etape=2' };
 
 const args = process.argv.slice(2);
 const onlyOg = args.includes('og');
@@ -125,7 +130,7 @@ async function main() {
           await open(`?lang=${l}&theme=${theme}#${j}${DEPART[j] || ''}`, size, theme);
           await shoot(base + '-question.png');
           if (ACTIONS[j]) {
-            try { await evaluate(ACTIONS[j]); await sleep(600); await shoot(base + '-reponse.png'); }
+            try { await evaluate(ACTIONS[j] + ` const fb = [...document.querySelectorAll('#app .fb')].pop(); if (fb) fb.scrollIntoView({ block: 'center' });`); await sleep(600); await shoot(base + '-reponse.png'); }
             catch (e) { console.warn(`  (pas d'écran réponse pour ${j} : ${e.message})`); }
           }
         }
