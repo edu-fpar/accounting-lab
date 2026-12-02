@@ -1,17 +1,41 @@
 /* =========================================================
    7. TRIO COMPTA (jeu de type « trois à la suite »)
+   Contenu : contenus/<langue>/trio/*.md — format : docs/format-contenus/trio.md
    ========================================================= */
-const FAM3 = {A:{n:'Actif',doc:'Bilan',col:'#2f6fe0'}, P:{n:'Passif',doc:'Bilan',col:'#8b46d6'},
-              C:{n:'Charges',doc:'Compte de résultat',col:'#e8590c'}, R:{n:'Produits',doc:'Compte de résultat',col:'#12a150'}};
-const T3 = [
- {e:'🚚',l:'Camionnette',f:'A'},{e:'💻',l:'Ordinateur',f:'A'},{e:'📦',l:'Stock de farine',f:'A'},{e:'💳',l:'Argent en banque',f:'A'},{e:'🧾',l:'Clients à encaisser',f:'A'},
- {e:'🏦',l:'Emprunt',f:'P'},{e:'👑',l:'Capital',f:'P'},{e:'📮',l:'Fournisseurs à payer',f:'P'},{e:'🏛️',l:'Impôts dus',f:'P'},{e:'🤝',l:'Salaires dus',f:'P'},
- {e:'💡',l:'Électricité',f:'C'},{e:'🏠',l:'Loyer payé',f:'C'},{e:'👩‍🍳',l:'Salaires',f:'C'},{e:'💸',l:'Intérêts payés',f:'C'},{e:'📣',l:'Publicité',f:'C'},
- {e:'🥖',l:'Ventes de pain',f:'R'},{e:'🎂',l:'Ventes de gâteaux',f:'R'},{e:'💰',l:'Intérêts reçus',f:'R'},{e:'🔑',l:'Loyer reçu',f:'R'},{e:'🎁',l:'Subvention',f:'R'}];
-const N3 = 7, MOVES3 = 25, GOAL3 = 9;
+(function(){
+/* Données lues dans le contenu : familles (nom, document, couleur) et éléments (emoji, libellé, famille) */
+let FAM3 = [], T3 = [], N3 = 7, MOVES3 = 25, GOAL3 = 9, D = {astuce:'', bilan:''};
+/* Préférences gardées d'une partie à l'autre */
+const pref = {easy:false, fast:false};
 let g3 = null, uid3 = 0;
 const rnd3 = () => ({it:Math.floor(Math.random()*T3.length), id:++uid3});
-const fam3 = t => t ? T3[t.it].f : null;
+const fam3 = tu => tu ? T3[tu.it].f : null;
+
+/** Lecture du contenu : une section « ## » par famille, une ligne « - emoji libellé » par élément. */
+function load(pack){
+  const doc = pack.doc, m = doc.meta;
+  FAM3 = []; T3 = [];
+  doc.items.forEach((it,k)=>{ const f = it.champs;
+    if(!/^#[0-9a-f]{3,8}$/i.test(f.couleur||'')) throw new Error(t("Famille {n} (« {x} ») : la couleur doit être un code comme #2f6fe0.",{n:k+1,x:it.titre}));
+    if(!f.document) throw new Error(t("Famille {n} (« {x} ») : indique le document (ligne « document: Bilan » ou « document: Compte de résultat »).",{n:k+1,x:it.titre}));
+    FAM3.push({n:it.titre, doc:f.document, ico:f.icone_document||'', col:f.couleur});
+    if(!it.liste.length) throw new Error(t("Famille {n} (« {x} ») : ajoute ses éléments, un par ligne « - emoji libellé ».",{n:k+1,x:it.titre}));
+    it.liste.forEach(l=>{ const s=l.trim(), i=s.indexOf(' ');
+      if(i<1) throw new Error(t("Famille « {x} » : l'élément « {e} » doit commencer par un emoji suivi d'un espace.",{x:it.titre,e:s}));
+      T3.push({e:s.slice(0,i), l:s.slice(i+1).trim(), f:k}); });
+  });
+  if(FAM3.length<3) throw new Error(t("Il faut au moins trois familles (une section « ## » par famille)."));
+  if(FAM3.length>6) throw new Error(t("Six familles au plus : la grille deviendrait injouable."));
+  N3 = m.taille ? Math.round(AL.n(m.taille)) : 7;
+  MOVES3 = m.coups ? Math.round(AL.n(m.coups)) : 25;
+  GOAL3 = m.objectif ? Math.round(AL.n(m.objectif)) : 9;
+  if(N3<5 || N3>9) throw new Error(t("La taille de la grille doit être comprise entre 5 et 9."));
+  if(MOVES3<1 || GOAL3<1) throw new Error(t("Le nombre de coups et l'objectif doivent être positifs."));
+  D = {astuce: doc.special.astuce ? doc.special.astuce.texte : '', bilan: doc.special.bilan ? doc.special.bilan.texte : ''};
+  if(g3) clearTimeout(g3.hintT);
+  g3 = null;
+  return {FAM3, T3, N3, MOVES3, GOAL3, D};
+}
 
 function find3(){
   const runs=[], B=g3.b;
@@ -19,7 +43,7 @@ function find3(){
   for(let c=0;c<N3;c++){ let r=0; while(r<N3){ let k=r+1; while(k<N3 && fam3(B[k][c])===fam3(B[r][c])) k++; if(k-r>=3 && B[r][c]) runs.push({f:fam3(B[r][c]),cells:Array.from({length:k-r},(_,i)=>[r+i,c])}); r=k; } }
   return runs;
 }
-const swap3 = (a,b) => { const t=g3.b[a[0]][a[1]]; g3.b[a[0]][a[1]]=g3.b[b[0]][b[1]]; g3.b[b[0]][b[1]]=t; };
+const swap3 = (a,b) => { const tmp=g3.b[a[0]][a[1]]; g3.b[a[0]][a[1]]=g3.b[b[0]][b[1]]; g3.b[b[0]][b[1]]=tmp; };
 function hasMove3(){
   for(let r=0;r<N3;r++) for(let c=0;c<N3;c++) for(const [dr,dc] of [[0,1],[1,0]]){
     const r2=r+dr, c2=c+dc; if(r2>=N3||c2>=N3) continue;
@@ -28,15 +52,14 @@ function hasMove3(){
   return null;
 }
 function fill3(){
-  for(let r=0;r<N3;r++){ g3.b[r]=[]; for(let c=0;c<N3;c++){ let t;
-    do { t=rnd3(); } while((c>=2&&fam3(g3.b[r][c-1])===fam3(t)&&fam3(g3.b[r][c-2])===fam3(t))||(r>=2&&fam3(g3.b[r-1][c])===fam3(t)&&fam3(g3.b[r-2][c])===fam3(t)));
-    g3.b[r][c]=t; } }
+  for(let r=0;r<N3;r++){ g3.b[r]=[]; for(let c=0;c<N3;c++){ let tu;
+    do { tu=rnd3(); } while((c>=2&&fam3(g3.b[r][c-1])===fam3(tu)&&fam3(g3.b[r][c-2])===fam3(tu))||(r>=2&&fam3(g3.b[r-1][c])===fam3(tu)&&fam3(g3.b[r-2][c])===fam3(tu)));
+    g3.b[r][c]=tu; } }
   if(!hasMove3()) fill3();
 }
 function newGame3(){
-  const easy = g3 ? g3.easy : false, fast = g3 ? g3.fast : false;
   if(g3) clearTimeout(g3.hintT);
-  g3 = {b:[], moves:MOVES3, score:0, cnt:{A:0,P:0,C:0,R:0}, seen:{}, sel:null, busy:false, loupe:3, loupeOn:false, easy, fast, over:null, hintT:null};
+  g3 = {b:[], moves:MOVES3, score:0, cnt:FAM3.map(()=>0), seen:{}, sel:null, busy:false, loupe:3, loupeOn:false, over:null, hintT:null};
   fill3();
 }
 const tileEl = id => document.querySelector(`#m3b .m3t[data-id="${id}"]`);
@@ -44,32 +67,36 @@ function draw3(){
   const B=$('#m3b'); if(!B) return;
   const seen=new Set();
   for(let r=0;r<N3;r++) for(let c=0;c<N3;c++){
-    const t=g3.b[r][c]; if(!t) continue; seen.add(String(t.id));
-    let el=tileEl(t.id);
-    const it=T3[t.it];
-    if(!el){ el=document.createElement('div'); el.className='m3t'; el.dataset.id=t.id;
-      el.innerHTML=`<div class="in"><span class="em">${it.e}</span><span class="lb">${it.l}</span><span class="ft">${FAM3[it.f].n}</span></div>`;
+    const tu=g3.b[r][c]; if(!tu) continue; seen.add(String(tu.id));
+    let el=tileEl(tu.id);
+    const it=T3[tu.it];
+    if(!el){ el=document.createElement('div'); el.className='m3t'; el.dataset.id=tu.id;
+      el.innerHTML=`<div class="in"><span class="em">${esc(it.e)}</span><span class="lb">${esc(it.l)}</span><span class="ft">${esc(FAM3[it.f].n)}</span></div>`;
       el.style.setProperty('--fc',FAM3[it.f].col);
-      el.style.left=(c*100/N3)+'%'; el.style.top=((t.from!=null?t.from:r)*100/N3)+'%';
-      B.appendChild(el); el.getBoundingClientRect(); delete t.from; }
+      if(N3!==7){ el.style.width=el.style.height=(100/N3)+'%'; }
+      el.style.left=(c*100/N3)+'%'; el.style.top=((tu.from!=null?tu.from:r)*100/N3)+'%';
+      B.appendChild(el); el.getBoundingClientRect(); delete tu.from; }
     el.style.left=(c*100/N3)+'%'; el.style.top=(r*100/N3)+'%';
     el.dataset.r=r; el.dataset.c=c;
     el.classList.toggle('sel', !!(g3.sel && g3.sel[0]===r && g3.sel[1]===c));
-    el.classList.toggle('peek', !!t.peek);
+    el.classList.toggle('peek', !!tu.peek);
   }
   B.querySelectorAll('.m3t').forEach(el=>{ if(!seen.has(el.dataset.id) && !el.classList.contains('pop')) el.remove(); });
-  B.classList.toggle('m3-easy', g3.easy);
+  B.classList.toggle('m3-easy', pref.easy);
 }
 function hud3(bump){
   const H=$('#m3hud'); if(!H) return;
-  H.innerHTML = `<div class="m3-stat"><b>${g3.moves}</b>coups</div><div class="m3-stat"><b>${g3.score}</b>points</div>
-    ${Object.entries(FAM3).map(([k,f])=>`<div class="m3-goal ${g3.cnt[k]>=GOAL3?'done':''} ${bump&&bump.includes(k)?'bump':''}" style="background:${f.col}">${f.n} ${Math.min(g3.cnt[k],GOAL3)}/${GOAL3}</div>`).join('')}`;
-  const L=$('#m3loupe'); if(L){ L.innerHTML=`🔍 Loupe (${g3.loupe})`; L.disabled=!g3.loupe; L.classList.toggle('on',g3.loupeOn); }
+  H.innerHTML = `<div class="m3-stat">${t("<b>{n}</b>coups",{n:g3.moves})}</div><div class="m3-stat">${t("<b>{n}</b>points",{n:g3.score})}</div>
+    ${FAM3.map((f,k)=>`<div class="m3-goal ${g3.cnt[k]>=GOAL3?'done':''} ${bump&&bump.includes(k)?'bump':''}" style="background:${f.col}">${esc(f.n)} ${Math.min(g3.cnt[k],GOAL3)}/${GOAL3}</div>`).join('')}`;
+  const L=$('#m3loupe'); if(L){ L.innerHTML=t("🔍 Loupe ({n})",{n:g3.loupe}); L.disabled=!g3.loupe; L.classList.toggle('on',g3.loupeOn); }
   const C=$('#classeur'); if(C) C.innerHTML = classeur3();
 }
+/** Classeur : les familles regroupées par document (bilan, compte de résultat…), dans l'ordre du contenu. */
 function classeur3(){
-  const fam = k => `<div class="fam" style="color:${FAM3[k].col}">${FAM3[k].n}</div><ul>${T3.filter(t=>t.f===k).map(t=>{const i=T3.indexOf(t); return g3.seen[i]?`<li>${t.e} ${t.l} <span class="muted">×${g3.seen[i]}</span></li>`:`<li class="unk">${t.e} ???</li>`}).join('')}</ul>`;
-  return `<div class="doc"><h3>📸 Bilan</h3>${fam('A')}${fam('P')}</div><div class="doc"><h3>🎬 Compte de résultat</h3>${fam('C')}${fam('R')}</div>`;
+  const fam = k => `<div class="fam" style="color:${FAM3[k].col}">${esc(FAM3[k].n)}</div><ul>${T3.map((it,i)=>[it,i]).filter(([it])=>it.f===k).map(([it,i])=>g3.seen[i]?`<li>${esc(it.e)} ${esc(it.l)} <span class="muted">×${g3.seen[i]}</span></li>`:`<li class="unk">${esc(it.e)} ???</li>`).join('')}</ul>`;
+  const docs = [...new Set(FAM3.map(f=>f.doc))];
+  return docs.map(d=>{ const ks=FAM3.map((f,k)=>k).filter(k=>FAM3[k].doc===d), ico=FAM3[ks[0]].ico;
+    return `<div class="doc"><h3>${ico?esc(ico)+' ':''}${esc(d)}</h3>${ks.map(fam).join('')}</div>`; }).join('');
 }
 function fx3(cls, html, pos, col, dur=1400){
   const B=$('#m3b'); if(!B) return; const d=document.createElement('div'); d.className=cls; d.innerHTML=html;
@@ -78,36 +105,36 @@ function fx3(cls, html, pos, col, dur=1400){
   B.appendChild(d); setTimeout(()=>d.remove(), dur);
 }
 function clearHint3(){ clearTimeout(g3.hintT); document.querySelectorAll('#m3b .hint').forEach(e=>e.classList.remove('hint')); }
-function armHint3(){ clearHint3(); g3.hintT=setTimeout(()=>{ if(location.hash!=='#trio'||g3.busy||g3.over) return; const m=hasMove3(); if(m) m.forEach(([r,c])=>tileEl(g3.b[r][c].id)?.classList.add('hint')); }, 8000); }
+function armHint3(){ clearHint3(); const g=g3; g3.hintT=setTimeout(()=>{ if(!(AL.current && AL.current.id==='trio')||g!==g3||g3.busy||g3.over) return; const m=hasMove3(); if(m) m.forEach(([r,c])=>tileEl(g3.b[r][c].id)?.classList.add('hint')); }, 8000); }
 async function resolve3(){
-  let combo=0;
+  let combo=0; const g=g3;   // si une nouvelle partie commence pendant l'animation, on s'arrête
   while(true){
     const runs=find3(); if(!runs.length) break; combo++;
     const cells=new Map(); runs.forEach(run=>run.cells.forEach(([r,c])=>cells.set(r+','+c,run.f)));
     // révéler chaque trio, case après case, pour avoir le temps de mémoriser l'association
-    const slow=!g3.fast, step=slow?(combo>1?170:300):60, hold=slow?(combo>1?650:1100):150;
+    const slow=!pref.fast, step=slow?(combo>1?170:300):60, hold=slow?(combo>1?650:1100):150;
     for(const run of runs){
       const F=FAM3[run.f], items=run.cells.map(([r,c])=>g3.b[r][c]).filter(Boolean);
-      for(const t of items){ const el=tileEl(t.id); if(el) el.classList.add('match'); await wait(step); }
-      const L=$('#m3last'); if(L){ L.style.borderColor=F.col; L.innerHTML=`<span class="fam" style="background:${F.col}">${F.n}</span> ${items.map(t=>`<span class="it">${T3[t.it].e} ${T3[t.it].l}</span>`).join('<span class="plus">+</span>')} <span class="doc">→ ${F.doc}</span>`; L.classList.remove('flash'); void L.offsetWidth; L.classList.add('flash'); }
-      const mid=run.cells[Math.floor(run.cells.length/2)]; fx3('m3-float', `${F.n} → ${F.doc}`, mid, F.col, slow?1700:1100);
-      await wait(hold);
+      for(const tu of items){ const el=tileEl(tu.id); if(el) el.classList.add('match'); await wait(step); if(g!==g3) return; }
+      const L=$('#m3last'); if(L){ L.style.borderColor=F.col; L.innerHTML=`<span class="fam" style="background:${F.col}">${esc(F.n)}</span> ${items.map(tu=>`<span class="it">${esc(T3[tu.it].e)} ${esc(T3[tu.it].l)}</span>`).join('<span class="plus">+</span>')} <span class="doc">→ ${esc(F.doc)}</span>`; L.classList.remove('flash'); void L.offsetWidth; L.classList.add('flash'); }
+      const mid=run.cells[Math.floor(run.cells.length/2)]; fx3('m3-float', `${esc(F.n)} → ${esc(F.doc)}`, mid, F.col, slow?1700:1100);
+      await wait(hold); if(g!==g3) return;
     }
     const longest=Math.max(...runs.map(r=>r.cells.length));
-    const big = combo>=4?'EXPERT-COMPTABLE !!!':combo===3?'Bilan-tastique !':combo===2?'Partie double !':longest>=5?'Quinté comptable !':longest===4?'Carré d\'as !':runs.length>1?'Doublé !':null;
-    if(big) fx3('m3-big', big); else if(Math.random()<.6) fx3('m3-big small', pick(['Bien vu !','Nickel !','Propre !','Ça balance !']));
+    const big = combo>=4?t("EXPERT-COMPTABLE !!!"):combo===3?t("Bilan-tastique !"):combo===2?t("Partie double !"):longest>=5?t("Quinté comptable !"):longest===4?t("Carré d'as !"):runs.length>1?t("Doublé !"):null;
+    if(big) fx3('m3-big', big); else if(Math.random()<.6) fx3('m3-big small', pick([t("Bien vu !"),t("Nickel !"),t("Propre !"),t("Ça balance !")]));
     const bump=[];
-    cells.forEach((f,key)=>{ const [r,c]=key.split(',').map(Number); const t=g3.b[r][c]; if(!t) return;
-      g3.cnt[f]++; bump.push(f); g3.seen[t.it]=(g3.seen[t.it]||0)+1; g3.score+=10*combo;
-      const el=tileEl(t.id); if(el) el.classList.add('pop'); g3.b[r][c]=null; });
-    hud3(bump); await wait(390);
+    cells.forEach((f,key)=>{ const [r,c]=key.split(',').map(Number); const tu=g3.b[r][c]; if(!tu) return;
+      g3.cnt[f]++; bump.push(f); g3.seen[tu.it]=(g3.seen[tu.it]||0)+1; g3.score+=10*combo;
+      const el=tileEl(tu.id); if(el) el.classList.add('pop'); g3.b[r][c]=null; });
+    hud3(bump); await wait(390); if(g!==g3) return;
     document.querySelectorAll('#m3b .m3t.pop').forEach(e=>e.remove());
     for(let c=0;c<N3;c++){
       const col=[]; for(let r=N3-1;r>=0;r--) if(g3.b[r][c]) col.push(g3.b[r][c]);
-      let r=N3-1; for(const t of col){ g3.b[r][c]=t; r--; }
-      let k=0; for(;r>=0;r--){ const t=rnd3(); k++; t.from=-k; g3.b[r][c]=t; }
+      let r=N3-1; for(const tu of col){ g3.b[r][c]=tu; r--; }
+      let k=0; for(;r>=0;r--){ const tu=rnd3(); k++; tu.from=-k; g3.b[r][c]=tu; }
     }
-    draw3(); await wait(380);
+    draw3(); await wait(380); if(g!==g3) return;
   }
 }
 function shuffle3(){
@@ -119,56 +146,60 @@ function shuffle3(){
 function over3(win){
   g3.over = win?'win':'lose'; clearHint3();
   const stars = win ? (g3.moves>=10?3:g3.moves>=5?2:1) : 0;
+  const manque = FAM3.map((f,k)=>[f,k]).filter(([f,k])=>g3.cnt[k]<GOAL3).map(([f,k])=>`${esc(f.n)} (${GOAL3-g3.cnt[k]})`).join(', ');
   const B=$('#m3b'); const d=document.createElement('div'); d.className='m3-over';
   d.innerHTML = `<div class="box"><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
-    <h2>${win?'Niveau réussi !':'Plus de coups…'}</h2>
-    <p>${win?`Les quatre familles sont complètes, avec <b>${g3.moves}</b> coups d'avance.`:`Il te manquait : ${Object.entries(FAM3).filter(([k])=>g3.cnt[k]<GOAL3).map(([k,f])=>`${f.n} (${GOAL3-g3.cnt[k]})`).join(', ')}.`}</p>
-    <p class="muted" style="font-size:.85rem">Regarde ton classeur : à gauche ce qu'on <b>a</b> et ce qu'on <b>doit</b> (le bilan), à droite ce qu'on a <b>dépensé</b> et <b>gagné</b> dans l'année (le compte de résultat).</p>
-    <button class="btn primary" id="m3-again">${ic('reset')} Rejouer</button></div>`;
+    <h2>${win?t("Niveau réussi !"):t("Plus de coups…")}</h2>
+    <p>${win?(FAM3.length===4?t("Les quatre familles sont complètes, avec <b>{n}</b> coups d'avance.",{n:g3.moves}):t("Toutes les familles sont complètes, avec <b>{n}</b> coups d'avance.",{n:g3.moves})):t("Il te manquait : {liste}.",{liste:manque})}</p>
+    ${D.bilan?`<div class="muted" style="font-size:.85rem">${AL.md.html(D.bilan)}</div>`:''}
+    <button class="btn primary" id="m3-again">${ic('reset')} ${t("Rejouer")}</button></div>`;
   B.appendChild(d); $('#m3-again').onclick=()=>{ newGame3(); renderTrio(); };
 }
 async function trySwap3(a,b){
   if(g3.busy||g3.over) return;
-  g3.busy=true; g3.sel=null; clearHint3();
+  const g=g3; g3.busy=true; g3.sel=null; clearHint3();
   swap3(a,b); draw3(); await wait(240);
+  if(g!==g3) return;
   if(!find3().length){
     swap3(a,b); draw3();
     [a,b].forEach(([r,c])=>{ const el=tileEl(g3.b[r][c].id); if(el){ el.classList.add('shake'); setTimeout(()=>el.classList.remove('shake'),320);} });
-    fx3('m3-toast','Pas de trio de la même famille ici… 🤔'); await wait(260); g3.busy=false; armHint3(); return;
+    fx3('m3-toast',t("Pas de trio de la même famille ici… 🤔")); await wait(260); g3.busy=false; armHint3(); return;
   }
-  g3.moves--; hud3(); await resolve3(); hud3();
-  if(Object.keys(FAM3).every(k=>g3.cnt[k]>=GOAL3)) { g3.busy=false; return over3(true); }
-  if(g3.moves<=0) { g3.busy=false; return over3(false); }
-  if(!hasMove3()){ fx3('m3-toast','Plus aucun coup possible : on mélange ! 🔀'); await wait(500); shuffle3(); draw3(); }
+  g3.moves--; hud3(); await resolve3(); if(g!==g3) return; hud3();
+  const fin = win => { const max=GOAL3*FAM3.length; AL.result({score:FAM3.reduce((s,f,k)=>s+Math.min(g3.cnt[k],GOAL3),0), max, done:true}); g3.busy=false; over3(win); };
+  if(FAM3.every((f,k)=>g3.cnt[k]>=GOAL3)) return fin(true);
+  if(g3.moves<=0) return fin(false);
+  if(!hasMove3()){ fx3('m3-toast',t("Plus aucun coup possible : on mélange ! 🔀")); await wait(500); shuffle3(); draw3(); }
   g3.busy=false; armHint3();
 }
 function renderTrio(){
   if(!g3) newGame3();
+  const familles = FAM3.map(f=>`<b style="color:${f.col}">${esc(f.n)}</b>`).join(', ');
   $('#app').innerHTML = `
-  <h1>${ic('grid')} Trio compta</h1>
-  <p class="lead">Aligne <b>trois éléments de la même famille</b> en échangeant deux cases voisines. Les familles : <b style="color:${FAM3.A.col}">Actif</b>, <b style="color:${FAM3.P.col}">Passif</b>, <b style="color:${FAM3.C.col}">Charges</b>, <b style="color:${FAM3.R.col}">Produits</b>. Les cases n'ont pas de couleur : c'est à toi de savoir. Objectif : ${GOAL3} éléments de chaque famille en ${MOVES3} coups.</p>
+  <h1>${ic('grid')} ${esc(AL.pack.meta.titre||t("Trio compta"))}</h1>
+  <p class="lead">${t("Aligne <b>trois éléments de la même famille</b> en échangeant deux cases voisines. Les familles : {familles}. Les cases n'ont pas de couleur : c'est à toi de savoir. Objectif : {but} éléments de chaque famille en {coups} coups.",{familles, but:GOAL3, coups:MOVES3})}</p>
   <div class="m3-wrap">
     <div>
       <div class="m3-hud" id="m3hud"></div>
-      <div class="m3-last" id="m3last"><span class="muted">Ton dernier trio s'affichera ici, pour que tu aies le temps de le relire.</span></div>
+      <div class="m3-last" id="m3last"><span class="muted">${t("Ton dernier trio s'affichera ici, pour que tu aies le temps de le relire.")}</span></div>
       <div class="m3-board" id="m3b"></div>
       <div class="m3-tools">
-        <button class="btn" id="m3loupe" title="Révèle la famille d'une case">🔍 Loupe</button>
-        <label class="switch"><input type="checkbox" id="m3easy" ${g3.easy?'checked':''}> Mode facile (couleurs visibles)</label>
-        <label class="switch"><input type="checkbox" id="m3fast" ${g3.fast?'checked':''}> Animations rapides</label>
+        <button class="btn" id="m3loupe" title="${esc(t("Révèle la famille d'une case"))}">${t("🔍 Loupe")}</button>
+        <label class="switch"><input type="checkbox" id="m3easy" ${pref.easy?'checked':''}> ${t("Mode facile (couleurs visibles)")}</label>
+        <label class="switch"><input type="checkbox" id="m3fast" ${pref.fast?'checked':''}> ${t("Animations rapides")}</label>
         <span style="flex:1"></span>
-        <button class="btn" id="m3new">${ic('reset')} Nouvelle partie</button>
+        <button class="btn" id="m3new">${ic('reset')} ${t("Nouvelle partie")}</button>
       </div>
     </div>
     <div>
-      <div class="card"><h2>📒 Ton classeur</h2>
-        <p class="muted" style="font-size:.85rem;margin-top:0">Chaque trio réussi range ses éléments ici. Les « ??? » sont ceux que tu n'as pas encore rangés.</p>
+      <div class="card"><h2>${t("📒 Ton classeur")}</h2>
+        <p class="muted" style="font-size:.85rem;margin-top:0">${t("Chaque trio réussi range ses éléments ici. Les « ??? » sont ceux que tu n'as pas encore rangés.")}</p>
         <div class="classeur" id="classeur"></div></div>
-      <div class="card side-note"><h2>${ic('bulb')} Comment jouer</h2>
-        <ul style="font-size:.9rem"><li>Fais glisser une case vers sa voisine, ou touche deux cases voisines l'une après l'autre.</li>
-        <li>L'échange n'est gardé que s'il forme une ligne ou une colonne de 3 (ou plus) de la même famille.</li>
-        <li>Attention aux pièges : « Loyer payé » et « Loyer reçu », « Salaires » et « Salaires dus » ne sont pas de la même famille.</li>
-        <li>La <b>loupe</b> révèle la famille d'une case (3 fois par partie). Sans idée pendant 8 secondes ? Un coup possible se met à bouger.</li></ul></div>
+      <div class="card side-note"><h2>${ic('bulb')} ${t("Comment jouer")}</h2>
+        <ul style="font-size:.9rem"><li>${t("Fais glisser une case vers sa voisine, ou touche deux cases voisines l'une après l'autre.")}</li>
+        <li>${t("L'échange n'est gardé que s'il forme une ligne ou une colonne de 3 (ou plus) de la même famille.")}</li>
+        ${D.astuce?`<li>${AL.md.inline(D.astuce.replace(/\s*\n\s*/g,' '))}</li>`:''}
+        <li>${t("La <b>loupe</b> révèle la famille d'une case (3 fois par partie). Sans idée pendant 8 secondes ? Un coup possible se met à bouger.")}</li></ul></div>
     </div>
   </div>`;
   draw3(); hud3(); if(g3.over) over3(g3.over==='win');
@@ -183,9 +214,18 @@ function renderTrio(){
     if(g3.sel && Math.abs(g3.sel[0]-s.r)+Math.abs(g3.sel[1]-s.c)===1){ trySwap3(g3.sel,[s.r,s.c]); return; }
     g3.sel = (g3.sel && g3.sel[0]===s.r && g3.sel[1]===s.c) ? null : [s.r,s.c]; draw3(); };
   $('#m3loupe').onclick=()=>{ if(!g3.loupe) return; g3.loupeOn=!g3.loupeOn; hud3(); };
-  $('#m3easy').onchange=e=>{ g3.easy=e.target.checked; draw3(); };
-  $('#m3fast').onchange=e=>{ g3.fast=e.target.checked; };
+  $('#m3easy').onchange=e=>{ pref.easy=e.target.checked; draw3(); };
+  $('#m3fast').onchange=e=>{ pref.fast=e.target.checked; };
   $('#m3new').onclick=()=>{ newGame3(); renderTrio(); };
   armHint3();
 }
 
+AL.game('trio', {
+  icon:'grid', section:'fun', ordre:21,
+  titre:"Trio compta",
+  carte:"Aligne trois éléments de la même famille : actif, passif, charges ou produits. Sans couleurs pour t'aider !",
+  duree:"≈ 5 min · jeu",
+  load,
+  render(){ renderTrio(); }
+});
+})();

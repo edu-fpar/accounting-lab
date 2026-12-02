@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Page d'entrée ES : elle donne aux réseaux sociaux (qui n'exécutent pas le JavaScript)
+  un aperçu dans la bonne langue, puis envoie le visiteur vers ../?lang=es en gardant
+  les paramètres et le lien direct (#jeu/theme/niveau?etape=n).
+  Lien à partager : https://edu-fpar.github.io/accounting-lab/es/
+-->
+<title>Accounting Lab — ejercicios de contabilidad</title>
+<meta name="description" content="Ejercicios cortos y juegos para aprender contabilidad: gasto o inmovilizado, conciliación bancaria, balance y cuenta de pérdidas y ganancias, tesorería. Contenidos editables en markdown, exportación SCORM.">
+<link rel="canonical" href="https://edu-fpar.github.io/accounting-lab/es/">
+<link rel="alternate" hreflang="fr" href="https://edu-fpar.github.io/accounting-lab/">
+<link rel="alternate" hreflang="en" href="https://edu-fpar.github.io/accounting-lab/en/">
+<link rel="alternate" hreflang="es" href="https://edu-fpar.github.io/accounting-lab/es/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Accounting Lab">
+<meta property="og:title" content="Accounting Lab — ejercicios de contabilidad">
+<meta property="og:description" content="Ejercicios cortos y juegos para practicar lo que el programa de contabilidad no hace por ti.">
+<meta property="og:url" content="https://edu-fpar.github.io/accounting-lab/es/">
+<meta property="og:image" content="https://edu-fpar.github.io/accounting-lab/og-es.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Accounting Lab — ejercicios de contabilidad">
+<meta name="twitter:description" content="Ejercicios cortos y juegos para practicar lo que el programa de contabilidad no hace por ti.">
+<meta name="twitter:image" content="https://edu-fpar.github.io/accounting-lab/og-es.png">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search); q.set('lang', 'es');
+    location.replace('../?' + q.toString() + location.hash);
+  })();
+</script>
+<style>body{font:16px system-ui,sans-serif;background:#0f172a;color:#e5e7eb;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#93c5fd}</style>
+</head>
+<body>
+<p><a href="../?lang=es">Abrir Accounting Lab</a></p>
+</body>
+</html>

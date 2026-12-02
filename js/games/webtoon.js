@@ -1,7 +1,15 @@
 /* =========================================================
    8. WEBTOON : OÙ EST PASSÉ L'ARGENT ?
+   Histoire dans le code (pas encore de contenu importable : sansContenu).
+   Tous les textes visibles passent par t() et sont regroupés dans TXT, W1, W2, W3.
+   Organisation : dessins (perso, decor) · personnages · cases (panel, cascade) · histoire · mise en cases.
    ========================================================= */
-/* Petite banque de dessins : personnages composés de pièces (coiffure, tenue, expression) et décors */
+(function(){
+/** montant à deux décimales avec devise : 400,00 € */
+
+/* =========================================================
+   Dessins : personnages composés de pièces (coiffure, tenue, expression) et décors
+   ========================================================= */
 function perso(o={}, vb='0 0 120 150'){
   const {skin='#f6d3b3', hair='court', hc='#3b2a20', shirt='#3d6bd9', expr='neutre', acc=[], flip=false} = o;
   const S='stroke="#2a1b14" stroke-width="2.6" stroke-linecap="round" fill="none"';
@@ -57,29 +65,36 @@ function decor(type){
     ${Array.from({length:28},(_,i)=>{const a=i*Math.PI*2/28, b=a+.07; return `<path d="M200 140 L${200+Math.cos(a)*400} ${140+Math.sin(a)*400} L${200+Math.cos(b)*400} ${140+Math.sin(b)*400}Z" fill="#ffcf3d" opacity=".7"/>`}).join('')}</svg>`;
   return `<svg class="wt-bg" ${V}><rect width="400" height="260" fill="#fff"/></svg>`;
 }
+
+/* ---------- personnages ---------- */
 const SONIA = {skin:'#f1c7a1', hair:'foulard', hc:'#6b3e26', shirt:'#f0a35e', acc:['tablier']};
 const INES  = {skin:'#c99272', hair:'chignon', hc:'#1f1a17', shirt:'#2f3e5c', acc:['lunettes','blazer']};
 const LOOKS = [{skin:'#f6d3b3',hair:'court',hc:'#4a3426',shirt:'#3d6bd9',acc:['hoodie']},
                {skin:'#d9a77c',hair:'long',hc:'#1f1a17',shirt:'#20a16b',acc:['hoodie']},
                {skin:'#7a4a2e',hair:'boucles',hc:'#151515',shirt:'#8b46d6',acc:['hoodie']}];
 let stW = {look:null, name:'', f1:new Set(), t1:new Set(), c2:null, t2:new Set(), c3:null, shown:0};
+
+/* ---------- cases ---------- */
 const P = (o,expr,flip) => ({...o, expr, flip});
+/** Une case de BD : décor, personnages, bulles, légende. */
 function panel(bg, ps, bubs, cap, extra=''){
   return `<div class="wt-panel">${decor(bg)}
     ${ps.map(p=>`<div class="wt-p" style="left:${p.x}%;width:${p.w||30}%">${perso(p.o)}</div>`).join('')}
     ${cap?`<div class="wt-cap">${cap}</div>`:''}
     ${bubs.map(b=>`<div class="wt-bub ${b.k||''}" style="left:${b.x}%;top:${b.y}%;--tx:${b.t||25}%;${b.w?`max-width:${b.w}%`:''}">${b.h}</div>`).join('')}${extra}</div>`;
 }
+/** Graphique en cascade : steps = [{l:"Ligne 1|ligne 2", v, k:"start"|"d"|"end"}] ; « | » sépare les deux lignes du libellé. */
 function cascade(steps, reel){
   const W=400, H=240, top=34, bot=50, n=steps.length, bw=W/n*.62, gap=W/n;
   let cum=0; const bars=steps.map(s=>{ let a,b; if(s.k==='start'){a=0;b=s.v;cum=s.v;} else if(s.k==='end'){a=0;b=cum;} else {a=cum;b=cum+s.v;cum=b;} return {...s,a,b}; });
   const vals=bars.flatMap(b=>[b.a,b.b]).concat([0, reel??0]); const mx=Math.max(...vals), mn=Math.min(...vals);
   const y=v=>top+(mx-v)/(mx-mn)*(H-top-bot);
   const col=b=>b.k==='start'?'#3d6bd9':b.k==='end'?(reel!=null&&Math.abs(b.b-reel)>1?'#e03131':'#2f9e44'):b.v>=0?'#2f9e44':'#e8590c';
-  const f=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString('fr-FR');
+  const f=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v));
+  const fe=v=>(v>0?'+':v<0?'−':'')+eur(Math.abs(v));
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui" >
     <line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#111" stroke-width="1.5"/>
-    ${reel!=null?`<line x1="0" x2="${W}" y1="${y(reel)}" y2="${y(reel)}" stroke="#2f9e44" stroke-width="2" stroke-dasharray="6 4"/><text x="4" y="${y(reel)+14}" text-anchor="start" font-size="11" font-weight="700" fill="#2f9e44">réalité : ${f(reel)} €</text>`:''}
+    ${reel!=null?`<line x1="0" x2="${W}" y1="${y(reel)}" y2="${y(reel)}" stroke="#2f9e44" stroke-width="2" stroke-dasharray="6 4"/><text x="4" y="${y(reel)+14}" text-anchor="start" font-size="11" font-weight="700" fill="#2f9e44">${t("réalité : {m}",{m:fe(reel)})}</text>`:''}
     ${bars.map((b,i)=>{ const x=i*gap+(gap-bw)/2, y1=y(Math.max(b.a,b.b)), h=Math.max(2,Math.abs(y(b.a)-y(b.b)));
       return `<rect x="${x}" y="${y1}" width="${bw}" height="${h}" rx="3" fill="${col(b)}" stroke="#111" stroke-width="1.5"/>
       <text x="${x+bw/2}" y="${y1-5}" text-anchor="middle" font-size="11" font-weight="800" fill="#111">${f(b.k==='d'?b.v:b.b)}</text>
@@ -87,69 +102,126 @@ function cascade(steps, reel){
       <text x="${x+bw/2}" y="${H-bot+29}" text-anchor="middle" font-size="10.5" fill="#111">${b.l.split('|')[1]||''}</text>`; }).join('')}
   </svg>`;
 }
-const W1 = [
- {t:"Le nouveau four, payé 12 000 € comptant", ok:true, r:"Bien vu ! Il a été payé 12 000 € cette année, mais il va servir 5 ans : il n'est pas compté en charge d'un seul coup."},
- {t:"Le salaire de ses deux vendeuses", r:"Non : les salaires sont des charges. Ils ont déjà été retirés pour calculer le bénéfice."},
- {t:"Les restaurants qui ne l'ont pas encore payée (4 000 €)", ok:true, r:"Exactement. Une vente compte dans le bénéfice dès qu'elle est facturée. L'argent, lui, n'est pas encore arrivé."},
- {t:"Une erreur de la banque", r:"La banque n'y est pour rien : le relevé correspond à toutes les opérations de l'année."},
- {t:"Le remboursement de 6 000 € de son emprunt", ok:true, r:"Oui ! Rembourser une dette n'est pas une charge : elle rend l'argent qu'on lui avait prêté. Mais il sort bien du compte."},
- {t:"La farine achetée toute l'année", r:"Non : la farine est une charge, elle est déjà déduite du bénéfice."}];
-const W2 = [
- {t:"Sonia a caché de l'argent sous son matelas", r:"Ha ! Non, Sonia est honnête. Cherche plutôt dans les charges…"},
- {t:"Une partie du four est comptée en charge chaque année : 2 400 €", ok:true},
- {t:"C'est une erreur d'arrondi", r:"2 400 €, ça fait beaucoup pour un arrondi !"}];
-const W3 = [
- {t:"Relancer les restaurants qui lui doivent 4 000 €", ok:true, e:'content', r:"Oh oui ! C'est de l'argent qui m'appartient déjà. Je les appelle demain matin ! 📞"},
- {t:"Faire moins de bénéfice l'an prochain", e:'choc', r:"Pardon ?! Le bénéfice n'est pas le problème… c'est ce que je fais de l'argent !"},
- {t:"Changer de banque", e:'pense', r:"Mais… la banque n'y est pour rien. L'argent n'a pas disparu, il s'est transformé !"}];
+
+/* =========================================================
+   Histoire de l'épisode 1 : tous les textes visibles, regroupés ici
+   (un futur format de scénario pourra les sortir du code).
+   N = prénom du joueur (déjà échappé).
+   ========================================================= */
+const TXT = N => ({
+  titre: t("OÙ EST PASSÉ<br>L'ARGENT ?"),
+  episode: t("ÉPISODE 1"),
+  choixTitre: t("Choisis ton personnage"),
+  choixTexte: t("Dans cette histoire, c'est toi le ou la stagiaire du cabinet comptable."),
+  prenom: t("Ton prénom (facultatif)"),
+  commencer: t("Commencer l'épisode ↓"),
+  c1Bulle: t("18 000 € de bénéfice… et 400 € sur mon compte ?!"),
+  c1Legende: t("Décembre, 22 h. La boulangerie est fermée."),
+  c2Legende: t("Le bilan de l'année vient d'arriver du cabinet."),
+  c2Resultat: t("Résultat de l'année"),
+  c2Banque: t("Ma Banque Pro"),
+  c2Solde: t("Solde"),
+  c3Ines: t("{nom}, Sonia est en panique. Elle pense qu'on s'est trompés dans ses comptes.",{nom:N}),
+  c3Moi: t("Un bénéfice… sans argent ? C'est possible, ça ?"),
+  c4Ines: t("Tout à fait possible. Le bénéfice, c'est ce qu'elle a <b>gagné</b>. Le compte en banque, c'est ce qu'elle a <b>en poche</b>."),
+  c4Legende: t("Au 1er janvier, Sonia avait 2 000 € sur son compte. Au 31 décembre : 400 €."),
+  j1Titre: t("🔎 À toi de jouer"),
+  j1Texte: t("Fouille l'année de Sonia : trouve les <b>3 opérations</b> qui ont fait sortir de l'argent <b>sans faire baisser le bénéfice</b> (ou presque)."),
+  j1Compte: n => t("Fuites trouvées : {n} / 3",{n}),
+  c5Moi: t("J'ai trouvé : le four, les restaurants qui n'ont pas payé et le remboursement de l'emprunt !"),
+  c5Ines: t("Fais le calcul…"),
+  g1Titre: t("Le calcul de {nom}",{nom:N}),
+  g1: [{l:t("Bénéfice|"),v:18000,k:'start'},{l:t("Four|"),v:-12000,k:'d'},{l:t("Restaurants|non payés"),v:-4000,k:'d'},{l:t("Emprunt|remboursé"),v:-6000,k:'d'},{l:t("Variation|calculée"),k:'end'}],
+  c6Moi: t("Ça ne colle pas ! Le compte n'a baissé que de 1 600 €. Il me manque 2 400 € !"),
+  j2Titre: t("🤔 D'où viennent ces 2 400 € ?"),
+  c7Ines: t("Le four a coûté 12 000 € mais il va durer 5 ans. Chaque année, on n'en compte qu'un cinquième en charge : <b>2 400 €</b>. C'est l'amortissement."),
+  c7Moi: t("Une charge… qui ne fait pas sortir un centime cette année !"),
+  g2Titre: t("Le vrai calcul"),
+  g2: [{l:t("Bénéfice|"),v:18000,k:'start'},{l:t("Amortissement|(sans argent)"),v:2400,k:'d'},{l:t("Four|payé"),v:-12000,k:'d'},{l:t("Restaurants|non payés"),v:-4000,k:'d'},{l:t("Emprunt|remboursé"),v:-6000,k:'d'},{l:t("Variation|du compte"),k:'end'}],
+  g2Bilan: t("<b>2 000 € − 1 600 € = 400 €.</b> Tout est expliqué ✅"),
+  c8Sonia: t("Donc je n'ai rien perdu… Mon argent est devenu un four, des factures à encaisser et moins de dettes !"),
+  c8Moi: t("Exactement. Ton bénéfice est bien là. Juste pas sur ton compte."),
+  c8Legende: t("Le lendemain matin, à la boulangerie."),
+  j3Titre: t("💬 Un conseil pour Sonia ?"),
+  finTitre: t("FIN DE L'ÉPISODE 1"),
+  fin1: t("📈 Le <b>bénéfice</b> (compte de résultat), c'est ce que Sonia a <b>gagné</b> dans l'année."),
+  fin2: t("💳 La <b>trésorerie</b>, c'est l'argent qu'elle a <b>en poche</b>, à un instant donné."),
+  fin3: t("Entre les deux : ce qu'on achète pour durer, ce qu'on attend des clients, et les dettes qu'on rembourse."),
+  finPsst: t("Psst : le meilleur conseil, c'était de relancer les restaurants. Fais défiler vers le haut pour changer d'avis… ou relis l'épisode."),
+  relire: t("↺ Relire l'épisode"),
+});
+/* Choix 1 : les trois fuites (ok) parmi six opérations ; r = réponse d'Inès */
+const W1 = () => [
+ {t:t("Le nouveau four, payé 12 000 € comptant"), ok:true, r:t("Bien vu ! Il a été payé 12 000 € cette année, mais il va servir 5 ans : il n'est pas compté en charge d'un seul coup.")},
+ {t:t("Le salaire de ses deux vendeuses"), r:t("Non : les salaires sont des charges. Ils ont déjà été retirés pour calculer le bénéfice.")},
+ {t:t("Les restaurants qui ne l'ont pas encore payée (4 000 €)"), ok:true, r:t("Exactement. Une vente compte dans le bénéfice dès qu'elle est facturée. L'argent, lui, n'est pas encore arrivé.")},
+ {t:t("Une erreur de la banque"), r:t("La banque n'y est pour rien : le relevé correspond à toutes les opérations de l'année.")},
+ {t:t("Le remboursement de 6 000 € de son emprunt"), ok:true, r:t("Oui ! Rembourser une dette n'est pas une charge : elle rend l'argent qu'on lui avait prêté. Mais il sort bien du compte.")},
+ {t:t("La farine achetée toute l'année"), r:t("Non : la farine est une charge, elle est déjà déduite du bénéfice.")}];
+/* Choix 2 : d'où viennent les 2 400 € ? */
+const W2 = () => [
+ {t:t("Sonia a caché de l'argent sous son matelas"), r:t("Ha ! Non, Sonia est honnête. Cherche plutôt dans les charges…")},
+ {t:t("Une partie du four est comptée en charge chaque année : 2 400 €"), ok:true},
+ {t:t("C'est une erreur d'arrondi"), r:t("2 400 €, ça fait beaucoup pour un arrondi !")}];
+/* Choix 3 : le conseil ; e = expression de Sonia, r = sa réponse */
+const W3 = () => [
+ {t:t("Relancer les restaurants qui lui doivent 4 000 €"), ok:true, e:'content', r:t("Oh oui ! C'est de l'argent qui m'appartient déjà. Je les appelle demain matin ! 📞")},
+ {t:t("Faire moins de bénéfice l'an prochain"), e:'choc', r:t("Pardon ?! Le bénéfice n'est pas le problème… c'est ce que je fais de l'argent !")},
+ {t:t("Changer de banque"), e:'pense', r:t("Mais… la banque n'y est pour rien. L'argent n'a pas disparu, il s'est transformé !")}];
+
+/* =========================================================
+   Mise en cases
+   ========================================================= */
 function renderWebtoon(){
-  const N = esc(stW.name.trim()||'Sam'), ME = e => P(LOOKS[stW.look??0], e);
+  const N = esc(stW.name.trim()||t("Sam")), ME = e => P(LOOKS[stW.look??0], e), X = TXT(N);
   const out = [];
-  out.push(`<div class="wt-panel">${decor('flash')}<div class="wt-title">OÙ EST PASSÉ<br>L'ARGENT ?</div>
-    <div class="wt-p" style="left:35%;width:30%">${perso(P(SONIA,'choc'))}</div><div class="wt-ep">ÉPISODE 1</div></div>`);
+  out.push(`<div class="wt-panel">${decor('flash')}<div class="wt-title">${X.titre}</div>
+    <div class="wt-p" style="left:35%;width:30%">${perso(P(SONIA,'choc'))}</div><div class="wt-ep">${X.episode}</div></div>`);
   if(stW.look===null || !stW.started){
-    out.push(`<div class="wt-free"><h2>Choisis ton personnage</h2><p>Dans cette histoire, c'est toi le ou la stagiaire du cabinet comptable.</p>
+    out.push(`<div class="wt-free"><h2>${X.choixTitre}</h2><p>${X.choixTexte}</p>
       <div class="looks">${LOOKS.map((l,i)=>`<button class="look ${stW.look===i?'on':''}" data-look="${i}">${tete(P(l,'content'))}</button>`).join('')}</div>
-      <input id="wt-name" maxlength="16" placeholder="Ton prénom (facultatif)" value="${esc(stW.name)}">
-      <button class="wt-go" id="wt-start" ${stW.look===null?'disabled':''}>Commencer l'épisode ↓</button></div>`);
+      <input id="wt-name" maxlength="16" placeholder="${esc(X.prenom)}" value="${esc(stW.name)}">
+      <button class="wt-go" id="wt-start" ${stW.look===null?'disabled':''}>${X.commencer}</button></div>`);
     return finishWT(out);
   }
-  out.push(panel('nuit',[{x:36,w:30,o:P(SONIA,'choc')}],[{x:6,y:24,w:44,t:80,h:"18 000 € de bénéfice… et 400 € sur mon compte ?!",k:'cri'}],"Décembre, 22 h. La boulangerie est fermée."));
-  out.push(`<div class="wt-panel">${decor('flash')}<div class="wt-cap">Le bilan de l'année vient d'arriver du cabinet.</div>
-    <div style="position:absolute;left:8%;top:22%;width:38%;background:#fff;border:2.5px solid #111;border-radius:6px;padding:.5rem;font-size:clamp(.6rem,2.4vw,.8rem);transform:rotate(-4deg);box-shadow:4px 4px 0 #111;font-family:system-ui;color:#111"><b>Au Bon Levain</b><br>Résultat de l'année<br><span style="font-size:1.5em;font-weight:900;color:#2f9e44">+ 18 000 €</span></div>
-    <div style="position:absolute;right:9%;top:16%;width:34%;aspect-ratio:9/16;max-height:78%;background:#111;border-radius:16px;padding:6px;transform:rotate(5deg);box-shadow:4px 4px 0 #555"><div style="background:linear-gradient(135deg,#1d3fb8,#6a3fd1);color:#fff;height:100%;border-radius:11px;padding:.5rem;font-family:system-ui;font-size:clamp(.55rem,2.2vw,.75rem)">Ma Banque Pro<br><br>Solde<br><span style="font-size:1.6em;font-weight:900">400,00 €</span></div></div></div>`);
+  out.push(panel('nuit',[{x:36,w:30,o:P(SONIA,'choc')}],[{x:6,y:24,w:44,t:80,h:X.c1Bulle,k:'cri'}],X.c1Legende));
+  out.push(`<div class="wt-panel">${decor('flash')}<div class="wt-cap">${X.c2Legende}</div>
+    <div style="position:absolute;left:8%;top:22%;width:38%;background:#fff;border:2.5px solid #111;border-radius:6px;padding:.5rem;font-size:clamp(.6rem,2.4vw,.8rem);transform:rotate(-4deg);box-shadow:4px 4px 0 #111;font-family:system-ui;color:#111"><b>Au Bon Levain</b><br>${X.c2Resultat}<br><span style="font-size:1.5em;font-weight:900;color:#2f9e44">+ ${eur(18000)}</span></div>
+    <div style="position:absolute;right:9%;top:16%;width:34%;aspect-ratio:9/16;max-height:78%;background:#111;border-radius:16px;padding:6px;transform:rotate(5deg);box-shadow:4px 4px 0 #555"><div style="background:linear-gradient(135deg,#1d3fb8,#6a3fd1);color:#fff;height:100%;border-radius:11px;padding:.5rem;font-family:system-ui;font-size:clamp(.55rem,2.2vw,.75rem)">${X.c2Banque}<br><br>${X.c2Solde}<br><span style="font-size:1.6em;font-weight:900">${eur2(400)}</span></div></div></div>`);
   out.push(panel('bureau',[{x:4,w:30,o:P(INES,'neutre')},{x:64,w:30,o:ME('pense')}],
-    [{x:2,y:6,w:46,t:30,h:`${N}, Sonia est en panique. Elle pense qu'on s'est trompés dans ses comptes.`},{x:52,y:12,w:44,t:70,k:'pense',h:"Un bénéfice… sans argent ? C'est possible, ça ?"}],null));
+    [{x:2,y:6,w:46,t:30,h:X.c3Ines},{x:52,y:12,w:44,t:70,k:'pense',h:X.c3Moi}],null));
   out.push(panel('bureau',[{x:4,w:30,o:P(INES,'content')},{x:64,w:30,o:ME('neutre')}],
-    [{x:2,y:16,w:58,t:20,h:"Tout à fait possible. Le bénéfice, c'est ce qu'elle a <b>gagné</b>. Le compte en banque, c'est ce qu'elle a <b>en poche</b>."}],"Au 1er janvier, Sonia avait 2 000 € sur son compte. Au 31 décembre : 400 €."));
+    [{x:2,y:16,w:58,t:20,h:X.c4Ines}],X.c4Legende));
   const ines = h => `<div class="wt-rep"><div class="head">${tete(P(INES,'pense'))}</div><div class="txt">${h}</div></div>`;
-  out.push(`<div class="wt-free"><h2>🔎 À toi de jouer</h2><p>Fouille l'année de Sonia : trouve les <b>3 opérations</b> qui ont fait sortir de l'argent <b>sans faire baisser le bénéfice</b> (ou presque).</p>
-    <p><span class="wt-count">Fuites trouvées : ${stW.f1.size} / 3</span></p>
-    ${W1.map((o,i)=>{ const ok=stW.f1.has(i), ko=stW.t1.has(i); return `<button class="wt-opt ${ok?'ok':ko?'ko':''}" data-w1="${i}" ${ok||ko||stW.f1.size>=3?'disabled':''}>${ok?'✅ ':ko?'❌ ':''}${o.t}</button>${ok||ko?ines(o.r):''}`; }).join('')}</div>`);
+  const w1 = W1(), w2 = W2(), w3 = W3();
+  out.push(`<div class="wt-free"><h2>${X.j1Titre}</h2><p>${X.j1Texte}</p>
+    <p><span class="wt-count">${X.j1Compte(stW.f1.size)}</span></p>
+    ${w1.map((o,i)=>{ const ok=stW.f1.has(i), ko=stW.t1.has(i); return `<button class="wt-opt ${ok?'ok':ko?'ko':''}" data-w1="${i}" ${ok||ko||stW.f1.size>=3?'disabled':''}>${ok?'✅ ':ko?'❌ ':''}${o.t}</button>${ok||ko?ines(o.r):''}`; }).join('')}</div>`);
   if(stW.f1.size<3) return finishWT(out);
   out.push(panel('bureau',[{x:4,w:30,o:P(INES,'pense')},{x:64,w:30,o:ME('content')}],
-    [{x:44,y:6,w:52,t:70,h:"J'ai trouvé : le four, les restaurants qui n'ont pas payé et le remboursement de l'emprunt !"},{x:3,y:44,w:34,t:30,h:"Fais le calcul…"}],null));
-  out.push(`<div class="wt-chart"><div class="wt-cap" style="position:static;display:inline-block;margin-bottom:.4rem">Le calcul de ${N}</div>${cascade([{l:'Bénéfice|',v:18000,k:'start'},{l:'Four|',v:-12000,k:'d'},{l:'Restaurants|non payés',v:-4000,k:'d'},{l:'Emprunt|remboursé',v:-6000,k:'d'},{l:'Variation|calculée',k:'end'}],-1600)}</div>`);
-  out.push(panel('bureau',[{x:64,w:30,o:ME('choc')}],[{x:6,y:14,w:56,t:85,k:'cri',h:"Ça ne colle pas ! Le compte n'a baissé que de 1 600 €. Il me manque 2 400 € !"}],null));
-  out.push(`<div class="wt-free"><h2>🤔 D'où viennent ces 2 400 € ?</h2>
-    ${W2.map((o,i)=>{ const ok=stW.c2===i, ko=stW.t2.has(i); return `<button class="wt-opt ${ok?'ok':ko?'ko':''}" data-w2="${i}" ${ok||ko||stW.c2!=null?'disabled':''}>${ok?'✅ ':ko?'❌ ':''}${o.t}</button>${ko?ines(o.r):''}`; }).join('')}</div>`);
+    [{x:44,y:6,w:52,t:70,h:X.c5Moi},{x:3,y:44,w:34,t:30,h:X.c5Ines}],null));
+  out.push(`<div class="wt-chart"><div class="wt-cap" style="position:static;display:inline-block;margin-bottom:.4rem">${X.g1Titre}</div>${cascade(X.g1,-1600)}</div>`);
+  out.push(panel('bureau',[{x:64,w:30,o:ME('choc')}],[{x:6,y:14,w:56,t:85,k:'cri',h:X.c6Moi}],null));
+  out.push(`<div class="wt-free"><h2>${X.j2Titre}</h2>
+    ${w2.map((o,i)=>{ const ok=stW.c2===i, ko=stW.t2.has(i); return `<button class="wt-opt ${ok?'ok':ko?'ko':''}" data-w2="${i}" ${ok||ko||stW.c2!=null?'disabled':''}>${ok?'✅ ':ko?'❌ ':''}${o.t}</button>${ko?ines(o.r):''}`; }).join('')}</div>`);
   if(stW.c2==null) return finishWT(out);
   out.push(panel('bureau',[{x:4,w:30,o:P(INES,'content')},{x:64,w:30,o:ME('pense')}],
-    [{x:2,y:5,w:62,t:18,h:"Le four a coûté 12 000 € mais il va durer 5 ans. Chaque année, on n'en compte qu'un cinquième en charge : <b>2 400 €</b>. C'est l'amortissement."},{x:54,y:60,w:42,t:60,k:'pense',h:"Une charge… qui ne fait pas sortir un centime cette année !"}],null));
-  out.push(`<div class="wt-chart"><div class="wt-cap" style="position:static;display:inline-block;margin-bottom:.4rem">Le vrai calcul</div>${cascade([{l:'Bénéfice|',v:18000,k:'start'},{l:'Amortissement|(sans argent)',v:2400,k:'d'},{l:'Four|payé',v:-12000,k:'d'},{l:'Restaurants|non payés',v:-4000,k:'d'},{l:'Emprunt|remboursé',v:-6000,k:'d'},{l:'Variation|du compte',k:'end'}],-1600)}<p style="margin:.3rem 0 0;font-size:.85rem;color:#111"><b>2 000 € − 1 600 € = 400 €.</b> Tout est expliqué ✅</p></div>`);
+    [{x:2,y:5,w:62,t:18,h:X.c7Ines},{x:54,y:60,w:42,t:60,k:'pense',h:X.c7Moi}],null));
+  out.push(`<div class="wt-chart"><div class="wt-cap" style="position:static;display:inline-block;margin-bottom:.4rem">${X.g2Titre}</div>${cascade(X.g2,-1600)}<p style="margin:.3rem 0 0;font-size:.85rem;color:#111">${X.g2Bilan}</p></div>`);
   out.push(panel('boulangerie',[{x:3,w:30,o:P(SONIA,'content')},{x:66,w:30,o:ME('content')}],
-    [{x:2,y:22,w:47,t:20,h:"Donc je n'ai rien perdu… Mon argent est devenu un four, des factures à encaisser et moins de dettes !"},{x:55,y:30,w:43,t:75,h:"Exactement. Ton bénéfice est bien là. Juste pas sur ton compte."}],"Le lendemain matin, à la boulangerie."));
-  out.push(`<div class="wt-free"><h2>💬 Un conseil pour Sonia ?</h2>
-    ${W3.map((o,i)=>`<button class="wt-opt ${stW.c3===i?(o.ok?'ok':'ko'):''}" data-w3="${i}" ${stW.c3!=null?'disabled':''}>${o.t}</button>`).join('')}</div>`);
+    [{x:2,y:22,w:47,t:20,h:X.c8Sonia},{x:55,y:30,w:43,t:75,h:X.c8Moi}],X.c8Legende));
+  out.push(`<div class="wt-free"><h2>${X.j3Titre}</h2>
+    ${w3.map((o,i)=>`<button class="wt-opt ${stW.c3===i?(o.ok?'ok':'ko'):''}" data-w3="${i}" ${stW.c3!=null?'disabled':''}>${o.t}</button>`).join('')}</div>`);
   if(stW.c3==null) return finishWT(out);
-  const r=W3[stW.c3];
+  const r=w3[stW.c3];
+  if(!stW.rapporte){ stW.rapporte=true; AL.result({score:r.ok?1:0, max:1, done:true}); }
   out.push(panel('boulangerie',[{x:36,w:30,o:P(SONIA,r.e)}],[{x:4,y:10,w:48,t:80,h:r.r,k:r.ok?'':'cri'}],null));
-  out.push(`<div class="wt-free"><h2>FIN DE L'ÉPISODE 1</h2>
-    <p>📈 Le <b>bénéfice</b> (compte de résultat), c'est ce que Sonia a <b>gagné</b> dans l'année.</p>
-    <p>💳 La <b>trésorerie</b>, c'est l'argent qu'elle a <b>en poche</b>, à un instant donné.</p>
-    <p>Entre les deux : ce qu'on achète pour durer, ce qu'on attend des clients, et les dettes qu'on rembourse.</p>
-    ${r.ok?'':'<p><i>Psst : le meilleur conseil, c\'était de relancer les restaurants. Fais défiler vers le haut pour changer d\'avis… ou relis l\'épisode.</i></p>'}
-    <button class="wt-go" id="wt-restart">↺ Relire l'épisode</button></div>`);
+  out.push(`<div class="wt-free"><h2>${X.finTitre}</h2>
+    <p>${X.fin1}</p>
+    <p>${X.fin2}</p>
+    <p>${X.fin3}</p>
+    ${r.ok?'':`<p><i>${X.finPsst}</i></p>`}
+    <button class="wt-go" id="wt-restart">${X.relire}</button></div>`);
   return finishWT(out);
 }
 function finishWT(out){
@@ -165,10 +237,19 @@ function finishWT(out){
   document.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>{ stW.look=+b.dataset.look; stW.name=$('#wt-name').value; stW.shown=0; renderWebtoon(); });
   if($('#wt-name')) $('#wt-name').oninput=e=>stW.name=e.target.value;
   if($('#wt-start')) $('#wt-start').onclick=()=>{ stW.started=true; stW.shown=1; renderWebtoon(); };
-  document.querySelectorAll('[data-w1]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.w1; (W1[i].ok?stW.f1:stW.t1).add(i); stW.shown=Math.min(stW.shown,els.indexOf(b.closest('.wt-free'))+1); renderWebtoonKeep(); });
-  document.querySelectorAll('[data-w2]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.w2; if(W2[i].ok) stW.c2=i; else stW.t2.add(i); renderWebtoonKeep(); });
+  document.querySelectorAll('[data-w1]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.w1; (W1()[i].ok?stW.f1:stW.t1).add(i); stW.shown=Math.min(stW.shown,els.indexOf(b.closest('.wt-free'))+1); renderWebtoonKeep(); });
+  document.querySelectorAll('[data-w2]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.w2; if(W2()[i].ok) stW.c2=i; else stW.t2.add(i); renderWebtoonKeep(); });
   document.querySelectorAll('[data-w3]').forEach(b=>b.onclick=()=>{ stW.c3=+b.dataset.w3; renderWebtoonKeep(); });
   if($('#wt-restart')) $('#wt-restart').onclick=()=>{ stW={look:stW.look,name:stW.name,started:true,f1:new Set(),t1:new Set(),c2:null,t2:new Set(),c3:null,shown:1}; scrollTo(0,0); renderWebtoon(); };
 }
 function renderWebtoonKeep(){ const y=scrollY; renderWebtoon(); scrollTo(0,y); }
 
+AL.game('webtoon', {
+  icon:'book', section:'fun', ordre:22,
+  titre:"Webtoon",
+  carte:"Sonia a fait 18 000 € de bénéfice et n'a plus que 400 € sur son compte. Mène l'enquête, case après case.",
+  duree:"≈ 7 min · histoire à défiler",
+  sansContenu:true,
+  render(){ renderWebtoon(); }
+});
+})();

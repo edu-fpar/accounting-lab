@@ -46,6 +46,8 @@ AL.locale = () => AL.LANGS[AL.lang].locale;
 /** montant arrondi à l'unité, avec devise : 1 200 € / £1,200 */
 const eur = n => new Intl.NumberFormat(AL.locale(),{style:'currency',currency:AL.devise(),maximumFractionDigits:0}).format(n);
 /** montant à deux décimales sans devise, vide si 0 (tableaux d'écritures) */
+/** eur2(1520) → « 1 520,00 € » : montant au centime avec devise (relevés, écritures). */
+const eur2 = n => new Intl.NumberFormat(AL.locale(),{style:'currency',currency:AL.devise(),minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
 const num = n => n ? new Intl.NumberFormat(AL.locale(),{minimumFractionDigits:2,maximumFractionDigits:2}).format(n) : '';
 /** nombre entier séparé par milliers, sans devise */
 const fmt = n => new Intl.NumberFormat(AL.locale(),{maximumFractionDigits:0}).format(n);
@@ -53,6 +55,14 @@ const fmt = n => new Intl.NumberFormat(AL.locale(),{maximumFractionDigits:0}).fo
 const eurS = n => (n<0?'−':'')+eur(Math.abs(n));
 /** symbole de la devise seul */
 const curSym = () => (new Intl.NumberFormat(AL.locale(),{style:'currency',currency:AL.devise()}).formatToParts(0).find(p=>p.type==='currency')||{}).value||'€';
+/** tableEcriture([{c:'512',l:'Banque',d:100,cr:0}…], {cls:i=>'…'}) : tableau HTML d'une écriture, avec totaux. */
+function tableEcriture(lignes, opts={}){
+  const td=lignes.reduce((a,x)=>a+(x.d||0),0), tc=lignes.reduce((a,x)=>a+(x.cr||0),0);
+  return `<table><thead><tr><th>${t('Compte')}</th><th>${t('Intitulé')}</th><th class="num">${t('Débit')}</th><th class="num">${t('Crédit')}</th></tr></thead><tbody>
+  ${lignes.map((x,i)=>`<tr data-i="${i}" class="${opts.cls?opts.cls(i):''}"><td class="acc">${esc(x.c)}</td><td>${esc(x.l)}</td><td class="num">${num(x.d)}</td><td class="num">${num(x.cr)}</td></tr>`).join('')}
+  <tr><td></td><td class="muted">${t('Totaux')}</td><td class="num"><b>${num(td)}</b></td><td class="num"><b>${num(tc)}</b></td></tr></tbody></table>`;
+}
+AL.tableEcriture = tableEcriture;
 
 /* ---------- thème jour / nuit ---------- */
 function setTheme(th){document.documentElement.dataset.theme=th;store.set('al-theme',th);const b=$('#theme');if(b)b.innerHTML=ic(th==='dark'?'sun':'moon');}
@@ -263,7 +273,7 @@ AL.importDialog = g => {
     d.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; d.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b)); d.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==tab); });
     const msg = (ok, h) => d.querySelector('#al-imp-msg').innerHTML = `<div class="fb ${ok?'ok':'ko'}" style="margin:.6rem 0 0">${h}</div>`;
     const take = (texts, url) => { const ids=[];
-      for(const md of texts){ try{ const p=AL.addPack(md,'test'); const gg=Object.values(AL.games).find(x=>x.pack===p.meta.jeu); if(gg.load) gg.load(p); AL.packs=AL.packs.filter(x=>x!==p); ids.push(AL.imports.save(md)); }
+      for(const md of texts){ try{ const p=AL.addPack(md,'test'); const gg=Object.values(AL.games).find(x=>x.pack===p.meta.jeu); if(gg.load){ gg.load(p); delete loaded[gg.id]; } AL.packs=AL.packs.filter(x=>x!==p); ids.push(AL.imports.save(md)); }
         catch(e){ msg(false, `<b>${t("Contenu refusé")}</b> : ${esc(e.message)}`); return; } }
       if(!ids.length) return;
       const p=AL.packs.find(x=>x.id===ids[0]), gg=Object.values(AL.games).find(x=>x.pack===p.meta.jeu);
@@ -321,7 +331,7 @@ AL.start = () => {
 AL.renderHome = () => {
   const G = Object.values(AL.games).sort((a,b)=>(a.ordre||0)-(b.ordre||0));
   const card = g => { const p = g.sansContenu?null:AL.choosePack(g,{});
-    return `<a class="card home-card" href="#${g.id}"><div class="big">${ic(g.icon)}</div><h2>${esc((p&&p.meta.carte_titre)||t(g.titre))}</h2><p>${esc((p&&p.meta.carte)||t(g.carte))}</p><span class="tag">${esc(t(g.duree))}</span></a>`; };
+    return `<a class="card home-card" href="#${g.id}"><div class="big">${ic(g.icon)}</div><h2>${esc((p&&(p.meta['carte_titre_'+g.id]||(g.pack===g.id&&p.meta.carte_titre)))||t(g.titre))}</h2><p>${esc((p&&(p.meta['carte_'+g.id]||(g.pack===g.id&&p.meta.carte)))||t(g.carte))}</p><span class="tag">${esc(t(g.duree))}</span></a>`; };
   $('#app').innerHTML = `<h1>Accounting Lab</h1>
     <p class="lead">${t("Des exercices courts pour s'entraîner à ce que le logiciel comptable ne fait pas à ta place : <b>repérer une erreur</b>, <b>choisir et défendre une méthode</b>, <b>rattacher une opération à la bonne année</b>.")}</p>
     ${AL.SECTIONS.map(([s,n],i)=>{ const L=G.filter(g=>g.section===s); return L.length?`${i?`<div class="section-title">${t(n)}</div>`:''}<div class="grid3">${L.map(card).join('')}</div>`:''; }).join('')}`;
