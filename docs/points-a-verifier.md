@@ -65,7 +65,35 @@ Statuts : ❓ à vérifier · 💬 réponse reçue · ✅ confirmé · ✏️ co
 | AL-FOOT-06 | Fin d'exercice · `frise/foot` | Prime de qualification à payer : charges sociales seulement mentionnées. | Faut-il les chiffrer ? | ❓ |
 | AL-FOOT-07 | Les tours du bilan · `tours/fff` | Bilans réels FFF 2021-2025 regroupés en postes ; écarts d'arrondi de ±1 k€ corrigés. Lecture « la trésorerie a été placée à long terme » (baisse des disponibilités, hausse des immobilisations financières). | Lecture prudente et juste ? | ❓ |
 | AL-FOOT-08 | Clés de répartition · `cles/foot-feminin` | Les déplacements plus longs de la section féminine sont attribués à la rareté des équipes féminines ; avec une clé « km » appliquée à tout, la section paraît déficitaire à tort. | Hypothèses réalistes pour un club amateur ? | ❓ |
+| AL-FOOT-09 | Charge ou immo ? · `swipe/foot-feminin` | Association sans TVA récupérable : montants affichés TTC (`montants: TTC`), coût d'entrée TTC. Tolérance de 500 € présentée comme une facilité. | Seuil à apprécier TTC pour une entité non assujettie ? | ❓ |
+| AL-FOOT-10 | Charge ou immo ? · `swipe/foot-feminin` | Projecteurs LED sur le terrain municipal : « ça dépend » (2181 agencement sur bien d'autrui, ou participation à un financement de la commune en charge). Maillots à 1 600 € en charge (durée possible de deux saisons). Buts mobiles en 2188 (2154 possible). | Traitements défendables ? | ❓ |
+| AL-FOOT-11 | L'appli bancaire · `banque/foot-feminin` | Partenaire local à 800 € en 706 (parrainage avec panneau) ; arbitrage prélevé par le district en 6228 (467 District possible). | Parrainage ou mécénat ? Compte de l'arbitrage ? | ❓ |
+| AL-FOOT-12 | Photo ou film ? · `photofilm/foot` | Sponsor payé d'avance rangé dans « Dettes » (produit constaté d'avance simplifié) ; amortissement du droit d'un attaquant au mois (720 000 / 36) ; univers « joueur pro » : patrimoine d'une personne, usure de la voiture traitée comme un amortissement. | Simplifications acceptables au niveau 1 ? | ❓ |
+| AL-FOOT-13 | Webtoon · `webtoon/foot` | Droits TV du dernier trimestre gagnés mais pas encore versés ; amortissement du droit sur le joueur sur les 3 ans du contrat (1 M€ par saison). | Lecture juste pour un club de Ligue 2 ? | ❓ |
 
 ---
 
 *Ajouter un point* : une ligne dans le bon tableau, la référence suivante, statut ❓. *Après une réponse* : passer le statut à 💬, puis ✅ ou ✏️ avec un lien vers la réponse et la modification.
+
+
+## Vie étudiante (FR) — `AL-JEUNES`
+
+| Réf. | Jeu · contenu | Choix actuel | Question | Statut |
+|---|---|---|---|---|
+| AL-JEUNES-01 | Charge ou immo ? · `swipe/jeunes` | Jade, micro-entrepreneuse, est jouée « comme si elle tenait une vraie comptabilité » ; montants présentés hors taxes alors qu'elle est souvent en franchise de TVA. | Afficher TTC (`montants: TTC`) et apprécier le seuil de 500 € TTC ? | ❓ |
+| AL-JEUNES-02 | Charge ou immo ? · `swipe/jeunes` | Smartphone à usage mixte : « ça dépend » (inscription au patrimoine professionnel au choix), immo défendable ; forfait téléphone : charge pour la part pro. | Faut-il demander la quote-part pro ? | ❓ |
+| AL-JEUNES-03 | L'appli bancaire · `banque/jeunes` | Virement de la plateforme enregistré en 512 à son lancement (arrivée le mois suivant) ; chèque de mamie = prêt pour le stock ; commission de l'appli de paiement en 627. | Compte de tiers jusqu'à réception ? Prêt (1688) ou apport (108) ? 627 ou 622 ? | ❓ |
+| AL-JEUNES-04 | Trio · `trio/jeunes`, `banque/jeunes` | Cotisations Urssaf de la micro-entrepreneuse en 646 (cotisations personnelles de l'exploitant). | Convention acceptable alors qu'en régime micro elles ne se déduisent pas ? | ❓ |
+| AL-JEUNES-05 | Webtoon · `webtoon/jeunes` | Sneakers achetées et pas encore revendues présentées comme du stock (pas une charge de l'année) ; prêt des parents remboursé ; ordi amorti sur 3 ans. | Lecture juste pour une micro-entreprise ? | ❓ |
+
+## Start-up de mode en ligne (FR) — `AL-START`
+
+| Réf. | Jeu · contenu | Choix actuel | Question | Statut |
+|---|---|---|---|---|
+| AL-START-01 | Plusieurs jeux · thème `startup` | Le prêt d'honneur, accordé personnellement aux fondateurs, est prêté à la SAS : compte courant d'associés (455) ; ses « échéances » sont des remboursements de la SAS aux fondateurs. | Présentation juste ? | ❓ |
+| AL-START-02 | Charge ou immo ? · `swipe/startup` | Dépôt de marque à l'INPI en 205 (« ça dépend » défendable) ; la carte dit que la tolérance de 500 € ne s'applique pas à une marque. | PCG 212-3 (marques créées en interne) vise-t-il les frais de dépôt ? | ❓ |
+| AL-START-03 | Charge ou immo ? · `swipe/startup` | Frais de constitution de la SAS en charge (méthode de référence), 201 défendable ; création du site : « ça dépend » (étude en charge, développement en 205) alors que la boutique tourne sur une solution par abonnement. | Traitements défendables ? | ❓ |
+| AL-START-04 | L'appli bancaire · `banque/startup` | Pub facturée hors TVA depuis un autre pays de l'UE, autoliquidation laissée de côté (c'est dit) ; commissions de la plateforme de paiement en 627, sans TVA. | Simplification acceptable au niveau 1 ? | ❓ |
+| AL-START-05 | Photo ou film ? · `photofilm/startup` | Commission du drop en charge dès le versement alors que la vente n'est comptée qu'à la livraison ; retour client montré comme vente annulée (−350) et sweats revenus en stock (+220), deux tachés sortis ensuite en perte. | Lecture juste ? | ❓ |
+| AL-START-06 | Plusieurs jeux · thème `startup` | Sweats de l'atelier en marchandises (607), comme des produits finis. | Matières premières ou production si Ourlet brode elle-même ? | ❓ |
+| AL-START-07 | Webtoon · `webtoon/startup` | 750 sweats payés et pas encore vendus présentés comme du stock ; brodeuse amortie sur 5 ans (1 600 € par an). | Lecture juste ? | ❓ |

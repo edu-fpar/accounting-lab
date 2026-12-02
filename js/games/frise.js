@@ -104,7 +104,7 @@ function renderFrise(){
 }
 
 AL.game('frise', {
-  icon:'cal', section:'classique', ordre:3, masque:true,   // variante à liste déroulante : on montre la version tactile (frise-tap)
+  icon:'cal', section:'classique', ordre:92, masque:true,   // variante à liste déroulante : on montre la version tactile (frise-tap)
   titre:"Fin d'exercice",
   carte:"Charges payées d'avance, factures en retard, loyers encaissés… Place chaque opération dans la bonne année.",
   duree:"≈ 10 min · travaux d'inventaire",

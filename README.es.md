@@ -12,12 +12,12 @@ Ejercicios cortos y juegos para practicar lo que el programa de contabilidad no 
 
 | Sección | Juegos |
 |---|---|
-| Ejercicios | Primero, el error · Claves de reparto |
-| Estilo app móvil | ¿Gasto o inmovilizado? (swipe) · La app del banco (conciliación) · Cierre del ejercicio táctil (ajustes, control deslizante y botones) |
 | Para divertirse | Mensajes del cliente en directo (con Max, el comentarista) · Trío contable · Webtoon · ¿Foto o película? · La rueda de las cuentas (nivel 1 en español) |
+| Estilo app móvil | ¿Gasto o inmovilizado? (swipe) · La app del banco (conciliación) |
 | Lienzos 2D y 3D | La balanza del balance · La fontanería de la tesorería · Las torres del balance |
+| Ejercicios | Primero, el error · Claves de reparto · Cierre del ejercicio táctil (ajustes, control deslizante y botones) |
 
-La página de inicio empieza por los **temas**; cada tema tiene su página con sus juegos y niveles. Dos variantes más antiguas siguen disponibles con un enlace directo, sin aparecer en las páginas de inicio: el cierre del ejercicio con listas desplegables (`#frise`) y la mensajería sin comentarista (`#messages`).
+La página de inicio empieza por los **temas**; cada tema tiene su página con sus juegos y niveles, primero los juegos para divertirse y al final los ejercicios clásicos. Dos variantes más antiguas siguen disponibles con un enlace directo, sin aparecer en las páginas de inicio: el cierre del ejercicio con listas desplegables (`#frise`) y la mensajería sin comentarista (`#messages`).
 
 ## Tres idiomas, tres contabilidades
 

@@ -2,6 +2,7 @@
 
 Des factures défilent une par une ; l'étudiant les fait glisser vers **charge** (gauche), **immobilisation** (droite) ou **ça dépend** (haut).
 
+- En-tête : `montants: TTC` si l'entité ne récupère pas la TVA (association, micro-entreprise en franchise) ; sinon les montants sont affichés hors taxes.
 - Introduction (avant la première section) : consigne affichée à côté du téléphone.
 - `## @bilan` : texte affiché sous le récapitulatif final.
 - Une section `## Objet de la facture` par carte :
@@ -9,7 +10,7 @@ Des factures défilent une par une ; l'étudiant les fait glisser vers **charge*
 | Champ | Obligatoire | Rôle |
 |---|---|---|
 | `fournisseur` | non | nom du fournisseur |
-| `montant` | oui | montant hors taxes |
+| `montant` | oui | montant hors taxes (ou TTC avec `montants: TTC` dans l'en-tête) |
 | `icone` | non | pictogramme : `laptop`, `print`, `box`, `truck`, `wrench`, `cog`, `key`, `cloud`, `users`, `building`, `globe`, `coin`, `bank` |
 | `contexte` | non | une phrase d'indice sous le montant |
 | `reponse` | oui | `charge`, `immo` ou `depend` |

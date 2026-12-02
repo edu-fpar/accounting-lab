@@ -221,7 +221,7 @@ function renderTrio(){
 }
 
 AL.game('trio', {
-  icon:'grid', section:'fun', ordre:21,
+  icon:'grid', section:'fun', ordre:11,
   titre:"Trio compta",
   carte:"Aligne trois éléments de la même famille : actif, passif, charges ou produits. Sans couleurs pour t'aider !",
   duree:"≈ 5 min · jeu",

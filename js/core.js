@@ -202,7 +202,7 @@ AL.game = (id, def) => { def.id=id; def.pack=def.pack||id; AL.games[id]=def; ret
 /** Jeux visibles (menu, accueil, thèmes), et jeu qui ouvre un type de contenu : la variante visible d'abord. */
 AL.visibles = () => Object.values(AL.games).filter(g=>!g.masque);
 AL.jeuPour = jeu => { const L=Object.values(AL.games).filter(g=>g.pack===jeu); return L.find(g=>!g.masque)||L[0]; };
-AL.SECTIONS = [['classique',"Exercices"],['mobile',"Façon appli mobile"],['fun',"Pour s'amuser (et comprendre)"],['canevas',"Canevas 2D et 3D"]];
+AL.SECTIONS = [['fun',"Pour s'amuser (et comprendre)"],['mobile',"Façon appli mobile"],['canevas',"Canevas 2D et 3D"],['classique',"Exercices"]];   // les exercices classiques en dernier
 
 /* ---------- route : #jeu/theme/niveau?etape=3&src=https://… ---------- */
 AL.parseHash = () => { const h=decodeURIComponent((location.hash||'').replace(/^#\/?/,'')); const [path,q]=h.split('?');

@@ -129,7 +129,7 @@ function fin(){
 }
 
 AL.game('frise-tap', {
-  icon: 'cal', section: 'mobile', ordre: 15, pack: 'frise',
+  icon: 'cal', section: 'classique', ordre: 95, pack: 'frise',
   titre: "Fin d'exercice · tactile",
   court: "Fin d'exercice (tactile)",
   carte: "La frise version téléphone : un curseur pour le montant, des badges à toucher, un écran par opération.",

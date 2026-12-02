@@ -29,8 +29,8 @@ Ton travail : produire des fichiers `.md` **justes en comptabilité**, **jouable
 | `balance` | équilibre du bilan opération par opération | `references/balance.md` |
 | `plomberie` | trésorerie et résultat ne sont pas la même chose | `references/plomberie.md` |
 | `tours` | évolution du bilan sur plusieurs années | `references/tours.md` |
-
-Le `webtoon` n'a pas de contenu importable.
+| `roue` | envoyer chaque poste dans le bon tuyau (actif ou passif, charge ou produit) | `references/roue.md` |
+| `webtoon` | histoire en cases : bénéfice ≠ trésorerie (fuites d'argent, amortissement) | `references/webtoon.md` |
 
 ## Démarche
 

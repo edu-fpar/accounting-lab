@@ -12,12 +12,12 @@ Des exercices courts et des jeux pour s'entraîner à ce que le logiciel comptab
 
 | Section | Jeux |
 |---|---|
-| Exercices | Erreur d'abord · Clés de répartition |
-| Façon appli mobile | Charge ou immo ? (swipe) · L'appli bancaire (rapprochement) · Fin d'exercice tactile (régularisations, curseur et badges) |
 | Pour s'amuser | Messages client en live (avec Max, le commentateur) · Trio compta · Webtoon · Photo ou film ? · La roue des comptes |
+| Façon appli mobile | Charge ou immo ? (swipe) · L'appli bancaire (rapprochement) |
 | Canevas 2D et 3D | La balance du bilan · La plomberie de la trésorerie · Les tours du bilan |
+| Exercices | Erreur d'abord · Clés de répartition · Fin d'exercice tactile (régularisations, curseur et badges) |
 
-L'accueil propose d'abord les **thèmes** (la boulangerie, une petite entreprise, la vie étudiante, la Fédération française de football, foot masculin, foot féminin) ; chaque thème a sa page avec ses jeux et leurs niveaux (`#theme/boulangerie`). Réglages (⚙) : animations et humour (sobre, fun, trash).
+L'accueil propose d'abord les **thèmes** (la boulangerie, une petite entreprise, la vie étudiante, une marque de mode en ligne, la Fédération française de football, foot masculin, foot féminin) ; chaque thème a sa page avec ses jeux et leurs niveaux (`#theme/boulangerie`), les jeux pour s'amuser d'abord et les exercices classiques à la fin. Le webtoon lit aussi un contenu : un épisode par thème (boulangerie, foot, vie étudiante, start-up). Réglages (⚙) : animations et humour (sobre, fun, trash).
 
 Deux variantes plus anciennes restent accessibles par lien direct, sans apparaître dans les accueils : la fin d'exercice à listes déroulantes (`#frise`) et la messagerie sans commentateur (`#messages`).
 

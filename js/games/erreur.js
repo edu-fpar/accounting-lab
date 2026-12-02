@@ -104,7 +104,7 @@ function bilan1(){
 }
 
 AL.game('erreur', {
-  icon:'alert', section:'classique', ordre:1,
+  icon:'alert', section:'classique', ordre:90,
   titre:"Erreur d'abord",
   carte:"Des écritures équilibrées, acceptées par le logiciel… et fausses. Trouve la ligne fautive et explique pourquoi.",
   duree:"≈ 10 min · comptabilité générale",

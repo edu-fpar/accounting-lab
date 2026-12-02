@@ -127,7 +127,7 @@ function renderPF(){
 }
 
 AL.game('photofilm', {
-  icon:'camera', section:'fun', ordre:23,
+  icon:'camera', section:'fun', ordre:13,
   titre:"Photo ou film ?",
   carte:"Le bilan, c'est une photo. Le compte de résultat, c'est un film. Vérifie-le en suivant un mois de ta vie, moment après moment.",
   duree:"≈ 5 min · bilan et compte de résultat",

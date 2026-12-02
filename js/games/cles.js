@@ -124,7 +124,7 @@ function renderCles(){
 }
 
 AL.game('cles', {
-  icon:'scale', section:'classique', ordre:2,
+  icon:'scale', section:'classique', ordre:91,
   titre:"Clés de répartition",
   carte:"Des produits, des charges communes à partager. Change la clé de répartition et regarde un produit devenir « déficitaire ».",
   duree:"≈ 10 min · comptabilité de gestion",

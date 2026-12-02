@@ -471,7 +471,7 @@ function startCanvas(){
 }
 
 AL.game('roue', {
-  icon:'wheel', section:'fun', ordre:25,
+  icon:'wheel', section:'fun', ordre:15,
   titre:"La roue des comptes", court:"Roue",
   carte:"Fais tourner la roue et envoie chaque bille dans le bon tuyau : actif ou passif, charge ou produit, puis les comptes du plan comptable.",
   duree:"≈ 5 min par niveau · tourner, pichenette",

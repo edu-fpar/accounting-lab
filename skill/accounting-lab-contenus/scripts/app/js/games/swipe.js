@@ -17,7 +17,8 @@ function load(pack){
     return {obj:it.titre, four:f.fournisseur||'', mt:AL.n(f.montant), ic:f.icone||'box', ctx:f.contexte||'', rep,
       aussi:AL.list(f.aussi).map(x=>x.toLowerCase()).filter(x=>REPS.includes(x)), cpt:f.compte||'', expl:it.texte}; });
   if(!SW.length) throw new Error(t("Aucune carte : ajoute au moins une section « ## »."));
-  D = {intro: doc.intro.texte, bilan: doc.special.bilan ? doc.special.bilan.texte : ''};
+  // montants: TTC pour une association ou une entreprise qui ne récupère pas la TVA (par défaut : HT)
+  D = {intro: doc.intro.texte, bilan: doc.special.bilan ? doc.special.bilan.texte : '', tx: /^ttc$/i.test(pack.meta.montants||'') ? t('TTC') : t('HT')};
   st = {i:0, res:[], show:false};
   return {SW, D};
 }
@@ -28,7 +29,7 @@ function swCard(c, cls, first){
     <div class="pict">${ic(c.ic)}</div>
     <div class="sw-four">${esc(c.four)}</div>
     <div class="sw-obj">${esc(c.obj)}</div>
-    <div class="sw-mt">${eur(c.mt)} <small>${t('HT')}</small></div>
+    <div class="sw-mt">${eur(c.mt)} <small>${D.tx}</small></div>
     <div class="sw-ctx">${esc(c.ctx)}</div>
     ${first?`<div class="sw-hint">${ic('left')} ${t('glisse à gauche : <b>charge</b>')}<br>${t('glisse à droite : <b>immobilisation</b>')} ${ic('right')}<br>${ic('up')} ${t('vers le haut : <b>ça dépend</b>')}</div>`:''}
   </div>`;
@@ -53,7 +54,7 @@ function renderSwipe(){
       <div class="vt">${ic(v==='ko'?'x':'check')} ${v==='ok'?t('Bien joué'):v==='def'?t('Défendable'):t('Pas cette fois')}</div>
       <p style="margin:.2rem 0">${t('Ta réponse :')} <span class="chip ${a}">${lbl(a)}</span></p>
       <p style="margin:.2rem 0 .8rem">${t('Réponse attendue :')} <span class="chip ${c.rep}">${lbl(c.rep)}</span></p>
-      <div class="sw-four">${esc(c.obj)} · ${eur(c.mt)} ${t('HT')}</div>
+      <div class="sw-four">${esc(c.obj)} · ${eur(c.mt)} ${D.tx}</div>
       ${c.cpt?`<p style="margin:.6rem 0"><b>${esc(c.cpt)}</b></p>`:''}
       <div style="margin:0">${AL.md.html(c.expl)}</div>
       <p class="sw-hint" style="margin-top:.9rem">${ic('left')} ${t('glisse la carte pour passer à la suivante')} ${ic('right')}</p></div>`;
@@ -112,7 +113,7 @@ function renderSwipe(){
 }
 
 AL.game('swipe', {
-  icon:'hand', section:'mobile', ordre:10,
+  icon:'hand', section:'mobile', ordre:20,
   titre:"Charge ou immo ?", court:"Charge ou immo ?",
   carte:"Des factures à trancher d'un geste : à gauche, à droite… ou vers le haut quand la vraie réponse est « ça dépend ».",
   duree:"≈ 5 min · glisser",

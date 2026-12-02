@@ -174,7 +174,7 @@ function renderBanque(){
 }
 
 AL.game('banque', {
-  icon:'bank', section:'mobile', ordre:11,
+  icon:'bank', section:'mobile', ordre:21,
   titre:"L'appli bancaire", court:"Appli bancaire",
   carte:"L'appli de la banque d'un côté, le compte banque de la compta de l'autre. Pointe les opérations, trouve les écarts, rapproche les deux soldes.",
   duree:"≈ 10 min · toucher pour relier",
