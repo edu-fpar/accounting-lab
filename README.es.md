@@ -17,7 +17,7 @@ Ejercicios cortos y juegos para practicar lo que el programa de contabilidad no 
 | Lienzos 2D y 3D | La balanza del balance · La fontanería de la tesorería · Las torres del balance |
 | Ejercicios | Primero, el error · Claves de reparto · Cierre del ejercicio táctil (ajustes, control deslizante y botones) |
 
-La página de inicio empieza por los **temas** (la panadería, una pyme, la vida de estudiante, una marca de moda online, adaptados a la contabilidad española; los temas de fútbol solo existen en francés); cada tema tiene su página con sus juegos y niveles, primero los juegos para divertirse y al final los ejercicios clásicos. Dos variantes más antiguas siguen disponibles con un enlace directo, sin aparecer en las páginas de inicio: el cierre del ejercicio con listas desplegables (`#frise`) y la mensajería sin comentarista (`#messages`).
+La página de inicio empieza por los **temas** (la panadería, una pyme, la vida de estudiante, una marca de moda online, fútbol masculino, fútbol femenino, adaptados a la contabilidad española; el tema de la Federación Francesa de Fútbol solo existe en francés); cada tema tiene su página con sus juegos y niveles, primero los juegos para divertirse y al final los ejercicios clásicos. Dos variantes más antiguas siguen disponibles con un enlace directo, sin aparecer en las páginas de inicio: el cierre del ejercicio con listas desplegables (`#frise`) y la mensajería sin comentarista (`#messages`).
 
 ## Tres idiomas, tres contabilidades
 
