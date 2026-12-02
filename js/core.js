@@ -168,7 +168,7 @@ AL.packsFor = jeu => { const all=AL.packs.filter(p=>p.meta.jeu===jeu);
 /** Thèmes de la langue courante (un thème absent de cette langue est pris en français) :
     [{id, titre, langue, jeux:[{g, packs:[…par niveau]}]}], les thèmes les plus fournis d'abord. */
 AL.themes = () => {
-  const G = Object.values(AL.games).filter(g=>!g.sansContenu).sort((a,b)=>(a.ordre||0)-(b.ordre||0)), T = new Map();
+  const G = AL.visibles().filter(g=>!g.sansContenu).sort((a,b)=>(a.ordre||0)-(b.ordre||0)), T = new Map();
   for(const g of G) for(const p of AL.packsFor(g.pack)){
     const th = T.get(p.meta.theme) || {id:p.meta.theme, titre:p.meta.theme_titre, langue:p.meta.langue, importe:false, jeux:[]};
     let j = th.jeux.find(x=>x.g===g); if(!j){ j={g, packs:[]}; th.jeux.push(j); }
@@ -194,9 +194,14 @@ AL.imports = { list(){ try{ return JSON.parse(store.get('al-imports')||'[]'); }c
      load(pack) → données   : lit pack.doc et remet l'état du jeu à zéro
      render(ctx)            : dessine dans #app ; ctx = {pack, data, etape}
      sansContenu            : vrai si le jeu n'a pas (encore) de contenu importable
+     masque                 : vrai pour une variante gardée mais absente des accueils et du menu
+                              (son lien direct marche toujours ; un contenu partagé ouvre la variante visible)
    }
    ========================================================= */
 AL.game = (id, def) => { def.id=id; def.pack=def.pack||id; AL.games[id]=def; return def; };
+/** Jeux visibles (menu, accueil, thèmes), et jeu qui ouvre un type de contenu : la variante visible d'abord. */
+AL.visibles = () => Object.values(AL.games).filter(g=>!g.masque);
+AL.jeuPour = jeu => { const L=Object.values(AL.games).filter(g=>g.pack===jeu); return L.find(g=>!g.masque)||L[0]; };
 AL.SECTIONS = [['classique',"Exercices"],['mobile',"Façon appli mobile"],['fun',"Pour s'amuser (et comprendre)"],['canevas',"Canevas 2D et 3D"]];
 
 /* ---------- route : #jeu/theme/niveau?etape=3&src=https://… ---------- */
@@ -220,7 +225,7 @@ const loaded = {};   // données déjà lues, par jeu
 async function route(){
   const r = AL.parseHash(); keyHandler = null;
   if(r.src){ try{ const md=await (await fetch(r.src)).text(); const id=AL.imports.save(md); const p=AL.packs.find(x=>x.id===id);
-      location.replace(location.pathname+location.search+AL.hashFor(r.jeu!=='accueil'?r.jeu:Object.values(AL.games).find(g=>g.pack===p.meta.jeu).id,p,r.etape)); return; }
+      location.replace(location.pathname+location.search+AL.hashFor(r.jeu!=='accueil'?r.jeu:AL.jeuPour(p.meta.jeu).id,p,r.etape)); return; }
     catch(e){ alert(t("Impossible de charger le contenu : {e}",{e:e.message})); } }
   const g = AL.games[r.jeu];
   document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.r===(g?g.id:'accueil')));
@@ -288,10 +293,10 @@ AL.importDialog = g => {
     d.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; d.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b)); d.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==tab); });
     const msg = (ok, h) => d.querySelector('#al-imp-msg').innerHTML = `<div class="fb ${ok?'ok':'ko'}" style="margin:.6rem 0 0">${h}</div>`;
     const take = (texts, url) => { const ids=[];
-      for(const md of texts){ try{ const p=AL.addPack(md,'test'); const gg=Object.values(AL.games).find(x=>x.pack===p.meta.jeu); if(gg.load){ gg.load(p); delete loaded[gg.id]; } AL.packs=AL.packs.filter(x=>x!==p); ids.push(AL.imports.save(md)); }
+      for(const md of texts){ try{ const p=AL.addPack(md,'test'); const gg=AL.jeuPour(p.meta.jeu); if(gg.load){ gg.load(p); delete loaded[gg.id]; } AL.packs=AL.packs.filter(x=>x!==p); ids.push(AL.imports.save(md)); }
         catch(e){ msg(false, `<b>${t("Contenu refusé")}</b> : ${esc(e.message)}`); return; } }
       if(!ids.length) return;
-      const p=AL.packs.find(x=>x.id===ids[0]), gg=Object.values(AL.games).find(x=>x.pack===p.meta.jeu);
+      const p=AL.packs.find(x=>x.id===ids[0]), gg=AL.jeuPour(p.meta.jeu);
       d.close(); location.hash = AL.hashFor(gg.id,p) + (url?`?src=${encodeURIComponent(url)}`:''); if(!url) AL.reload(); };
     d.querySelector('#al-imp-go').onclick = async () => {
       if(tab==='coller'){ const v=d.querySelector('#al-md').value.trim(); if(!v) return msg(false,t("Colle d'abord un contenu.")); take([v]); }
@@ -344,7 +349,7 @@ AL.shareDialog = (g, p) => {
 AL.start = () => {
   document.documentElement.lang = AL.lang;
   if (!window.AL_SCORM_DATA) document.title = t("Accounting Lab — exercices de comptabilité");
-  const G = Object.values(AL.games).sort((a,b)=>(a.ordre||0)-(b.ordre||0));
+  const G = AL.visibles().sort((a,b)=>(a.ordre||0)-(b.ordre||0));
   $('#nav').innerHTML = `<a href="#accueil" data-r="accueil" title="${esc(t("Accueil"))}">${ic('home')}<span>${t("Accueil")}</span></a>` +
     AL.SECTIONS.map(([s],i)=>(i?'<span class="sep"></span>':'')+G.filter(g=>g.section===s).map(g=>`<a href="#${g.id}" data-r="${g.id}" title="${esc(t(g.titre))}">${ic(g.icon)}<span>${t(g.court||g.titre)}</span></a>`).join('')).join('');
   $('#lang').innerHTML = Object.entries(AL.LANGS).map(([k,v])=>`<option value="${k}" ${k===AL.lang?'selected':''}>${k.toUpperCase()}</option>`).join('');
@@ -378,7 +383,7 @@ AL.renderTheme = id => {
     catch(e){ m.textContent=e.message; } };
 };
 AL.renderHome = () => {
-  const G = Object.values(AL.games).sort((a,b)=>(a.ordre||0)-(b.ordre||0));
+  const G = AL.visibles().sort((a,b)=>(a.ordre||0)-(b.ordre||0));
   const card = g => { const p = g.sansContenu?null:AL.choosePack(g,{});
     return `<a class="card home-card" href="#${g.id}"><div class="big">${ic(g.icon)}</div><h2>${esc((p&&(p.meta['carte_titre_'+g.id]||(g.pack===g.id&&p.meta.carte_titre)))||t(g.titre))}</h2><p>${esc((p&&(p.meta['carte_'+g.id]||(g.pack===g.id&&p.meta.carte)))||t(g.carte))}</p><span class="tag">${esc(t(g.duree))}</span></a>`; };
   const T = AL.themes();

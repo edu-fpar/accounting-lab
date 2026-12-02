@@ -42,7 +42,7 @@ const packs = [];
 for (const md of mds) { try { const p = AL.addPack(md, 'scorm'); if (!packs.some(x => x.id === p.id)) packs.push(p); } catch (e) { console.error(e); } }
 const ids = new Set(packs.map(p => p.id));
 const depart = packs.find(p => p.id === D.depart) || packs[0];
-const jeuDe = p => (D.jeu && AL.games[D.jeu] && AL.games[D.jeu].pack === p.meta.jeu) ? D.jeu : Object.values(AL.games).find(g => g.pack === p.meta.jeu).id;
+const jeuDe = p => (D.jeu && AL.games[D.jeu] && AL.games[D.jeu].pack === p.meta.jeu) ? D.jeu : AL.jeuPour(p.meta.jeu).id;
 const accueil = () => D.portee === 'theme' ? `#theme/${D.theme}` : AL.hashFor(jeuDe(depart), depart);
 document.documentElement.classList.add('al-scorm', 'al-scorm-' + (D.portee || 'niveau'));
 // on ne montre que les contenus exportés (sinon les sélecteurs de thème proposeraient les contenus intégrés)

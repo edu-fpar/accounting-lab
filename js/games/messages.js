@@ -185,7 +185,7 @@ function makeChat(cfg){
 
 const chat = makeChat({id:'messages', live:false});
 AL.game('messages', {
-  icon:'chat', section:'mobile', ordre:12,
+  icon:'chat', section:'mobile', ordre:12, masque:true,   // on montre la version live (Max le commentateur)
   titre:"Messages client", court:"Messages client",
   carte:"Un client t'envoie ses pièces par messagerie. Choisis le compte… ou demande-lui une précision quand il en manque une.",
   duree:"≈ 5 min · conversation",
