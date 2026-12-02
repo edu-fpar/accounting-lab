@@ -38,6 +38,7 @@ Statuts : ❓ à vérifier · 💬 réponse reçue · ✅ confirmé · ✏️ co
 | AL-UK-08 | Year-end adjustments · `frise/entreprise` | Accrual enregistré **sans TVA** (récupérable seulement à réception de la facture). | Correct ? | ❓ |
 | AL-UK-09 | Client messages · `messages/boulangerie` | La distinction 601/607 n'existant pas, farine = « Purchases – ingredients (cost of sales) » ; canettes pour le personnel = **Staff welfare**. | Imputations vraisemblables pour une petite société ? | ❓ |
 | AL-UK-10 | Client messages · `messages/boulangerie` | Le compte courant d'associé devient le **director's loan account** ; l'acompte reçu = payments received on account. | Correct ? | ❓ |
+| AL-UK-11 | The accounts wheel · `roue/boulangerie` (niveau 1, EN) | Deux tuyaux « Assets » / « Liabilities » : le capital de Sonia part dans « Liabilities » (capitaux propres côté passif, comme en France). | Faut-il nommer le tuyau « Liabilities and equity » pour coller à la présentation britannique ? Niveaux 2 et 3 encore en français seulement. | ❓ |
 
 ## Espagne (PGC 2007) — `AL-ES`
 
