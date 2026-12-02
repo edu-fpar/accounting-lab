@@ -4,7 +4,9 @@
  * Usage : node tools/captures.mjs                 → tout (3 langues × jeux × vues)
  *         node tools/captures.mjs fr swipe        → filtre : langue(s) et/ou jeu(x)
  *         node tools/captures.mjs og              → seulement og-fr.png, og-en.png, og-es.png (racine)
- * Rangement : captures/<langue>/<jeu>/<vue>-<theme>-<ecran>.png
+ * Par défaut, 2 images par jeu et par langue, en variant vue, thème et écran d'un jeu à l'autre
+ * (≈ 80 images) ; --tout : toutes les combinaisons (≈ 280 images, lourd).
+ * Rangement : captures/<langue>/<jeu>/<vue>-<theme>-<ecran>.jpg
  *   vue    : bureau (1366×800) | mobile (390×844, ×2) | reel (1080×1920 réduit : 405×720, ×2.667)
  *   theme  : jour | nuit
  *   ecran  : question (au départ) | reponse (après l'action définie dans ACTIONS)
@@ -38,7 +40,7 @@ const LANGS = ['fr', 'en', 'es'];
    Exécutée dans la page ; aides : wait(ms), click(sel), key(k). Un jeu absent : pas d'écran réponse. */
 const ACTIONS = {
   swipe: `click('[data-a="charge"]'); await wait(900);`,
-  erreur: `click('tr.pick[data-i="1"]'); await wait(200); click('#verif'); await wait(700);`,
+  erreur: `click('tr.pick[data-i="0"]'); click('#app input[type=radio]:not(:checked) ~ *, #app label:has(input[type=radio])'); await wait(200); click('#verif'); await wait(700);`,
   cles: `click('#app button.btn:not(.primary)'); await wait(700);`,
   banque: `click('#app .fb ~ * button, #app button:not(.btn)'); await wait(700);`,
   messages: `click('#app .qr'); await wait(2600);`,
@@ -107,7 +109,7 @@ async function main() {
     };
     const shoot = async file => {
       fs.mkdirSync(path.dirname(file), { recursive: true });
-      const shot = await send('Page.captureScreenshot', { format: 'png' });
+      const png = file.endsWith('.png'), shot = await send('Page.captureScreenshot', png ? { format: 'png' } : { format: 'jpeg', quality: 80 });
       fs.writeFileSync(file, Buffer.from(shot.data, 'base64')); n++;
       console.log('capturé  ' + path.relative(root, file).replace(/\\/g, '/'));
     };
@@ -122,17 +124,27 @@ async function main() {
     // liste des jeux et de leurs contenus, lue dans l'appli
     await open('?lang=fr', VUES.bureau, 'light');
     const jeux = await evaluate(`return AL.games ? Object.keys(AL.games) : [...document.querySelectorAll('#nav a[href^="#"]')].map(a => a.getAttribute('href').slice(1).split('/')[0]).filter(Boolean);`);
-    for (const l of (wantLang.length ? wantLang : LANGS)) {
-      for (const j of jeux) {
+    // sélection variée (2 images par jeu et par langue) ; --tout : toutes les combinaisons
+    const tout = args.includes('--tout');
+    const langs = wantLang.length ? wantLang : LANGS;
+    for (const l of langs) {
+      for (const [i, j] of jeux.entries()) {
         if (wantGame.length && !wantGame.includes(j)) continue;
-        for (const [vue, size] of Object.entries(VUES)) for (const theme of ['light', 'dark']) {
-          const th = theme === 'light' ? 'jour' : 'nuit', base = path.join(OUT, l, j, `${vue}-${th}`);
-          await open(`?lang=${l}&theme=${theme}#${j}${DEPART[j] || ''}`, size, theme);
-          await shoot(base + '-question.png');
-          if (ACTIONS[j]) {
-            try { await evaluate(ACTIONS[j] + ` const fb = [...document.querySelectorAll('#app .fb')].pop(); if (fb) fb.scrollIntoView({ block: 'center' });`); await sleep(600); await shoot(base + '-reponse.png'); }
-            catch (e) { console.warn(`  (pas d'écran réponse pour ${j} : ${e.message})`); }
+        const k = i + LANGS.indexOf(l);           // décale d'une langue à l'autre
+        const plan = tout
+          ? Object.keys(VUES).flatMap(v => ['light', 'dark'].flatMap(th => [[v, th, 'question'], [v, th, 'reponse']]))
+          : [['bureau', k % 2 ? 'dark' : 'light', k % 2 ? 'reponse' : 'question'],
+             ['mobile', k % 2 ? 'light' : 'dark', k % 2 ? 'question' : 'reponse']];
+        for (const [vue, theme, ecran] of plan) {
+          const e = ecran === 'reponse' && !ACTIONS[j] ? 'question' : ecran;
+          const file = path.join(OUT, l, j, `${vue}-${theme === 'light' ? 'jour' : 'nuit'}-${e}.jpg`);
+          if (fs.existsSync(file) && tout === false && plan.length < 3 && e !== ecran) continue;
+          await open(`?lang=${l}&theme=${theme}#${j}${DEPART[j] || ''}`, VUES[vue], theme);
+          if (e === 'reponse') {
+            try { await evaluate(ACTIONS[j] + ` const fb = [...document.querySelectorAll('#app .fb')].pop(); if (fb) fb.scrollIntoView({ block: 'center' });`); await sleep(600); }
+            catch (err) { console.warn(`  (pas d'écran réponse pour ${j} : ${err.message})`); continue; }
           }
+          await shoot(file);
         }
       }
     }
