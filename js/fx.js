@@ -125,9 +125,10 @@ AL.reglages = () => {
       ${radio('humour', 'fun', t("Fun"), t("Confettis quand c'est juste, la réponse tremble quand c'est faux."))}
       ${radio('humour', 'trash', t("Trash"), t("Un chien laisse un souvenir sur les mauvaises réponses. Âmes sensibles, s'abstenir."))}
     </fieldset>
-    <p class="muted" style="font-size:.85rem">${t("Les réglages restent dans ce navigateur.")}</p>
+    <p class="muted" style="font-size:.85rem">${t("Les réglages restent dans ce navigateur.")} <b id="fx-ok" role="status" style="color:var(--ok,#2f9e44)"></b></p>
     <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn" id="fx-test">${t("Essayer")}</button></div>`, d => {
-    d.querySelectorAll('input[type=radio]').forEach(r => r.onchange = () => { AL.prefs[r.name] = r.value; save(); });
+    d.querySelectorAll('input[type=radio]').forEach(r => r.onchange = () => { AL.prefs[r.name] = r.value; save();
+      const ok = d.querySelector('#fx-ok'); ok.textContent = '✓ ' + t("Réglage enregistré. « Essayer » montre l'effet."); });
     d.querySelector('#fx-test').onclick = e => { const b = e.currentTarget; const n = (b._n = (b._n || 0) + 1) % 4;
       if(n === 1) essai(b, 1, true); else if(n === 2) essai(b, 1, false); else if(n === 3) essai(b, 2, true); else essai(b, 3, true); };
   });

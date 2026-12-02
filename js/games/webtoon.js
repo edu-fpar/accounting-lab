@@ -88,7 +88,7 @@ const INES  = {skin:'#c99272', hair:'chignon', hc:'#1f1a17', shirt:'#2f3e5c', ac
 const LOOKS = [{skin:'#f6d3b3',hair:'court',hc:'#4a3426',shirt:'#3d6bd9',acc:['hoodie']},
                {skin:'#d9a77c',hair:'long',hc:'#1f1a17',shirt:'#20a16b',acc:['hoodie']},
                {skin:'#7a4a2e',hair:'boucles',hc:'#151515',shirt:'#8b46d6',acc:['hoodie']}];
-let stW = {look:null, name:'', f1:new Set(), t1:new Set(), c2:null, t2:new Set(), c3:null, shown:0};
+let stW = {look:0, name:'', f1:new Set(), t1:new Set(), c2:null, t2:new Set(), c3:null, shown:0};
 
 /* ---------- cases ---------- */
 const P = (o,expr,flip) => ({...o, expr, flip});
@@ -162,11 +162,11 @@ function renderWebtoon(){
   const titre = m.titre_affiche ? m.titre_affiche.split(' / ').map(esc).join('<br>') : esc(m.titre||t("Webtoon"));
   out.push(`<div class="wt-panel">${decor('flash')}<div class="wt-title">${titre}</div>
     <div class="wt-p" style="left:35%;width:30%">${perso(P(CL,'choc'))}</div><div class="wt-ep">${esc(m.episode||t("ÉPISODE 1"))}</div></div>`);
-  if(stW.look===null || !stW.started){
+  if(!stW.started){
     out.push(`<div class="wt-free"><h2>${t("Choisis ton personnage")}</h2><p>${t("Dans cette histoire, c'est toi le ou la stagiaire du cabinet comptable.")}</p>
-      <div class="looks">${LOOKS.map((l,i)=>`<button class="look ${stW.look===i?'on':''}" data-look="${i}">${tete(P(l,'content'))}</button>`).join('')}</div>
+      <div class="looks">${LOOKS.map((l,i)=>`<button class="look ${stW.look===i?'on':''}" data-look="${i}" aria-pressed="${stW.look===i}" aria-label="${esc(t("Personnage {n}",{n:i+1}))}">${tete(P(l,'content'))}</button>`).join('')}</div>
       <input id="wt-name" maxlength="16" placeholder="${esc(t("Ton prénom (facultatif)"))}" value="${esc(stW.name)}">
-      <button class="wt-go" id="wt-start" ${stW.look===null?'disabled':''}>${t("Commencer l'épisode ↓")}</button></div>`);
+      <button class="wt-go" id="wt-start">${t("Commencer l'épisode ↓")}</button></div>`);
     return finishWT(out);
   }
   out.push(panel('nuit',[{x:36,w:30,o:P(CL,'choc')}],[{x:6,y:24,w:44,t:80,h:X(D.c1_bulle),k:'cri'}],X(D.c1_legende)));
@@ -221,7 +221,7 @@ function finishWT(out){
   if(prev && els.length>prev) setTimeout(()=>els[prev].scrollIntoView({behavior:'smooth',block:'start'}),120);
   document.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>{ stW.look=+b.dataset.look; stW.name=$('#wt-name').value; stW.shown=0; renderWebtoon(); });
   if($('#wt-name')) $('#wt-name').oninput=e=>stW.name=e.target.value;
-  if($('#wt-start')) $('#wt-start').onclick=()=>{ stW.started=true; stW.shown=1; renderWebtoon(); };
+  if($('#wt-start')) $('#wt-start').onclick=()=>{ stW.name=$('#wt-name').value; stW.started=true; stW.shown=1; renderWebtoon(); };
   document.querySelectorAll('[data-w1]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.w1; (S.fu.choix[i].ok?stW.f1:stW.t1).add(i); stW.shown=Math.min(stW.shown,els.indexOf(b.closest('.wt-free'))+1); renderWebtoonKeep(); });
   document.querySelectorAll('[data-w2]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.w2; if(S.ec.choix[i].ok) stW.c2=i; else stW.t2.add(i); renderWebtoonKeep(); });
   document.querySelectorAll('[data-w3]').forEach(b=>b.onclick=()=>{ stW.c3=+b.dataset.w3; renderWebtoonKeep(); });

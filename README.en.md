@@ -12,7 +12,7 @@ Short exercises and games to practise what accounting software won't do for you:
 
 Client messages live (with Max, the commentator) · Accounting trio · Webtoon · Snapshot or film? · The wheel of accounts · Expense or asset? (swipe) · The banking app (bank reconciliation) · The balance sheet scales · Cash flow plumbing · Balance sheet towers · Spot the error · Allocation bases · Year-end adjustments, touch version (slider and badges) (level 1 in English; levels 2 and 3 in French only for now).
 
-The home page starts with the **themes** (the bakery, a small business, student life, an online fashion brand); each theme has its own page with its games and levels (`#theme/boulangerie`), the games for fun first and the classic exercises last. The French version also has football themes. Student life and the fashion brand are adapted to UK accounting (a sole trader and a small limited company). Settings (⚙): animations and humour (plain, fun, trash).
+The home page starts with the **themes** (the bakery, a small business, student life, an online fashion brand); each theme has its own page with its games and levels (`#theme/boulangerie`), the games for fun first and the classic exercises last. The French version also has football themes. Student life and the fashion brand are adapted to UK accounting (a sole trader and a small limited company) and to Spanish accounting. Settings (⚙): animations and humour (plain, fun, trash).
 
 Two older variants remain available by direct link but are not shown on the home pages: year-end adjustments with drop-down lists (`#frise`) and client messages without the commentator (`#messages`).
 
@@ -24,7 +24,7 @@ French (PCG), English (UK, FRS 102, £, Sage 50 default nominal codes) and Spani
 
 Each game reads its questions from a markdown file (one game × one theme × one level × one language): `contenus/<lang>/<game>/<theme>-n<level>.md`. Format (in French): [docs/format-contenus/](docs/format-contenus/README.md).
 
-- **Import** (toolbar button): paste, pick a file or give a web address — works on phones too.
+- **Import** (“For teachers” section of the home page, or a game's toolbar button; the game is recognised from the `jeu:` header line): paste, pick a file or give a web address — works on phones too.
 - **Direct link** to a game, theme, level and step: `?lang=en#swipe/boulangerie/1?etape=4`; content published elsewhere: `#swipe?src=https://…/my-content.md`.
 - **Write with an AI**: the skill [`skill/accounting-lab-contenus`](skill/accounting-lab-contenus/SKILL.md) guides the writing and checks the file with the games' own code. See also [`llms.txt`](llms.txt).
 

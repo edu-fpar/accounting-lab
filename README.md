@@ -29,7 +29,7 @@ Français (PCG), anglais (Royaume-Uni, FRS 102, £) et espagnol (PGC 2007) : les
 
 Chaque jeu lit ses questions dans un fichier markdown (un jeu × un thème × un niveau × une langue) : `contenus/<langue>/<jeu>/<theme>-n<niveau>.md`. Format : [docs/format-contenus/](docs/format-contenus/README.md).
 
-- **Importer** (bouton de la barre d'outils) : coller le texte, choisir un fichier ou donner une adresse web ; marche aussi sur téléphone. Le contenu importé apparaît dans le menu des thèmes.
+- **Importer** (section « Pour les enseignants » de l'accueil, ou bouton de la barre d'outils d'un jeu) : le jeu est reconnu par la ligne `jeu:` de l'en-tête ; coller le texte, choisir un fichier ou donner une adresse web ; marche aussi sur téléphone. Le contenu importé apparaît dans le menu des thèmes.
 - **Lien direct** vers un jeu, un thème, un niveau et une étape : `?lang=fr#swipe/boulangerie/1?etape=4` ; contenu publié ailleurs : `#swipe?src=https://…/mon-contenu.md`.
 - **Écrire avec une IA** : la skill [`skill/accounting-lab-contenus`](skill/accounting-lab-contenus/SKILL.md) (archive `skill/accounting-lab-contenus.skill`) guide l'écriture et vérifie le fichier avec le vrai code des jeux. Voir aussi [`llms.txt`](llms.txt).
 

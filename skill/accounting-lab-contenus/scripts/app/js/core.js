@@ -276,17 +276,17 @@ AL.dialog = (html, onOpen) => {
 };
 const download = (name, data, type='text/markdown') => { const a=document.createElement('a'); a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:type+';charset=utf-8'})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); };
 AL.download = download;
-AL.importDialog = g => {
-  const mine = AL.imports.list().filter(x=>x.id.startsWith(g.pack+'/'));
+AL.importDialog = g => {   // g absent (accueil) : n'importe quel jeu, déduit de l'en-tête « jeu: »
+  const mine = AL.imports.list().filter(x=>!g || x.id.startsWith(g.pack+'/'));
   AL.dialog(`<h2>${ic('up')} ${t("Importer un contenu")}</h2>
     <p class="muted" style="margin-top:0">${t("Un contenu est un fichier markdown : un en-tête (jeu, thème, niveau, langue), puis une section « ## » par question. Le plus simple : télécharger le contenu actuel comme modèle, le modifier (ou le faire écrire par une IA), puis le coller ici.")}</p>
     <div class="seg al-tabs"><button class="on" data-tab="coller">${t("Coller")}</button><button data-tab="fichier">${t("Fichier")}</button><button data-tab="adresse">${t("Adresse web")}</button></div>
-    <div data-pane="coller"><textarea id="al-md" rows="10" placeholder="---&#10;jeu: ${g.pack}&#10;theme: ...&#10;---&#10;## ..."></textarea></div>
+    <div data-pane="coller"><textarea id="al-md" rows="10" placeholder="---&#10;jeu: ${g?g.pack:'...'}&#10;theme: ...&#10;---&#10;## ..."></textarea></div>
     <div data-pane="fichier" hidden><input type="file" id="al-file" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple></div>
     <div data-pane="adresse" hidden><input type="url" id="al-url" placeholder="https://…/mon-contenu.md"><p class="muted" style="font-size:.85rem">${t("Le fichier doit être public (GitHub, site web…). Le lien partagé chargera ce contenu automatiquement.")}</p></div>
     <div id="al-imp-msg"></div>
     <div class="actions"><button class="btn primary" id="al-imp-go">${ic('check')} ${t("Importer")}</button>
-      <button class="btn" id="al-model">${ic('book')} ${t("Télécharger le modèle")}</button></div>
+      ${g?`<button class="btn" id="al-model">${ic('book')} ${t("Télécharger le modèle")}</button>`:''}</div>
     ${mine.length?`<h3>${t("Mes contenus importés")}</h3><ul class="al-mine">${mine.map(x=>`<li><span>${esc(x.id)}</span><button class="btn" data-del="${esc(x.id)}">${ic('x')} ${t("Retirer")}</button></li>`).join('')}</ul>`:''}`,
   d => {
     let tab='coller';
@@ -304,7 +304,7 @@ AL.importDialog = g => {
       else { const u=d.querySelector('#al-url').value.trim(); if(!/^https?:\/\//.test(u)) return msg(false,t("Indique une adresse qui commence par https://"));
         try{ const md=await (await fetch(u)).text(); take([md], u); }catch(e){ msg(false, t("Impossible de charger le contenu : {e}",{e:e.message})); } }
     };
-    d.querySelector('#al-model').onclick = () => { const p=AL.pack; if(p) download(`${p.meta.jeu}-${p.meta.theme}-n${p.meta.niveau}-${p.meta.langue}.md`, p.md); };
+    if(d.querySelector('#al-model')) d.querySelector('#al-model').onclick = () => { const p=AL.pack; if(p) download(`${p.meta.jeu}-${p.meta.theme}-n${p.meta.niveau}-${p.meta.langue}.md`, p.md); };
     d.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ AL.imports.remove(b.dataset.del); d.close(); AL.reload(); });
   });
 };
@@ -394,5 +394,11 @@ AL.renderHome = () => {
     <p class="lead">${t("Des exercices courts pour s'entraîner à ce que le logiciel comptable ne fait pas à ta place : <b>repérer une erreur</b>, <b>choisir et défendre une méthode</b>, <b>rattacher une opération à la bonne année</b>.")}</p>
     <div class="section-title">${t("Choisis un thème")}</div><div class="grid3">${T.map(themeCard).join('')}</div>
     <div class="section-title">${t("Ou choisis un jeu")}</div>
-    ${AL.SECTIONS.map(([s,n],i)=>{ const L=G.filter(g=>g.section===s); return L.length?`<div class="section-sub">${t(n)}</div><div class="grid3">${L.map(card).join('')}</div>`:''; }).join('')}`;
+    ${AL.SECTIONS.map(([s,n],i)=>{ const L=G.filter(g=>g.section===s); return L.length?`<div class="section-sub">${t(n)}</div><div class="grid3">${L.map(card).join('')}</div>`:''; }).join('')}
+    <div class="section-title">${t("Pour les enseignants")}</div>
+    <div class="card prof-card"><h2>${ic('up')} ${t("Créer ou importer un contenu")}</h2>
+      <p>${t("Chaque jeu lit un fichier markdown. Demande-le à ton IA avec la skill <a href=\"{skill}\" download>accounting-lab-contenus</a>, puis dépose-le ici : le jeu est reconnu tout seul (ligne « jeu: » de l'en-tête). Le contenu reste dans ce navigateur ; « Partager » donne ensuite un lien ou un paquet SCORM.",{skill:'skill/accounting-lab-contenus.skill'})}</p>
+      <p>${t("Pour partir d'un exemple : ouvre un jeu, puis « Importer » › « Télécharger le modèle ».")}</p>
+      <div class="actions"><button class="btn primary" id="al-home-import">${ic('up')} ${t("Importer un contenu")}</button></div></div>`;
+  $('#al-home-import').onclick = () => AL.importDialog(null);
 };

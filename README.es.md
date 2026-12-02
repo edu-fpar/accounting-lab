@@ -17,7 +17,7 @@ Ejercicios cortos y juegos para practicar lo que el programa de contabilidad no 
 | Lienzos 2D y 3D | La balanza del balance · La fontanería de la tesorería · Las torres del balance |
 | Ejercicios | Primero, el error · Claves de reparto · Cierre del ejercicio táctil (ajustes, control deslizante y botones) |
 
-La página de inicio empieza por los **temas**; cada tema tiene su página con sus juegos y niveles, primero los juegos para divertirse y al final los ejercicios clásicos. Dos variantes más antiguas siguen disponibles con un enlace directo, sin aparecer en las páginas de inicio: el cierre del ejercicio con listas desplegables (`#frise`) y la mensajería sin comentarista (`#messages`).
+La página de inicio empieza por los **temas** (la panadería, una pyme, la vida de estudiante, una marca de moda online, adaptados a la contabilidad española; los temas de fútbol solo existen en francés); cada tema tiene su página con sus juegos y niveles, primero los juegos para divertirse y al final los ejercicios clásicos. Dos variantes más antiguas siguen disponibles con un enlace directo, sin aparecer en las páginas de inicio: el cierre del ejercicio con listas desplegables (`#frise`) y la mensajería sin comentarista (`#messages`).
 
 ## Tres idiomas, tres contabilidades
 
@@ -27,7 +27,7 @@ Francés (PCG), inglés (Reino Unido, FRS 102, £) y español (PGC 2007): los co
 
 Cada juego lee sus preguntas en un archivo markdown (un juego × un tema × un nivel × un idioma): `contenus/<idioma>/<juego>/<tema>-n<nivel>.md`. Formato (en francés): [docs/format-contenus/](docs/format-contenus/README.md).
 
-- **Importar** (botón de la barra): pegar, elegir un archivo o una dirección web; también en el móvil.
+- **Importar** (sección «Para docentes» de la página de inicio, o botón de la barra de un juego; el juego se reconoce por la línea `jeu:` de la cabecera): pegar, elegir un archivo o una dirección web; también en el móvil.
 - **Enlace directo** a un juego, tema, nivel y paso: `?lang=es#swipe/boulangerie/1?etape=4`.
 - **Escribir con una IA**: la skill [`skill/accounting-lab-contenus`](skill/accounting-lab-contenus/SKILL.md) guía la redacción y comprueba el archivo con el código de los juegos. Ver también [`llms.txt`](llms.txt).
 
