@@ -186,7 +186,7 @@ function renderWebtoon(){
   }
   out.push(panel('nuit',[{x:36,w:30,o:P(SONIA,'choc')}],[{x:6,y:24,w:44,t:80,h:X.c1Bulle,k:'cri'}],X.c1Legende));
   out.push(`<div class="wt-panel">${decor('flash')}<div class="wt-cap">${X.c2Legende}</div>
-    <div style="position:absolute;left:8%;top:22%;width:38%;background:#fff;border:2.5px solid #111;border-radius:6px;padding:.5rem;font-size:clamp(.6rem,2.4vw,.8rem);transform:rotate(-4deg);box-shadow:4px 4px 0 #111;font-family:system-ui;color:#111"><b>Au Bon Levain</b><br>${X.c2Resultat}<br><span style="font-size:1.5em;font-weight:900;color:#2f9e44">+ ${eur(18000)}</span></div>
+    <div style="position:absolute;left:8%;top:22%;width:38%;background:#fff;border:2.5px solid #111;border-radius:6px;padding:.5rem;font-size:clamp(.6rem,2.4vw,.8rem);transform:rotate(-4deg);box-shadow:4px 4px 0 #111;font-family:system-ui;color:#111"><b>${t("Au Bon Levain")}</b><br>${X.c2Resultat}<br><span style="font-size:1.5em;font-weight:900;color:#2f9e44">+ ${eur(18000)}</span></div>
     <div style="position:absolute;right:9%;top:16%;width:34%;aspect-ratio:9/16;max-height:78%;background:#111;border-radius:16px;padding:6px;transform:rotate(5deg);box-shadow:4px 4px 0 #555"><div style="background:linear-gradient(135deg,#1d3fb8,#6a3fd1);color:#fff;height:100%;border-radius:11px;padding:.5rem;font-family:system-ui;font-size:clamp(.55rem,2.2vw,.75rem)">${X.c2Banque}<br><br>${X.c2Solde}<br><span style="font-size:1.6em;font-weight:900">${eur2(400)}</span></div></div></div>`);
   out.push(panel('bureau',[{x:4,w:30,o:P(INES,'neutre')},{x:64,w:30,o:ME('pense')}],
     [{x:2,y:6,w:46,t:30,h:X.c3Ines},{x:52,y:12,w:44,t:70,k:'pense',h:X.c3Moi}],null));
