@@ -18,7 +18,7 @@ description: Veinte partidas de la pequeña actividad de una estudiante autónom
 Ojo con las trampas: «Zapatillas en stock» y «Ventas de zapatillas», «Cuota de autónomos» e «IVA por ingresar», «Anticipo de un cliente» y «Ventas de beats» no son de la misma familia.
 
 ## @bilan
-Mira tu archivador: a la izquierda, lo que tu actividad **tiene** y lo que **debe** (el balance); a la derecha, lo que has **gastado** y **ganado** en el año (la cuenta de pérdidas y ganancias). Un beat cobrado por adelantado, mientras no lo entregues, es una deuda, todavía no un ingreso. Y la cuota de autónomos es un gasto de tu actividad: se resta del beneficio.
+Mira tu archivador: a la izquierda, lo que tu actividad **tiene** y lo que **debe** (el balance); a la derecha, lo que has **gastado** y **ganado** en el año (la cuenta de pérdidas y ganancias). Un beat cobrado por adelantado, mientras no lo entregues, es una deuda, todavía no un ingreso. Y la cuota de autónomos es un gasto de tu actividad: se resta del beneficio. (Simplificación: aquí toda tu actividad va al régimen general de IVA; en la realidad, la reventa de zapatillas a particulares entraría normalmente en el recargo de equivalencia, sin «IVA por ingresar» por esa parte.)
 
 ## Activo
 document: Balance

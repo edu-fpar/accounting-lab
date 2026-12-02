@@ -15,6 +15,8 @@ description: Doce gastos de una estudiante autónoma (reventa de zapatillas, bea
 
 Jade cobra el IVA en lo que vende y se deduce el IVA de lo que compra para su actividad: por eso los importes van **sin IVA**.
 
+⚠️ **Simplificación del juego.** En la realidad, la reventa de zapatillas a particulares, tal como se compran, entraría normalmente en el **recargo de equivalencia**: el proveedor le cobra a Jade el IVA más un recargo, ella no presenta declaraciones de IVA por esa reventa y no puede deducirse nada: ese IVA forma parte del coste de las zapatillas. Sus beats, en cambio, sí van al régimen general. Aquí aplicamos el régimen general a toda su actividad, para centrarnos en la pregunta gasto o inmovilizado.
+
 Para cada factura: ¿**gasto** (se consume en el año) o **inmovilizado** (un bien que va a servir varios años)? Y cuando la respuesta de verdad es **«depende»**, atrévete a darla.
 
 ## @bilan
