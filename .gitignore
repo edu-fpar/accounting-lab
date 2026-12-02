@@ -1,0 +1,4 @@
+# copies de sauvegarde et essais locaux
+_archives/
+*_local/
+node_modules/
