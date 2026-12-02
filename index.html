@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Accounting Lab — prototype</title>
 <meta name="statut" content="proposé">
 <style>
@@ -486,6 +486,16 @@ nav.tabs .sep{width:1px;background:var(--line);margin:.2rem .3rem}
   .t3-pop{display:flex;flex-wrap:wrap;gap:.2rem .6rem;position:absolute;left:.5rem;right:.5rem;bottom:.4rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.3rem .6rem;font-size:.78rem;pointer-events:none}
   .t3-pop span{color:var(--muted)} .t3-pop span.on{color:var(--text);font-weight:800}
 }
+/* ---------- zones sûres des téléphones (encoche, coins arrondis, barre de geste) ---------- */
+header.top{padding-top:max(.6rem,env(safe-area-inset-top));padding-left:max(1.2rem,env(safe-area-inset-left));padding-right:max(1.2rem,env(safe-area-inset-right))}
+main,footer{padding-left:max(1.2rem,env(safe-area-inset-left));padding-right:max(1.2rem,env(safe-area-inset-right))}
+footer{padding-bottom:max(2rem,env(safe-area-inset-bottom))}
+@media (max-width:520px){
+  header.top{padding:max(.35rem,env(safe-area-inset-top)) max(.5rem,env(safe-area-inset-right)) .35rem max(.5rem,env(safe-area-inset-left))}
+  main{padding-left:max(.4rem,env(safe-area-inset-left));padding-right:max(.4rem,env(safe-area-inset-right));padding-bottom:calc(3rem + env(safe-area-inset-bottom))}
+  .phone{height:calc(100dvh - 62px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+}
+@media(max-width:700px){ .pf-dock{padding-left:max(.8rem,env(safe-area-inset-left));padding-right:max(.8rem,env(safe-area-inset-right))} }
 </style>
 </head>
 <body>
