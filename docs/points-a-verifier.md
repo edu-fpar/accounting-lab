@@ -70,6 +70,9 @@ Statuts : ❓ à vérifier · 💬 réponse reçue · ✅ confirmé · ✏️ co
 | AL-FOOT-11 | L'appli bancaire · `banque/foot-feminin` | Partenaire local à 800 € en 706 (parrainage avec panneau) ; arbitrage prélevé par le district en 6228 (467 District possible). | Parrainage ou mécénat ? Compte de l'arbitrage ? | ❓ |
 | AL-FOOT-12 | Photo ou film ? · `photofilm/foot` | Sponsor payé d'avance rangé dans « Dettes » (produit constaté d'avance simplifié) ; amortissement du droit d'un attaquant au mois (720 000 / 36) ; univers « joueur pro » : patrimoine d'une personne, usure de la voiture traitée comme un amortissement. | Simplifications acceptables au niveau 1 ? | ❓ |
 | AL-FOOT-13 | Webtoon · `webtoon/foot` | Droits TV du dernier trimestre gagnés mais pas encore versés ; amortissement du droit sur le joueur sur les 3 ans du contrat (1 M€ par saison). | Lecture juste pour un club de Ligue 2 ? | ❓ |
+| AL-FOOT-14 | Messages client · en live · `messages/foot` | Commission d'agent pour une prolongation en 6226 (et non immobilisée avec le droit) ; car des déplacements en 6247 ; dîner avec le sponsor en 6257 ; virement du sponsor pour la saison suivante en 4191. | Comptes retenus défendables ? | ❓ |
+| AL-FOOT-15 | Messages client · en live · `messages/foot` | Vente du droit sur un joueur : réponse attendue en toutes lettres (« produit de cession d'une immobilisation »), sans numéro de compte, car 775 (PCG avant réforme) ou 757 selon le règlement ANC 2022-06. | Donner le numéro de compte ? Lequel ? | ❓ |
+| AL-FOOT-16 | La roue des comptes · `roue/foot` | Sponsor payé d'avance au passif (produit constaté d'avance) ; salaires de juin à payer au passif ; joueur prêté par un autre club en charge ; vente du droit sur un milieu en produit (de cession, pas du chiffre d'affaires) ; amortissement du droit sur 3 ans. | Classements justes au niveau 1 ? | ❓ |
 
 ---
 
