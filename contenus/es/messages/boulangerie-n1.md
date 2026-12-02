@@ -25,9 +25,9 @@ couleur: #c2410c
 - ¡Muchas gracias! 😊
 
 ## @max
-intro: ¡BIENVENIDOS AL DIRECTO! 🔴 Esta noche: un becario o una becaria frente a Sonia, ¡la panadera más imprevisible del juego! ¡Siete documentos y sin red! Bueno, sí, es un ejercicio. ¡ARRANCAMOS!
+intro: ¡BIENVENIDOS AL DIRECTO! 🔴 Esta noche: una persona en prácticas frente a Sonia, ¡la panadera más imprevisible del juego! ¡Siete documentos y sin red! Bueno, sí, es un ejercicio. ¡ARRANCAMOS!
 fin: ¡SE ACABÓ! Resultado final: ¡{ok} de {n}! {verdict} Documentos adivinados: {devine}. Preguntas innecesarias: {inutile}. La lección de hoy: ¡se ENTIENDE el documento antes de contabilizarlo! GG a todos, ¡nos vemos en el próximo directo! 🎮
-fin_parfait: ¡PERFECT RUN! ¡SIETE DE SIETE! ¡NUNCA se había visto algo así en este canal! ¡Que alguien llame al Colegio de Economistas, tenemos un fenómeno!
+fin_parfait: ¡PERFECT RUN! ¡SIETE DE SIETE! ¡NUNCA se había visto algo así en este canal! ¡Que alguien llame al Colegio de Economistas, tenemos un talento de otro planeta!
 fin_bien: ¡Actuación enorme! Algún susto, un par de desmayos en realización, pero ¡QUÉ NIVEL!
 fin_moyen: ¡Un partido de infarto! ¡Hemos pasado frío, hemos pasado calor, hemos visto refrescos colarse en materias primas!
 fin_dur: Duro, duro… ¡Pero hasta los más grandes empezaron metiendo la harina en la 600! ¡Nos levantamos, nos tomamos un refresco (cuenta 600, esta vez) y volvemos a por ello!
@@ -63,7 +63,7 @@ inutile: Pues… refrescos que revendemos, como te dije 🙂
 
 Se revenden tal cual, sin transformarlos: son mercaderías (600). Misma panadería que la harina, pero no la misma cuenta.
 
-max_ok: ¡600! ¡HA PILLADO EL MATIZ! Harina = se transforma, refresco = se revende tal cual. Misma panadería, cuentas distintas, ¡y él MARCA LA DIFERENCIA! Clase magistral. 🧠
+max_ok: ¡600! ¡HA PILLADO EL MATIZ! Harina = se transforma, refresco = se revende tal cual. Misma panadería, cuentas distintas, ¡y aquí se MARCA LA DIFERENCIA! Clase magistral. 🧠
 max_ko: ¡AY, AY, AY! ¡La lata sale de la caja y se va con el cliente sin pasar por el horno! Se revende tal cual: ¡600! ¡Nunca se ha visto a nadie amasar un refresco! 🥤
 max_demande_ko: Pregunta qué son… unos refrescos. Sonia no sabe si reír o llorar. ¡Lee la factura, campeón, que no muerde! 🥤
 
@@ -119,7 +119,7 @@ inutile: Es la luz de la tienda y del horno, lo pone ahí 🙂
 La electricidad no se almacena: 628 Suministros. Sencillo, pero es uno de los gastos más frecuentes.
 
 max_ok: ¡628! ¡La energía no se almacena, se CONSUME! ¡Desde 1880, nadie ha conseguido guardar la corriente en un armario! ¡Ejecución quirúrgica! ⚡
-max_ko: ¡CORTOCIRCUITO! ⚡ La luz no se repara ni se compra para diez años: se consume, se gasta, ¡y se acabó! ¡628! El contador da vueltas, ¡y él da vueltas en círculo!
+max_ko: ¡CORTOCIRCUITO! ⚡ La luz no se repara ni se compra para diez años: se consume, se gasta, ¡y se acabó! ¡628! El contador da vueltas, ¡y la cabeza también!
 max_demande_ko: Pregunta qué es un recibo de la luz. Donde pone «Electricidad». En grande. ¡Esta noche la corriente no llega, señoras y señores! 🔌
 
 ## Folletos de Reyes
