@@ -173,7 +173,9 @@ AL.themes = () => {
     const th = T.get(p.meta.theme) || {id:p.meta.theme, titre:p.meta.theme_titre, langue:p.meta.langue, importe:false, jeux:[]};
     let j = th.jeux.find(x=>x.g===g); if(!j){ j={g, packs:[]}; th.jeux.push(j); }
     j.packs.push(p); j.packs.sort((a,b)=>a.meta.niveau-b.meta.niveau);
-    if(p.meta.theme_accroche && !th.accroche) th.accroche=p.meta.theme_accroche;
+    // un jeu pris en français (pas encore traduit) ne donne ni son titre ni son accroche au thème d'une autre langue
+    if(p.meta.langue===AL.lang && th.langue!==AL.lang){ th.titre=p.meta.theme_titre; th.langue=p.meta.langue; th.accroche=undefined; }
+    if(p.meta.theme_accroche && !th.accroche && p.meta.langue===th.langue) th.accroche=p.meta.theme_accroche;
     if(p.origine==='importe') th.importe=true; T.set(p.meta.theme, th); }
   return [...T.values()].sort((a,b)=>b.jeux.length-a.jeux.length);
 };
