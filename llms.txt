@@ -1,0 +1,15 @@
+# Accounting Lab
+
+> Exercices courts et jeux de comptabilité, 100 % navigateur (FR, EN, ES) : charge ou immobilisation, écriture fautive, régularisations de fin d'exercice, rapprochement bancaire, clés de répartition, bilan en balance, trésorerie, tours du bilan. Chaque jeu lit ses questions dans un fichier markdown que l'on peut écrire, importer, partager par un lien ou exporter en SCORM.
+
+## Pour les IA
+
+- [Skill : écrire des contenus](https://edu-fpar.github.io/accounting-lab/skill/accounting-lab-contenus/SKILL.md): démarche, règles comptables par pays, niveaux, vérification.
+- [Format commun des contenus](https://edu-fpar.github.io/accounting-lab/docs/format-contenus/README.md): en-tête, champs, choix, tableaux, liens directs.
+- Format propre à chaque jeu : `https://edu-fpar.github.io/accounting-lab/docs/format-contenus/<jeu>.md` (erreur, cles, frise, swipe, banque, messages, trio, photofilm, balance, plomberie, tours).
+- Exemples : `https://edu-fpar.github.io/accounting-lab/contenus/<langue>/<jeu>/<theme>-n<niveau>.md`
+
+## Pour les humains
+
+- [L'appli](https://edu-fpar.github.io/accounting-lab/) · [English](https://edu-fpar.github.io/accounting-lab/en/) · [Español](https://edu-fpar.github.io/accounting-lab/es/)
+- Lien vers un jeu, un thème, un niveau et une étape : `https://edu-fpar.github.io/accounting-lab/?lang=fr#swipe/boulangerie/1?etape=4`

@@ -16,7 +16,9 @@ Ouvrir `index.html` directement, ou `node tools/serve.js` → http://localhost:8
 | `js/scorm.js` | export d'un jeu + contenu en paquet SCORM |
 | `contenus/<langue>/<jeu>/<theme>-n<niveau>.md` | contenus intégrés (source) |
 | `docs/format-contenus/` | format des contenus, un fichier par jeu |
-| `tools/` | `build.js` (contenus → js/packs.js), `verifier.js` (vérifie les contenus sans navigateur), `serve.js`, `i18n-check.js`, `captures.mjs` |
+| `tools/` | `build.js` (contenus → js/packs.js), `verifier.js` (vérifie les contenus sans navigateur), `serve.js`, `i18n-check.js` (textes à traduire), `captures.mjs` (captures par langue), `skill.js` (met à jour la skill et son archive) |
+| `skill/accounting-lab-contenus/` | skill pour qu'une IA écrive des contenus (références et exemples recopiés par `node tools/skill.js`) |
+| `en/`, `es/` | pages d'entrée avec aperçu Open Graph par langue, qui renvoient vers `../?lang=xx` |
 
 ## Écrire un jeu
 

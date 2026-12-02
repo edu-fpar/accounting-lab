@@ -6,7 +6,8 @@
  */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const root = path.join(__dirname, '..');
+// dans le projet : tools/../ ; dans la skill : scripts/app/ (copie de l'appli faite par tools/skill.js)
+const root = fs.existsSync(path.join(__dirname, 'app', 'index.html')) ? path.join(__dirname, 'app') : path.join(__dirname, '..');
 
 // navigateur minimal : juste ce qu'il faut pour charger le socle et les jeux
 const noop = () => {};
@@ -26,12 +27,12 @@ for (const s of scripts) vm.runInContext(fs.readFileSync(path.join(root, s), 'ut
 const AL = sandbox.AL;
 
 let files = process.argv.slice(2).filter(a => a.endsWith('.md'));
-if (!files.length) (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f);
+if (!files.length && fs.existsSync(path.join(root, 'contenus'))) (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f);
   if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith('.md') && !f.startsWith('_')) files.push(p); } })(path.join(root, 'contenus'));
 
 let ko = 0;
 for (const f of files) {
-  const rel = path.relative(root, f).replace(/\\/g, '/');
+  const rel = path.relative(process.cwd(), path.resolve(f)).replace(/\\/g, '/');
   try {
     const p = AL.addPack(fs.readFileSync(f, 'utf8'), 'test');
     const g = Object.values(AL.games).find(x => x.pack === p.meta.jeu);
