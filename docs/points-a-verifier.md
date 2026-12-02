@@ -51,6 +51,7 @@ Statuts : ❓ à vérifier · 💬 réponse reçue · ✅ confirmé · ✏️ co
 | AL-ES-05 | Cierre del ejercicio · `frise/entreprise` | Facture non reçue : 628 / 4109, sans IVA avant la facture. Les intérêts courus d'un placement sont remplacés par un contrat de maintenance facturé en fin de contrat (4309 / 705). | Comptes justes ? Le remplacement s'imposait-il (546 / 547) ? | ❓ |
 | AL-ES-06 | La app del banco · `banque/boulangerie` | Chèque émis remplacé par un **pagaré** ; plein de carburant avec IVA (628 123,97 + 472 26,03). | Vraisemblable ? | ❓ |
 | AL-ES-07 | Balanza, torres, fontanería · `boulangerie` | Les prélèvements de Sonia deviennent des **dividendes**, ce qui suppose une S.L. | Faut-il l'expliciter dans le contenu ? | ❓ |
+| AL-ES-08 | La rueda de las cuentas · `roue/boulangerie` (niveau 1, ES) | Deux tuyaux « Activo » / « Pasivo » : l'apport de Sonia (capital) part dans « Pasivo », avec la mention « patrimonio neto, en el lado del pasivo ». | Faut-il nommer le tuyau « Patrimonio neto y pasivo » pour coller au modèle de balance du PGC ? Niveaux 2 et 3 encore en français seulement. | ❓ |
 
 ## Foot (FR) — `AL-FOOT`
 

@@ -6,9 +6,7 @@ Ejercicios cortos y juegos para practicar lo que el programa de contabilidad no 
 
 **▶ En línea: [edu-fpar.github.io/accounting-lab/es/](https://edu-fpar.github.io/accounting-lab/es/)** (ordenador y móvil) · *prototipo*
 
-| Ordenador | Móvil |
-|---|---|
-| ![El error primero: un asiento cuadrado pero incorrecto](captures/es/erreur/bureau-jour-question.jpg) | ![¿Gasto o inmovilizado? Una factura para deslizar](captures/es/swipe/mobile-jour-question.jpg) |
+<p align="center"><img src="captures/galerie-es.jpg" alt="Webtoon, Mensajes del cliente en directo (Max tras una respuesta incorrecta), La rueda de las cuentas, Trío contable, La app del banco, ¿Foto o película?" width="760"></p>
 
 ## Tres idiomas, tres contabilidades
 

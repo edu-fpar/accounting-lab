@@ -6,13 +6,11 @@ Short exercises and games to practise what accounting software won't do for you:
 
 **▶ Online: [edu-fpar.github.io/accounting-lab/en/](https://edu-fpar.github.io/accounting-lab/en/)** (computer and phone) · *prototype*
 
-| Phone | Phone |
-|---|---|
-| ![Spot the error: a balanced but wrong journal entry](captures/en/erreur/mobile-jour-question.jpg) | ![Expense or asset? An invoice to swipe](captures/en/swipe/mobile-nuit-reponse.jpg) |
+<p align="center"><img src="captures/galerie-en.jpg" alt="Webtoon, Client messages live (Max after a wrong answer), The wheel of accounts, Accounting trio, The banking app, Snapshot or film?" width="760"></p>
 
 ## 15 games, grouped by theme
 
-Spot the error · Allocation bases · Year-end adjustments · Year-end adjustments, touch version · Expense or asset? (swipe) · The banking app (bank reconciliation) · Client messages · Client messages live · Accounting trio · Webtoon · Snapshot or film? · The balance sheet scales · Cash flow plumbing · Balance sheet towers · The wheel of accounts (French content only for now).
+Spot the error · Allocation bases · Year-end adjustments · Year-end adjustments, touch version · Expense or asset? (swipe) · The banking app (bank reconciliation) · Client messages · Client messages live · Accounting trio · Webtoon · Snapshot or film? · The balance sheet scales · Cash flow plumbing · Balance sheet towers · The wheel of accounts (level 1 in English; levels 2 and 3 in French only for now).
 
 The home page starts with the **themes** (the bakery, a small business, student life); each theme has its own page with its games and levels (`#theme/boulangerie`). Settings (⚙): animations and humour (plain, fun, trash).
 

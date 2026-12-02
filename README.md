@@ -6,9 +6,7 @@ Des exercices courts et des jeux pour s'entraîner à ce que le logiciel comptab
 
 **▶ En ligne : [edu-fpar.github.io/accounting-lab](https://edu-fpar.github.io/accounting-lab/)** (ordinateur et téléphone) · *prototype*
 
-| Ordinateur | Téléphone |
-|---|---|
-| ![Erreur d'abord : une écriture équilibrée mais fausse](captures/fr/erreur/bureau-jour-question.jpg) | ![Charge ou immo ? : une facture à glisser](captures/fr/swipe/mobile-jour-question.jpg) |
+<p align="center"><img src="captures/galerie-fr.jpg" alt="Webtoon, Messages client en live (Max après une mauvaise réponse), La roue des comptes, Trio compta, L'appli bancaire, Photo ou film ?" width="760"></p>
 
 ## 15 jeux, rangés par thème
 

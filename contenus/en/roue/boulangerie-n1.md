@@ -2,7 +2,7 @@
 jeu: roue
 theme: boulangerie
 theme_titre: The bakery
-titre: The accounts wheel
+titre: The wheel of accounts
 niveau: 1
 langue: en
 devise: GBP
