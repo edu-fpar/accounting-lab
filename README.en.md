@@ -8,11 +8,13 @@ Short exercises and games to practise what accounting software won't do for you:
 
 <p align="center"><img src="captures/galerie-en.jpg" alt="Webtoon, Client messages live (Max after a wrong answer), The wheel of accounts, Accounting trio, The banking app, Snapshot or film?" width="760"></p>
 
-## 15 games, grouped by theme
+## 13 games, grouped by theme
 
-Spot the error · Allocation bases · Year-end adjustments · Year-end adjustments, touch version · Expense or asset? (swipe) · The banking app (bank reconciliation) · Client messages · Client messages live · Accounting trio · Webtoon · Snapshot or film? · The balance sheet scales · Cash flow plumbing · Balance sheet towers · The wheel of accounts (level 1 in English; levels 2 and 3 in French only for now).
+Spot the error · Allocation bases · Expense or asset? (swipe) · The banking app (bank reconciliation) · Year-end adjustments, touch version (slider and badges) · Client messages live (with Max, the commentator) · Accounting trio · Webtoon · Snapshot or film? · The balance sheet scales · Cash flow plumbing · Balance sheet towers · The wheel of accounts (level 1 in English; levels 2 and 3 in French only for now).
 
 The home page starts with the **themes** (the bakery, a small business, student life); each theme has its own page with its games and levels (`#theme/boulangerie`). Settings (⚙): animations and humour (plain, fun, trash).
+
+Two older variants remain available by direct link but are not shown on the home pages: year-end adjustments with drop-down lists (`#frise`) and client messages without the commentator (`#messages`).
 
 ## Three languages, three accounting frameworks
 

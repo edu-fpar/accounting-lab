@@ -8,16 +8,18 @@ Des exercices courts et des jeux pour s'entraîner à ce que le logiciel comptab
 
 <p align="center"><img src="captures/galerie-fr.jpg" alt="Webtoon, Messages client en live (Max après une mauvaise réponse), La roue des comptes, Trio compta, L'appli bancaire, Photo ou film ?" width="760"></p>
 
-## 15 jeux, rangés par thème
+## 13 jeux, rangés par thème
 
 | Section | Jeux |
 |---|---|
-| Exercices | Erreur d'abord · Clés de répartition · Fin d'exercice (régularisations) |
-| Façon appli mobile | Charge ou immo ? (swipe) · L'appli bancaire (rapprochement) · Messages client · Fin d'exercice tactile (curseur et badges) |
-| Pour s'amuser | Messages en live · Trio compta · Webtoon · Photo ou film ? · La roue des comptes |
+| Exercices | Erreur d'abord · Clés de répartition |
+| Façon appli mobile | Charge ou immo ? (swipe) · L'appli bancaire (rapprochement) · Fin d'exercice tactile (régularisations, curseur et badges) |
+| Pour s'amuser | Messages client en live (avec Max, le commentateur) · Trio compta · Webtoon · Photo ou film ? · La roue des comptes |
 | Canevas 2D et 3D | La balance du bilan · La plomberie de la trésorerie · Les tours du bilan |
 
 L'accueil propose d'abord les **thèmes** (la boulangerie, une petite entreprise, la vie étudiante, la Fédération française de football, foot masculin, foot féminin) ; chaque thème a sa page avec ses jeux et leurs niveaux (`#theme/boulangerie`). Réglages (⚙) : animations et humour (sobre, fun, trash).
+
+Deux variantes plus anciennes restent accessibles par lien direct, sans apparaître dans les accueils : la fin d'exercice à listes déroulantes (`#frise`) et la messagerie sans commentateur (`#messages`).
 
 ## Trois langues, trois comptabilités
 

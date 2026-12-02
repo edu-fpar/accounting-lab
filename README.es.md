@@ -8,6 +8,17 @@ Ejercicios cortos y juegos para practicar lo que el programa de contabilidad no 
 
 <p align="center"><img src="captures/galerie-es.jpg" alt="Webtoon, Mensajes del cliente en directo (Max tras una respuesta incorrecta), La rueda de las cuentas, Trío contable, La app del banco, ¿Foto o película?" width="760"></p>
 
+## 13 juegos, organizados por tema
+
+| Sección | Juegos |
+|---|---|
+| Ejercicios | Primero, el error · Claves de reparto |
+| Estilo app móvil | ¿Gasto o inmovilizado? (swipe) · La app del banco (conciliación) · Cierre del ejercicio táctil (ajustes, control deslizante y botones) |
+| Para divertirse | Mensajes del cliente en directo (con Max, el comentarista) · Trío contable · Webtoon · ¿Foto o película? · La rueda de las cuentas (nivel 1 en español) |
+| Lienzos 2D y 3D | La balanza del balance · La fontanería de la tesorería · Las torres del balance |
+
+La página de inicio empieza por los **temas**; cada tema tiene su página con sus juegos y niveles. Dos variantes más antiguas siguen disponibles con un enlace directo, sin aparecer en las páginas de inicio: el cierre del ejercicio con listas desplegables (`#frise`) y la mensajería sin comentarista (`#messages`).
+
 ## Tres idiomas, tres contabilidades
 
 Francés (PCG), inglés (Reino Unido, FRS 102, £) y español (PGC 2007): los contenidos están **adaptados** a cada país, no solo traducidos. Idioma: selector arriba a la derecha o `?lang=es`.
