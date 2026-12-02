@@ -29,7 +29,10 @@ for (const f of files) {
 }
 keys.delete("Texte français {n}");   // exemple dans un commentaire de core.js
 // libellés du socle passés à t() par variable
-["Découverte", "Entraînement", "Expert", "Exercices", "Façon appli mobile", "Pour s'amuser (et comprendre)", "Canevas 2D et 3D"].forEach(k => { if (!keys.has(k)) keys.set(k, new Set(['js/core.js'])); });
+["Découverte", "Entraînement", "Expert", "Exercices", "Façon appli mobile", "Pour s'amuser (et comprendre)", "Canevas 2D et 3D",
+ "Seulement en compta", "Seulement à la banque", "Écart sur une paire",   // banque.js SOURCES
+ "Charge constatée d'avance", "Produit constaté d'avance", "Charge à payer", "Produit à recevoir", "Aucune régularisation",   // frise.js TYPES_DEFAUT
+ "Accounting Lab — exercices de comptabilité"].forEach(k => { if (!keys.has(k)) keys.set(k, new Set(['js/core.js'])); });
 
 // 2. dictionnaires existants
 const sandbox = { AL: { ui: {}, addUI(l, d) { this.ui[l] = Object.assign(this.ui[l] || {}, d); } } };

@@ -316,6 +316,8 @@ AL.shareDialog = (g, p) => {
    Démarrage : menu, langue, accueil
    ========================================================= */
 AL.start = () => {
+  document.documentElement.lang = AL.lang;
+  if (!window.AL_SCORM_DATA) document.title = t("Accounting Lab — exercices de comptabilité");
   const G = Object.values(AL.games).sort((a,b)=>(a.ordre||0)-(b.ordre||0));
   $('#nav').innerHTML = `<a href="#accueil" data-r="accueil" title="${esc(t("Accueil"))}">${ic('home')}<span>${t("Accueil")}</span></a>` +
     AL.SECTIONS.map(([s],i)=>(i?'<span class="sep"></span>':'')+G.filter(g=>g.section===s).map(g=>`<a href="#${g.id}" data-r="${g.id}" title="${esc(t(g.titre))}">${ic(g.icon)}<span>${t(g.court||g.titre)}</span></a>`).join('')).join('');
