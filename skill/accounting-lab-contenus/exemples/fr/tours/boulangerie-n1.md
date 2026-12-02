@@ -2,6 +2,7 @@
 jeu: tours
 theme: boulangerie
 theme_titre: La boulangerie
+theme_accroche: Tu dis chocolatine ou pain au chocolat ?
 titre: Les tours du bilan
 niveau: 1
 langue: fr

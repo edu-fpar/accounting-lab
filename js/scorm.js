@@ -70,12 +70,16 @@ async function fetchText(p){
   }
   throw new Error(t("Fichier introuvable : {f}. Ouvre l'appli depuis son site (ou node tools/serve.js) pour exporter.", { f: p }));
 }
-/** g : jeu, p : contenu → Blob du paquet SCORM */
-AL.scormPackage = async function(g, p){
+/** g : jeu (null pour un thème), p : contenu de départ, portee : 'niveau' | 'jeu' | 'theme',
+    packs : contenus embarqués (par défaut [p]) → Blob du paquet SCORM */
+AL.scormPackage = async function(g, p, portee = 'niveau', packs = [p]){
+  packs = [...new Map(packs.map(x => [x.id, x])).values()];   // messages et live partagent le même contenu
   let html = await fetchText('index.html');
   const assets = [];
   html.replace(/<(?:script|link)\b[^>]*(?:src|href)="((?:js|css)\/[^"?#]+)"/g, (m, f) => { assets.push(f); return m; });
-  const title = `${p.meta.titre || t(g.titre)} · ${p.meta.theme_titre}`;
+  const title = portee === 'theme' ? `${p.meta.theme_titre}`
+    : portee === 'jeu' ? `${t(g.titre)} · ${p.meta.theme_titre}`
+    : `${p.meta.titre || t(g.titre)} · ${p.meta.theme_titre} · ${t(AL.NIVEAUX[p.meta.niveau])}`;
   html = html
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${xml(title)} — Accounting Lab</title>`)
     .replace(/<link rel="canonical"[^>]*>\n?/, '')
@@ -84,7 +88,7 @@ AL.scormPackage = async function(g, p){
     .replace('<script>AL.start();</script>', '<script src="js/scorm-data.js"></script>\n<script src="js/scorm-runtime.js"></script>\n<script>AL.start();</script>');
   const files = [{ name: 'index.html', data: html }];
   for (const f of assets.concat('js/scorm-runtime.js')) files.push({ name: f, data: await fetchText(f) });
-  const data = { jeu: g.id, lang: AL.lang, md: p.md, titre: title };
+  const data = { portee, jeu: g ? g.id : null, theme: p.meta.theme, depart: p.id, lang: AL.lang, titre: title, packs: packs.map(x => x.md) };
   files.push({ name: 'js/scorm-data.js', data: "/* Contenu embarqué par l'export SCORM d'Accounting Lab. */\nwindow.AL_SCORM_DATA = " + JSON.stringify(data) + ';\n' });
   return AL.zip([{ name: 'imsmanifest.xml', data: AL.scormManifest(title, files.map(f => f.name)) }].concat(files));
 };

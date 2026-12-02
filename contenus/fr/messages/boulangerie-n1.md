@@ -2,6 +2,7 @@
 jeu: messages
 theme: boulangerie
 theme_titre: La boulangerie
+theme_accroche: Tu dis chocolatine ou pain au chocolat ?
 titre: Les messages de la cliente
 niveau: 1
 langue: fr

@@ -512,7 +512,8 @@ footer{padding-bottom:max(2rem,env(safe-area-inset-bottom))}
   .al-dialog{position:fixed;inset:auto 0 0 0;margin:0;max-width:100%;border-radius:18px 18px 0 0;padding-bottom:calc(1.2rem + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
 }
 /* ---------- paquet SCORM : seul le jeu exporté est visible ---------- */
-.al-scorm nav.tabs,.al-scorm #bar,.al-scorm footer{display:none}
+.al-scorm nav.tabs,.al-scorm footer,.al-scorm #al-import,.al-scorm #al-share,.al-scorm .al-sel-theme{display:none}
+.al-scorm:not(.al-scorm-theme) .al-th{display:none}
 .al-scorm .brand{pointer-events:none}
 
 /* ---------- réglages et animations (js/fx.js) ---------- */
@@ -558,3 +559,14 @@ fieldset.al-field legend{font-weight:700;padding:0 .3rem}
 .ft-badge.ko{border-color:var(--ko);color:var(--ko);background:var(--ko-soft);text-decoration:line-through;padding-right:2.4rem}
 .ft-badge[disabled]:not(.ok):not(.ko){opacity:.6;cursor:default}
 .ft-next{align-self:flex-end}
+
+/* ---------- accueil par thème ---------- */
+.section-sub{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:1.1rem 0 .5rem}
+.theme-card h2{margin-bottom:.2rem}
+.theme-card p.muted{margin:0 0 .5rem}
+.theme-icons{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0 .6rem;color:var(--accent)}
+.theme-icons .ic{width:1.3rem;height:1.3rem}
+.niv-links{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto}
+.niv-links .niv{text-decoration:none;border:1px solid var(--accent);color:var(--accent)}
+.al-th{padding:.35rem .5rem}
+.theme-card .tag,.home-card .niv-links .tag{align-self:flex-start;width:auto}

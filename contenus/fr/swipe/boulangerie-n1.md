@@ -2,6 +2,7 @@
 jeu: swipe
 theme: boulangerie
 theme_titre: La boulangerie
+theme_accroche: Tu dis chocolatine ou pain au chocolat ?
 titre: Charge ou immobilisation ?
 niveau: 1
 langue: fr

@@ -165,6 +165,18 @@ AL.addPacks = list => list.forEach(md=>{ try{ AL.addPack(md,'integre'); }catch(e
 /** Contenus d'un type de jeu, dans la langue courante (sinon en français). */
 AL.packsFor = jeu => { const all=AL.packs.filter(p=>p.meta.jeu===jeu);
   const inLang=all.filter(p=>p.meta.langue===AL.lang); return inLang.length?inLang:all.filter(p=>p.meta.langue==='fr'); };
+/** Thèmes de la langue courante (un thème absent de cette langue est pris en français) :
+    [{id, titre, langue, jeux:[{g, packs:[…par niveau]}]}], les thèmes les plus fournis d'abord. */
+AL.themes = () => {
+  const G = Object.values(AL.games).filter(g=>!g.sansContenu).sort((a,b)=>(a.ordre||0)-(b.ordre||0)), T = new Map();
+  for(const g of G) for(const p of AL.packsFor(g.pack)){
+    const th = T.get(p.meta.theme) || {id:p.meta.theme, titre:p.meta.theme_titre, langue:p.meta.langue, importe:false, jeux:[]};
+    let j = th.jeux.find(x=>x.g===g); if(!j){ j={g, packs:[]}; th.jeux.push(j); }
+    j.packs.push(p); j.packs.sort((a,b)=>a.meta.niveau-b.meta.niveau);
+    if(p.meta.theme_accroche && !th.accroche) th.accroche=p.meta.theme_accroche;
+    if(p.origine==='importe') th.importe=true; T.set(p.meta.theme, th); }
+  return [...T.values()].sort((a,b)=>b.jeux.length-a.jeux.length);
+};
 /* contenus importés : gardés dans le navigateur */
 AL.imports = { list(){ try{ return JSON.parse(store.get('al-imports')||'[]'); }catch(e){ return []; } },
   save(md){ const L=AL.imports.list(); const id=AL.addPack(md,'importe').id; const k=L.findIndex(x=>x.id===id); if(k>=0) L[k]={id,md}; else L.push({id,md}); store.set('al-imports',JSON.stringify(L)); return id; },
@@ -211,7 +223,7 @@ async function route(){
   const g = AL.games[r.jeu];
   document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.r===(g?g.id:'accueil')));
   AL.current = g || null;
-  if(!g){ AL.pack=null; $('#bar').innerHTML=''; AL.renderHome(); scrollTo(0,0); return; }
+  if(!g){ AL.pack=null; $('#bar').innerHTML=''; if(r.jeu==='theme' && r.theme) AL.renderTheme(r.theme); else AL.renderHome(); scrollTo(0,0); return; }
   const p = g.sansContenu ? null : AL.choosePack(g, r);
   AL.pack = p; if(p) store.set('al-pack-'+g.pack, p.id);
   const key = g.id+'|'+(p?p.id+'|'+p.md.length:'');
@@ -233,7 +245,8 @@ function renderBar(g, p){
   const nivs=L.filter(x=>x.meta.theme===p.meta.theme).map(x=>x.meta.niveau).sort();
   const fb = p.meta.langue!==AL.lang ? `<span class="tag" title="${esc(t("Ce contenu n'existe pas encore dans ta langue"))}">${p.meta.langue.toUpperCase()}</span>` : '';
   B.innerHTML = `<div class="al-bar">
-    <label class="al-sel">${ic('book')}<span class="sr">${t("Thème")}</span><select id="al-theme">${themes.map(([k,n])=>`<option value="${esc(k)}" ${k===p.meta.theme?'selected':''}>${esc(n)}${L.some(x=>x.meta.theme===k&&x.origine==='importe')?' ★':''}</option>`).join('')}</select></label>
+    <a class="btn al-b al-th" href="#theme/${esc(p.meta.theme)}" title="${esc(t("Tous les jeux du thème"))}">${ic('grid')}<span class="sr">${t("Tous les jeux du thème")}</span></a>
+    <label class="al-sel al-sel-theme">${ic('book')}<span class="sr">${t("Thème")}</span><select id="al-theme">${themes.map(([k,n])=>`<option value="${esc(k)}" ${k===p.meta.theme?'selected':''}>${esc(n)}${L.some(x=>x.meta.theme===k&&x.origine==='importe')?' ★':''}</option>`).join('')}</select></label>
     ${nivs.length>1?`<label class="al-sel">${ic('up')}<span class="sr">${t("Niveau")}</span><select id="al-niv">${nivs.map(n=>`<option value="${n}" ${n===p.meta.niveau?'selected':''}>${t(AL.NIVEAUX[n])}</option>`).join('')}</select></label>`:`<span class="tag">${t(AL.NIVEAUX[p.meta.niveau])}</span>`}
     ${fb}<span style="flex:1"></span>
     <button class="btn al-b" id="al-import" title="${esc(t("Importer un contenu (markdown)"))}">${ic('up')}<span>${t("Importer")}</span></button>
@@ -292,6 +305,8 @@ AL.publicBase = 'https://edu-fpar.github.io/accounting-lab/';
 AL.link = (withEtape=true) => { const base = location.protocol.startsWith('http') ? location.origin+location.pathname : AL.publicBase;
   return `${base}?lang=${AL.lang}${AL.hashFor(AL.current.id, AL.pack, withEtape?AL.etape:null)}`; };
 AL.shareDialog = (g, p) => {
+  const niveaux = AL.packsFor(g.pack).filter(x=>x.meta.theme===p.meta.theme).sort((a,b)=>a.meta.niveau-b.meta.niveau);
+  const theme = AL.themes().find(x=>x.id===p.meta.theme);
   AL.dialog(`<h2>${ic('link')} ${t("Partager ce jeu")}</h2>
     <p class="muted" style="margin-top:0"><b>${esc(t(g.titre))}</b> · ${esc(p.meta.theme_titre)} · ${t(AL.NIVEAUX[p.meta.niveau])}</p>
     <label class="al-field">${t("Lien direct")}<input id="al-lnk" readonly value="${esc(AL.link(false))}"></label>
@@ -300,14 +315,23 @@ AL.shareDialog = (g, p) => {
     <div class="actions">
       <button class="btn primary" id="al-copy">${ic('link')} ${t("Copier le lien")}</button>
       <button class="btn" id="al-md-dl">${ic('book')} ${t("Télécharger le contenu (.md)")}</button>
-      <button class="btn" id="al-scorm">${ic('box')} ${t("Paquet SCORM (.zip)")}</button>
-    </div><div id="al-share-msg"></div>`,
+    </div>
+    <fieldset class="al-field"><legend>${ic('box')} ${t("Paquet SCORM (.zip) pour Moodle ou une autre plateforme")}</legend>
+      <label class="al-opt"><input type="radio" name="al-portee" value="niveau" checked><span><b>${t("Ce niveau")}</b><small>${esc(t(AL.NIVEAUX[p.meta.niveau]))}</small></span></label>
+      ${niveaux.length>1?`<label class="al-opt"><input type="radio" name="al-portee" value="jeu"><span><b>${t("Ce jeu, tous ses niveaux")}</b><small>${niveaux.map(x=>esc(t(AL.NIVEAUX[x.meta.niveau]))).join(', ')}</small></span></label>`:''}
+      ${theme && theme.jeux.length>1?`<label class="al-opt"><input type="radio" name="al-portee" value="theme"><span><b>${t("Tout le thème « {th} »",{th:esc(theme.titre)})}</b><small>${t("{n} jeux", {n:theme.jeux.length})}</small></span></label>`:''}
+      <button class="btn" id="al-scorm">${ic('box')} ${t("Télécharger le paquet SCORM")}</button>
+      <p class="muted" style="font-size:.82rem;margin:.4rem 0 0">${t("La plateforme reçoit la note (moyenne des meilleurs scores de chaque contenu, en %), la réussite à partir de 50 %, et l'endroit où l'on s'est arrêté pour reprendre.")}</p>
+    </fieldset><div id="al-share-msg"></div>`,
   d => {
     const msg = h => d.querySelector('#al-share-msg').innerHTML = `<p class="muted" style="font-size:.88rem">${h}</p>`;
     d.querySelector('#al-copy').onclick = async () => { const v=(d.querySelector('#al-lnk2')||d.querySelector('#al-lnk')).value; try{ await navigator.clipboard.writeText(v); msg(t("Lien copié.")); }catch(e){ d.querySelector('#al-lnk').select(); msg(t("Sélectionne le lien et copie-le.")); } };
     d.querySelector('#al-md-dl').onclick = () => download(`${p.meta.jeu}-${p.meta.theme}-n${p.meta.niveau}-${p.meta.langue}.md`, p.md);
     d.querySelector('#al-scorm').onclick = async () => { if(!AL.scormPackage){ msg(t("Export SCORM indisponible.")); return; } msg(t("Préparation du paquet…"));
-      try{ const blob=await AL.scormPackage(g, p); download(`accounting-lab-${g.id}-${p.meta.theme}-n${p.meta.niveau}-${p.meta.langue}-scorm.zip`, blob); msg(t("Paquet SCORM téléchargé : dépose-le tel quel dans Moodle (activité « Paquetage SCORM »).")); }
+      const portee = (d.querySelector('[name=al-portee]:checked')||{}).value || 'niveau';
+      const packs = portee==='theme' ? theme.jeux.flatMap(j=>j.packs) : portee==='jeu' ? niveaux : [p];
+      const nom = portee==='theme' ? `theme-${p.meta.theme}` : portee==='jeu' ? `${g.id}-${p.meta.theme}` : `${g.id}-${p.meta.theme}-n${p.meta.niveau}`;
+      try{ const blob=await AL.scormPackage(g, p, portee, packs); download(`accounting-lab-${nom}-${p.meta.langue}-scorm.zip`, blob); msg(t("Paquet SCORM téléchargé : dépose-le tel quel dans Moodle (activité « Paquetage SCORM »).")); }
       catch(e){ msg(esc(e.message)); } };
   });
 };
@@ -326,15 +350,42 @@ AL.start = () => {
   $('#lang').onchange = e => { store.set('al-lang', e.target.value); const u=new URL(location.href); u.searchParams.set('lang', e.target.value); location.href=u.toString(); };
   $('#theme').onclick = () => setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'); setTheme(document.documentElement.dataset.theme);
   $('#theme').title = t("Mode jour / nuit");
+  if($('#reglages')){ $('#reglages').onclick = () => AL.reglages(); $('#reglages').title = t("Réglages"); }
   $('#foot').textContent = t("Prototype de démonstration : contenu à valider par un enseignant de comptabilité. Aucune donnée n'est envoyée : tout tourne dans le navigateur.");
-  AL.imports.list().forEach(x=>{ try{ AL.addPack(x.md,'importe'); }catch(e){} });
+  if(!window.AL_SCORM_DATA) AL.imports.list().forEach(x=>{ try{ AL.addPack(x.md,'importe'); }catch(e){} });
   addEventListener('hashchange', route); route();
+};
+/** Page d'un thème : ses jeux et leurs niveaux, export SCORM du thème entier. */
+AL.renderTheme = id => {
+  const th = AL.themes().find(x=>x.id===id);
+  if(!th){ $('#app').innerHTML = `<div class="fb ko"><h3>${ic('x')} ${t("Thème introuvable : « {j} ».",{j:id})}</h3><p><a href="#accueil">${t("Accueil")}</a></p></div>`; return; }
+  const scorm = !!window.AL_SCORM_DATA, fait = id => window.AL_SCORM && AL_SCORM.fait && AL_SCORM.fait(id);
+  const titre = (g,p) => p.meta['carte_titre_'+g.id] || (g.pack===g.id && p.meta.carte_titre) || t(g.titre);
+  const texte = (g,p) => p.meta['carte_'+g.id] || (g.pack===g.id && p.meta.carte) || t(g.carte);
+  $('#app').innerHTML = `${scorm?'':`<p class="muted" style="margin:0"><a href="#accueil">${ic('home')} ${t("Accueil")}</a></p>`}
+    <h1>${ic('book')} ${esc(th.titre)}</h1>
+    <p class="lead">${t("Les jeux de ce thème. Chaque niveau propose d'autres questions : on peut rejouer un jeu plusieurs fois.")}</p>
+    <div class="grid3">${th.jeux.map(({g,packs})=>{ const p0=packs[0];
+      return `<div class="card home-card"><a href="${AL.hashFor(g.id,p0)}" class="big">${ic(g.icon)}</a>
+        <h2><a href="${AL.hashFor(g.id,p0)}">${esc(titre(g,p0))}</a></h2><p>${esc(texte(g,p0))}</p>
+        <div class="niv-links">${packs.map(p=>`<a class="tag niv" href="${AL.hashFor(g.id,p)}">${t(AL.NIVEAUX[p.meta.niveau])}${fait(p.id)?' ✓':''}</a>`).join('')}</div></div>`; }).join('')}</div>
+    ${scorm?'':`<div class="actions" style="margin-top:1rem"><button class="btn" id="al-scorm-theme">${ic('box')} ${t("Tout le thème en paquet SCORM (.zip)")}</button><span id="al-th-msg" class="muted"></span></div>`}`;
+  const b = $('#al-scorm-theme');
+  if(b) b.onclick = async () => { const m=$('#al-th-msg'); m.textContent=t("Préparation du paquet…");
+    try{ const packs=th.jeux.flatMap(j=>j.packs); download(`accounting-lab-theme-${th.id}-${AL.lang}-scorm.zip`, await AL.scormPackage(null, packs[0], 'theme', packs)); m.textContent=t("Paquet SCORM téléchargé : dépose-le tel quel dans Moodle (activité « Paquetage SCORM »)."); }
+    catch(e){ m.textContent=e.message; } };
 };
 AL.renderHome = () => {
   const G = Object.values(AL.games).sort((a,b)=>(a.ordre||0)-(b.ordre||0));
   const card = g => { const p = g.sansContenu?null:AL.choosePack(g,{});
     return `<a class="card home-card" href="#${g.id}"><div class="big">${ic(g.icon)}</div><h2>${esc((p&&(p.meta['carte_titre_'+g.id]||(g.pack===g.id&&p.meta.carte_titre)))||t(g.titre))}</h2><p>${esc((p&&(p.meta['carte_'+g.id]||(g.pack===g.id&&p.meta.carte)))||t(g.carte))}</p><span class="tag">${esc(t(g.duree))}</span></a>`; };
+  const T = AL.themes();
+  const themeCard = th => `<a class="card home-card theme-card" href="#theme/${esc(th.id)}"><h2>${esc(th.accroche||th.titre)}${th.importe?' ★':''}${th.langue!==AL.lang?` <span class="tag">${th.langue.toUpperCase()}</span>`:''}</h2>${th.accroche?`<p class="muted">${esc(th.titre)}</p>`:''}
+    <div class="theme-icons">${th.jeux.map(j=>`<span title="${esc(t(j.g.titre))}">${ic(j.g.icon)}</span>`).join('')}</div>
+    <span class="tag">${(th.jeux.length>1?t("{n} jeux", {n: th.jeux.length}):t("1 jeu"))} · ${[...new Set(th.jeux.flatMap(j=>j.packs.map(p=>p.meta.niveau)))].sort().map(n=>t(AL.NIVEAUX[n])).join(', ')}</span></a>`;
   $('#app').innerHTML = `<h1>Accounting Lab</h1>
     <p class="lead">${t("Des exercices courts pour s'entraîner à ce que le logiciel comptable ne fait pas à ta place : <b>repérer une erreur</b>, <b>choisir et défendre une méthode</b>, <b>rattacher une opération à la bonne année</b>.")}</p>
-    ${AL.SECTIONS.map(([s,n],i)=>{ const L=G.filter(g=>g.section===s); return L.length?`${i?`<div class="section-title">${t(n)}</div>`:''}<div class="grid3">${L.map(card).join('')}</div>`:''; }).join('')}`;
+    <div class="section-title">${t("Choisis un thème")}</div><div class="grid3">${T.map(themeCard).join('')}</div>
+    <div class="section-title">${t("Ou choisis un jeu")}</div>
+    ${AL.SECTIONS.map(([s,n],i)=>{ const L=G.filter(g=>g.section===s); return L.length?`<div class="section-sub">${t(n)}</div><div class="grid3">${L.map(card).join('')}</div>`:''; }).join('')}`;
 };

@@ -2,6 +2,7 @@
 jeu: balance
 theme: boulangerie
 theme_titre: La boulangerie
+theme_accroche: Tu dis chocolatine ou pain au chocolat ?
 titre: La balance du bilan
 niveau: 1
 langue: fr

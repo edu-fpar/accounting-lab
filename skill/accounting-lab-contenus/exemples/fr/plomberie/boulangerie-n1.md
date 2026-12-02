@@ -2,6 +2,7 @@
 jeu: plomberie
 theme: boulangerie
 theme_titre: La boulangerie
+theme_accroche: Tu dis chocolatine ou pain au chocolat ?
 titre: La plomberie de la trésorerie
 niveau: 1
 langue: fr

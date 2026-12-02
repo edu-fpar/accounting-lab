@@ -47,6 +47,7 @@ Texte libre de la section (souvent l'explication ou la correction).
 | `devise` | non | `EUR`, `GBP`, `USD`… (sinon celle de la langue : € en français et en espagnol, £ en anglais) |
 | `referentiel` | non | plan comptable de référence : `PCG (France)`, `PGC (España)`, `UK GAAP (FRS 102)`… |
 | `titre`, `carte`, `description`, `auteur` | non | textes d'affichage |
+| `theme_accroche` | non | phrase d'accroche du thème sur la page d'accueil (à la place de son nom, qui passe dessous) |
 | `carte_<jeu>`, `carte_titre_<jeu>` | non | carte d'accueil propre à un jeu quand deux jeux lisent le même contenu (ex. `carte_live:` pour le jeu live, qui lit les contenus `messages`) |
 
 Un contenu importé qui a le même `jeu`, `theme`, `niveau` et `langue` qu'un contenu intégré le remplace dans ce navigateur.

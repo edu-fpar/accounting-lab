@@ -2,6 +2,7 @@
 jeu: trio
 theme: boulangerie
 theme_titre: La boulangerie
+theme_accroche: Tu dis chocolatine ou pain au chocolat ?
 titre: Trio compta
 niveau: 1
 langue: fr
