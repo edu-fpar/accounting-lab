@@ -63,6 +63,7 @@ Aides : `AL.n(v)` (nombre tolérant), `AL.list(v)` (liste « a, b »), `AL.bool(
 - Jeu actif : `AL.current && AL.current.id==='balance'` (ne pas comparer `location.hash`, qui contient maintenant thème, niveau et étape).
 - Clavier : affecter `keyHandler = e => {…}` (remis à `null` à chaque changement de page).
 - Ne pas toucher à `#bar` (barre d'outils) ; dessiner uniquement dans `#app`.
+- Réactions comiques : `AL.fx.essai(element, numeroEssai, juste)` (confettis triples au 1er essai, simples au 2e, smiley « Enfin ! » ensuite ; mauvaise réponse : le chien en humour « trash », sinon l'élément tremble). Respecte les réglages (`AL.prefs` : animations, humour) ; autres effets : `AL.fx.confettis(n)`, `crotte(el)`, `penaud(texte)`, `secoue(el)`.
 
 ## Traductions
 

@@ -32,7 +32,8 @@ keys.delete("Texte français {n}");   // exemple dans un commentaire de core.js
 ["Découverte", "Entraînement", "Expert", "Exercices", "Façon appli mobile", "Pour s'amuser (et comprendre)", "Canevas 2D et 3D",
  "Seulement en compta", "Seulement à la banque", "Écart sur une paire",   // banque.js SOURCES
  "Charge constatée d'avance", "Produit constaté d'avance", "Charge à payer", "Produit à recevoir", "Aucune régularisation",   // frise.js TYPES_DEFAUT
- "Accounting Lab — exercices de comptabilité"].forEach(k => { if (!keys.has(k)) keys.set(k, new Set(['js/core.js'])); });
+ "Accounting Lab — exercices de comptabilité",
+ "Bravo !", "Du premier coup !", "Propre !", "Masterclass." /* fx.js BRAVO */].forEach(k => { if (!keys.has(k)) keys.set(k, new Set(['js/core.js'])); });
 
 // 2. dictionnaires existants
 const sandbox = { AL: { ui: {}, addUI(l, d) { this.ui[l] = Object.assign(this.ui[l] || {}, d); } } };
@@ -44,7 +45,7 @@ if (!lang) {
   console.log(`${keys.size} textes d'interface dans le code.`);
   for (const l of ['en', 'es']) { const D = sandbox.AL.ui[l] || {};
     const miss = [...keys.keys()].filter(k => !D[k]), unused = Object.keys(D).filter(k => !keys.has(k));
-    console.log(`${l} : ${miss.length} à traduire, ${unused.length} traduction(s) inutilisée(s)`); }
+    console.log(`${l} : ${miss.length} à traduire, ${unused.length} traduction(s) inutilisée(s)`); if (process.env.DETAIL) unused.forEach(k => console.log("   inutilisée : " + k)); }
   process.exit(0);
 }
 const D = sandbox.AL.ui[lang] || {};

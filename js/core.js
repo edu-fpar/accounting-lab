@@ -326,6 +326,7 @@ AL.start = () => {
   $('#lang').onchange = e => { store.set('al-lang', e.target.value); const u=new URL(location.href); u.searchParams.set('lang', e.target.value); location.href=u.toString(); };
   $('#theme').onclick = () => setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'); setTheme(document.documentElement.dataset.theme);
   $('#theme').title = t("Mode jour / nuit");
+  if($('#reglages')){ $('#reglages').onclick = () => AL.reglages(); $('#reglages').title = t("Réglages"); }
   $('#foot').textContent = t("Prototype de démonstration : contenu à valider par un enseignant de comptabilité. Aucune donnée n'est envoyée : tout tourne dans le navigateur.");
   AL.imports.list().forEach(x=>{ try{ AL.addPack(x.md,'importe'); }catch(e){} });
   addEventListener('hashchange', route); route();
