@@ -10,9 +10,11 @@ Short exercises and games to practise what accounting software won't do for you:
 |---|---|
 | ![Spot the error: a balanced but wrong journal entry](captures/en/erreur/mobile-jour-question.jpg) | ![Expense or asset? An invoice to swipe](captures/en/swipe/mobile-nuit-reponse.jpg) |
 
-## 13 games
+## 15 games, grouped by theme
 
-Spot the error · Allocation bases · Year-end adjustments · Expense or asset? (swipe) · The banking app (bank reconciliation) · Client messages · Client messages live · Accounting trio · Webtoon · Snapshot or film? · The balance sheet scales · Cash flow plumbing · Balance sheet towers.
+Spot the error · Allocation bases · Year-end adjustments · Year-end adjustments, touch version · Expense or asset? (swipe) · The banking app (bank reconciliation) · Client messages · Client messages live · Accounting trio · Webtoon · Snapshot or film? · The balance sheet scales · Cash flow plumbing · Balance sheet towers · The wheel of accounts (French content only for now).
+
+The home page starts with the **themes** (the bakery, a small business, student life); each theme has its own page with its games and levels (`#theme/boulangerie`). Settings (⚙): animations and humour (plain, fun, trash).
 
 ## Three languages, three accounting frameworks
 
@@ -28,7 +30,7 @@ Each game reads its questions from a markdown file (one game × one theme × one
 
 ## SCORM export
 
-**Share → SCORM package**: the game and its content in a SCORM 1.2 `.zip` for Moodle or any LMS — only the game is shown, progress is resumed, the score (best percentage) and pass status (≥ 50%) are reported.
+**Share → SCORM package**: one level, one game with all its levels, or a whole theme (theme page) in a SCORM 1.2 `.zip` for Moodle or any LMS — only the game is shown, progress is resumed, the score (best percentage) and pass status (≥ 50%) are reported.
 
 ## Run, edit
 

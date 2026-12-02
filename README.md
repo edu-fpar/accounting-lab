@@ -10,14 +10,16 @@ Des exercices courts et des jeux pour s'entraîner à ce que le logiciel comptab
 |---|---|
 | ![Erreur d'abord : une écriture équilibrée mais fausse](captures/fr/erreur/bureau-jour-question.jpg) | ![Charge ou immo ? : une facture à glisser](captures/fr/swipe/mobile-jour-question.jpg) |
 
-## 13 jeux
+## 15 jeux, rangés par thème
 
 | Section | Jeux |
 |---|---|
 | Exercices | Erreur d'abord · Clés de répartition · Fin d'exercice (régularisations) |
-| Façon appli mobile | Charge ou immo ? (swipe) · L'appli bancaire (rapprochement) · Messages client · Messages en live |
-| Pour s'amuser | Trio compta · Webtoon · Photo ou film ? |
+| Façon appli mobile | Charge ou immo ? (swipe) · L'appli bancaire (rapprochement) · Messages client · Fin d'exercice tactile (curseur et badges) |
+| Pour s'amuser | Messages en live · Trio compta · Webtoon · Photo ou film ? · La roue des comptes |
 | Canevas 2D et 3D | La balance du bilan · La plomberie de la trésorerie · Les tours du bilan |
+
+L'accueil propose d'abord les **thèmes** (la boulangerie, une petite entreprise, la vie étudiante, la Fédération française de football, foot masculin, foot féminin) ; chaque thème a sa page avec ses jeux et leurs niveaux (`#theme/boulangerie`). Réglages (⚙) : animations et humour (sobre, fun, trash).
 
 ## Trois langues, trois comptabilités
 
@@ -33,7 +35,7 @@ Chaque jeu lit ses questions dans un fichier markdown (un jeu × un thème × un
 
 ## Export SCORM
 
-Bouton **Partager → paquet SCORM** : le jeu et son contenu (intégré ou importé, par l'enseignant ou par l'étudiant) dans un `.zip` SCORM 1.2 pour Moodle ou un autre LMS : seul le jeu est affiché, l'étape atteinte est reprise, la note (meilleur pourcentage) et la réussite (≥ 50 %) sont envoyées.
+Bouton **Partager → paquet SCORM** : un niveau, un jeu avec tous ses niveaux, ou un thème entier (page du thème) (intégré ou importé, par l'enseignant ou par l'étudiant) dans un `.zip` SCORM 1.2 pour Moodle ou un autre LMS : seul le jeu est affiché, l'étape atteinte est reprise, la note (meilleur pourcentage) et la réussite (≥ 50 %) sont envoyées.
 
 ## Utiliser, modifier
 

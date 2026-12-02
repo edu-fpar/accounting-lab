@@ -39,7 +39,7 @@ Texte libre de la section (souvent l'explication ou la correction).
 
 | Champ | Obligatoire | Rôle |
 |---|---|---|
-| `jeu` | oui | identifiant du jeu : `erreur`, `cles`, `frise`, `swipe`, `banque`, `messages` (sert aussi au jeu `live`), `trio`, `photofilm`, `balance`, `plomberie`, `tours` |
+| `jeu` | oui | identifiant du jeu : `erreur`, `cles`, `frise`, `swipe`, `banque`, `messages` (sert aussi au jeu `live`), `trio`, `photofilm`, `balance`, `plomberie`, `tours`, `roue` |
 | `theme` | conseillé | identifiant court du thème (`boulangerie`, `foot`…). Deux fichiers de même jeu et même thème = deux niveaux d'un même thème |
 | `theme_titre` | conseillé | nom du thème affiché dans le menu |
 | `niveau` | non (1) | `1` découverte, `2` entraînement, `3` expert |
@@ -88,5 +88,6 @@ Un fichier par jeu dans ce dossier :
 | Balance | [balance.md](balance.md) | `contenus/fr/balance/boulangerie-n1.md` |
 | Plomberie de la trésorerie | [plomberie.md](plomberie.md) | `contenus/fr/plomberie/boulangerie-n1.md` |
 | Tours 3D | [tours.md](tours.md) | `contenus/fr/tours/boulangerie-n1.md` |
+| La roue des comptes | [roue.md](roue.md) | `contenus/fr/roue/boulangerie-n1.md` |
 
 Le webtoon n'a pas de contenu importable (histoire dessinée dans le code).

@@ -109,14 +109,14 @@ function emit(now){
   const dist = i => occ.length ? Math.min(...occ.map(j=>{ const d=Math.abs(i-j)%st.A; return Math.min(d, st.A-d); })) : 0;
   const best = Math.max(...free.map(dist)), cand = free.filter(i=>dist(i)===best);
   const i = cand[Math.floor(Math.random()*cand.length)];
-  const b = st.queue.splice(qi,1)[0]; b.born = now; st.slots[i] = b; st.lastEmit = now;
+  const b = st.queue.splice(qi,1)[0]; b.born = now; st.slots[i] = b; st.lastEmit = now; updLegend();
 }
 function expel(i){
   const b = st.slots[i]; if(!b || st.fini) return;
   const k = alignedK(i), now = performance.now();
   if(k<0){ st.sel = i; st.shake = anim() ? 1 : 0;
     say('info', t("<b>{b}</b> : tourne d'abord la roue pour amener cette bille face à un tuyau.",{b:esc(b.lab)})); return; }
-  st.slots[i] = null; st.sel = -1;
+  st.slots[i] = null; st.sel = -1; updLegend();
   const ok = b.k===k, M = st.M, P = mouth(k);
   if(anim()) st.fly.push({b, a0:slotAng(i), k, ok, t0:now});
   if(ok){
@@ -172,6 +172,15 @@ function burst(x,y,col,n){ if(!anim()) return; for(let i=0;i<n;i++){ const a=Mat
   st.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,life:1,col:i%3?col:pick(BCOL),r:2+Math.random()*3}); } }
 const mouth = k => { const a=tuyAng(k), d=V.Rw+V.L; return {x:V.cx+Math.cos(a)*d, y:V.cy+Math.sin(a)*d}; };
 
+const letter = b => b.id<26 ? String.fromCharCode(65+b.id) : String(b.id+1);
+/** légende des billes posées sur la roue (mode compact) */
+function updLegend(){
+  const E = $('#rw-legend'); if(!E || !st) return;
+  E.hidden = !V.compact; if(!V.compact) return;
+  const L = st.slots.filter(Boolean).sort((x,y)=>x.id-y.id);
+  E.innerHTML = L.length ? L.map(b=>`<span><i style="background:${b.col}">${letter(b)}</i>${esc(b.lab)}</span>`).join('') : `<span class="muted">…</span>`;
+}
+
 /* ---------- affichage ---------- */
 function renderRoue(){
   if(!G) G = newG();
@@ -184,6 +193,7 @@ function renderRoue(){
     <div class="rw-main">
       <div class="rw-stats" id="rw-stats"></div>
       <div class="card rw-card"><canvas id="rw-cv" tabindex="0" aria-label="${esc(t("Roue des comptes : flèches pour tourner, Entrée pour envoyer la bille alignée."))}"></canvas></div>
+      <div id="rw-legend" class="rw-legend" hidden></div>
       <div id="rw-msg" class="fb info rw-msg" aria-live="polite"></div>
     </div>
     <div class="card rw-side">
@@ -221,7 +231,7 @@ function updSide(){
   const B = $('#rw-bonus'), b = M.bonus;
   if(!b){ B.innerHTML = ''; return; }
   let det = '';
-  if(b.type==='cmp'){ const ok = bonusOk();
+  if(b.type==='cmp'){ const ok = bonusOk() && st.placed>0;
     det = `<div class="rw-tots">${M.tuy.map((n,k)=>`<span><i style="background:${TCOL[k%TCOL.length]}"></i>${esc(n)} <b>${eur(st.tot[k])}</b></span>`).join('')}</div>
       <div class="${ok?'rw-ok':'muted'}">${ok?'✓':'✗'} ${eur(cmpVal(b.l))} ${b.op} ${eur(cmpVal(b.r))}</div>`; }
   else det = `<div class="muted">${t("Série en cours : {s} / {n}",{s:st.streak % b.n, n:b.n})}</div>`;
@@ -262,7 +272,12 @@ function renderEnd(){
 
 /* ---------- canevas ---------- */
 function wrap(ctx, txt, maxW, maxL){
-  const words = String(txt).split(/\s+/), lines = []; let cur = '';
+  // un mot trop long pour la largeur est coupé avec un tiret (« Immobili- sations »)
+  const words = [];
+  for(const w of String(txt).split(/\s+/)){ let s = w;
+    while(s.length>4 && ctx.measureText(s).width>maxW){ let n = Math.max(3, s.length-3); while(n>3 && ctx.measureText(s.slice(0,n)+'-').width>maxW) n--; if(s.length-n<5 && n>=Math.ceil(s.length/2)) n = Math.ceil(s.length/2); words.push(s.slice(0,n)+'-'); s = s.slice(n); }
+    words.push(s); }
+  const lines = []; let cur = '';
   for(const w of words){ const tst = cur ? cur+' '+w : w;
     if(ctx.measureText(tst).width<=maxW || !cur) cur = tst; else { lines.push(cur); cur = w; } }
   if(cur) lines.push(cur);
@@ -312,10 +327,14 @@ function startCanvas(){
   function geo(){
     if(!st) return; const nT = st.M.tuy.length, {W,H,mob} = V;
     let cx=0, sy=0; for(let k=0;k<nT;k++){ const a=tuyAng(k); cx=Math.max(cx,Math.abs(Math.cos(a))); sy=Math.max(sy,Math.abs(Math.sin(a))); }
-    const side = mob ? 74 : Math.min(140, W*0.2), vert = mob ? 58 : 66;
+    const side = mob ? 76 : Math.min(140, W*0.2), vert = mob ? 58 : 66;
     const Rw = Math.max(70, Math.min(W/2 - 10 - cx*side, H/2 - 10 - sy*vert, mob ? 999 : 220));
     const br = Math.max(11, Math.min(mob?19:22, (Rw-8)*Math.sin(st.step/2)*0.8));
-    Object.assign(V, {nT, Rw, br, R:Rw-br-7, L:mob?10:14, hub:Math.max(16,(Rw-br-7)*0.24)});
+    const R = Rw-br-7, hub = Math.max(15, R*0.2);
+    // petite roue (téléphone, beaucoup de tuyaux) : lettres sur les billes et légende sous la roue, plutôt que des étiquettes qui se chevauchent
+    const compact = R-br-9-hub < 48;
+    Object.assign(V, {nT, Rw, br, R, L:mob?10:14, hub, compact});
+    updLegend();
   }
 
   function draw(now){
@@ -336,9 +355,10 @@ function startCanvas(){
       ctx.font = `800 ${V.mob?11.5:13}px system-ui`;
       const ax = cx+ca*(Rw+L+br+4), ay = cy+sa*(Rw+L+br+4);
       let maxW = V.mob ? 120 : 170;
-      if(Math.abs(ca)>0.3) maxW = Math.max(54, Math.min(maxW, (ca>0 ? W-ax : ax) - 10));
-      const lines = wrap(ctx, M.tuy[k], maxW-14, 3), lh = V.mob?14:16;
-      const w = Math.max(...lines.map(l=>ctx.measureText(l).width))+14, h = lines.length*lh+8;
+      // tuyau sur le côté : l'étiquette peut recouvrir le bout du tuyau (le cadrage la repousse vers la roue), jamais la roue
+      if(Math.abs(ca)>0.3) maxW = Math.max(54, Math.min(maxW, (ca>0 ? W-(cx+ca*(Rw+5)) : cx+ca*(Rw+5)) - 4));
+      const pad = V.mob ? 10 : 14, lines = wrap(ctx, M.tuy[k], maxW-pad, 3), lh = V.mob?14:16;
+      const w = Math.max(...lines.map(l=>ctx.measureText(l).width))+pad, h = lines.length*lh+8;
       let bx = ax + ca*w/2 - w/2, by = ay + sa*h/2 - h/2;
       bx = Math.max(4, Math.min(W-w-4, bx)); by = Math.max(4, Math.min(H-h-4, by));
       ctx.fillStyle = c; rrect(ctx,bx,by,w,h,8); ctx.fill();
@@ -379,6 +399,7 @@ function startCanvas(){
       if(k>=0){ ctx.strokeStyle = TCOL[k%TCOL.length]; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x,y,br+4+(A?Math.sin(now/160)*1.5:0),0,TAU); ctx.stroke(); }
       if(st.sel===i){ ctx.strokeStyle = col.tx; ctx.lineWidth = 2; ctx.setLineDash([4,3]); ctx.beginPath(); ctx.arc(x,y,br+7,0,TAU); ctx.stroke(); ctx.setLineDash([]); }
       ball(x,y,br*(0.5+0.5*e),b.col);
+      if(V.compact && e>0.6){ ctx.fillStyle = '#1b2333'; ctx.font = `900 ${Math.round(br*1.05)}px system-ui`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(letter(b), x, y+1); ctx.textBaseline='alphabetic'; }
       pos.push({b,i,x,y,a,e});
     });
     // billes en vol
@@ -390,9 +411,11 @@ function startCanvas(){
       ctx.globalAlpha = Math.max(0,al); ball(cx+Math.cos(a)*r, cy+Math.sin(a)*r, br*s, f.b.col); ctx.globalAlpha = 1; });
     // étiquettes des billes, droites, vers le centre
     ctx.font = `700 ${V.mob?11:12.5}px system-ui`;
-    const lh = V.mob?13:15, maxW = Math.min(V.mob?118:150, R*1.05);
-    pos.forEach(({b,i,x,y,a,e})=>{ if(e<0.6) return;
-      const lines = wrap(ctx, b.lab, maxW-12, 2), w = Math.max(...lines.map(l=>ctx.measureText(l).width))+12, h = lines.length*lh+6;
+    const lh = V.mob?13:15, maxW0 = Math.min(V.mob?118:150, R*1.05), room = R-br-9-V.hub;
+    if(!V.compact) pos.forEach(({b,i,x,y,a,e})=>{ if(e<0.6) return;
+      // étiquette côté centre : plus étroite (sur 3 lignes) quand la bille est à gauche ou à droite, pour ne pas couvrir le moyeu
+      const cx2 = Math.abs(Math.cos(a)), maxW = cx2>0.5 ? Math.max(V.mob?70:78, Math.min(maxW0, room/cx2)) : maxW0;
+      const lines = wrap(ctx, b.lab, maxW-12, maxW<maxW0?3:2), w = Math.max(...lines.map(l=>ctx.measureText(l).width))+12, h = lines.length*lh+6;
       const ux = -Math.cos(a), uy = -Math.sin(a), ext = Math.abs(ux)*w/2 + Math.abs(uy)*h/2, d = br+5+ext;
       const px = x+ux*d, py = y+uy*d, k = alignedK(i);
       ctx.fillStyle = col.sf || '#fff'; ctx.globalAlpha = .95; rrect(ctx,px-w/2,py-h/2,w,h,7); ctx.fill(); ctx.globalAlpha = 1;
@@ -428,7 +451,7 @@ function startCanvas(){
     return best; };
   cv.onpointerdown = e => { if(!st || st.fini) return; const [x,y] = pos(e), i = hit(x,y);
     drag = {x0:x, y0:y, i, mode: i>=0 ? '?' : 'rot', a:Math.atan2(y-V.cy, x-V.cx), tm:performance.now(), moved:0};
-    st.om = 0; st.target = null; cv.setPointerCapture(e.pointerId); };
+    st.om = 0; st.target = null; try{ cv.setPointerCapture(e.pointerId); }catch(err){} };
   cv.onpointermove = e => { if(!drag) return; const [x,y] = pos(e), dx = x-drag.x0, dy = y-drag.y0;
     if(drag.mode==='?' || drag.mode==='flick'){
       const a = slotAng(drag.i), rad = dx*Math.cos(a)+dy*Math.sin(a), tan = -dx*Math.sin(a)+dy*Math.cos(a);

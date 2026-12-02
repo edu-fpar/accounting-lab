@@ -24,7 +24,7 @@ Cada juego lee sus preguntas en un archivo markdown (un juego × un tema × un n
 
 ## Exportación SCORM
 
-**Compartir → paquete SCORM**: el juego y su contenido en un `.zip` SCORM 1.2 para Moodle u otro LMS (reanudación, nota con el mejor porcentaje, aprobado a partir del 50 %).
+**Compartir → paquete SCORM**: un nivel, un juego con todos sus niveles o un tema entero en un `.zip` SCORM 1.2 para Moodle u otro LMS (reanudación, nota con el mejor porcentaje, aprobado a partir del 50 %).
 
 ## Usar, modificar
 

@@ -6,7 +6,7 @@
 
 - [Skill : écrire des contenus](https://edu-fpar.github.io/accounting-lab/skill/accounting-lab-contenus/SKILL.md): démarche, règles comptables par pays, niveaux, vérification.
 - [Format commun des contenus](https://edu-fpar.github.io/accounting-lab/docs/format-contenus/README.md): en-tête, champs, choix, tableaux, liens directs.
-- Format propre à chaque jeu : `https://edu-fpar.github.io/accounting-lab/docs/format-contenus/<jeu>.md` (erreur, cles, frise, swipe, banque, messages, trio, photofilm, balance, plomberie, tours).
+- Format propre à chaque jeu : `https://edu-fpar.github.io/accounting-lab/docs/format-contenus/<jeu>.md` (erreur, cles, frise, swipe, banque, messages, trio, photofilm, balance, plomberie, tours, roue ; `frise-tap` lit les contenus de `frise`).
 - Exemples : `https://edu-fpar.github.io/accounting-lab/contenus/<langue>/<jeu>/<theme>-n<niveau>.md`
 
 ## Pour les humains
