@@ -38,4 +38,10 @@ No installation, no dependencies: open `index.html`, or `node tools/serve.js` �
 
 **Points to check**: the accounting choices we are not sure about are listed, each with a reference, in [docs/points-a-verifier.md](docs/points-a-verifier.md). Reply quoting the reference (e.g. `AL-UK-01`) with the hashtag **#AccountingLab**.
 
-Author: François Parlant — [edu-fpar.github.io](https://edu-fpar.github.io)
+## Author
+
+**François Parlant** — [edu-fpar.github.io](https://edu-fpar.github.io) (all my educational apps)
+
+[LinkedIn](https://www.linkedin.com/in/francois-parlant/) · [Facebook](https://www.facebook.com/Edu.fpar/) · [Instagram](https://www.instagram.com/edu.fpar/) · [YouTube](https://www.youtube.com/c/enparlantdebureautiqueformezvous) · [ORCID 0009-0002-8059-6408](https://orcid.org/0009-0002-8059-6408) · [OSF](https://osf.io/user/czqkv) · [Zenodo (my publications)](https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220009-0002-8059-6408%22)
+
+A comment, an accounting mistake, an idea for a game? Message me on LinkedIn or on the Edu.fpar Facebook Page, with **#AccountingLab**.

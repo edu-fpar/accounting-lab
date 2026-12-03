@@ -651,5 +651,8 @@ AL.addUI('es', {
  "Recommencer au premier niveau": "Volver al primer nivel",
  "Roue": "Rueda",
  "Fais tourner la roue et envoie chaque bille dans le bon tuyau : actif ou passif, charge ou produit, puis les comptes du plan comptable.": "Gira la rueda y envía cada bola al tubo correcto: activo o pasivo, gasto o ingreso, y después las cuentas del plan contable.",
- "≈ 5 min par niveau · tourner, pichenette": "≈ 5 min por nivel · girar, toquecito"
+ "≈ 5 min par niveau · tourner, pichenette": "≈ 5 min por nivel · girar, toquecito",
+ "Conçu par": "Creado por",
+ "code source": "código fuente",
+ "Une remarque, une erreur ? Écris-moi sur LinkedIn ou Facebook avec #AccountingLab.": "¿Un comentario, un error? Escríbeme en LinkedIn o Facebook con #AccountingLab."
 });

@@ -358,10 +358,34 @@ AL.start = () => {
   $('#theme').onclick = () => setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'); setTheme(document.documentElement.dataset.theme);
   $('#theme').title = t("Mode jour / nuit");
   if($('#reglages')){ $('#reglages').onclick = () => AL.reglages(); $('#reglages').title = t("Réglages"); }
-  $('#foot').textContent = t("Prototype de démonstration : contenu à valider par un enseignant de comptabilité. Aucune donnée n'est envoyée : tout tourne dans le navigateur.");
+  $('#foot').innerHTML = AL.footer();
   if(!window.AL_SCORM_DATA) AL.imports.list().forEach(x=>{ try{ AL.addPack(x.md,'importe'); }catch(e){} });
   addEventListener('hashchange', route); route();
 };
+/* =========================================================
+   Auteur : pied de page de toutes les pages (masqué dans un paquet SCORM)
+   Les mêmes liens sont dans les README (fr, en, es) et dans intro.html.
+   ========================================================= */
+AL.AUTEUR = {
+  nom: 'François Parlant',
+  site: 'https://edu-fpar.github.io',
+  depot: 'https://github.com/edu-fpar/accounting-lab',
+  liens: [
+    ['linkedin',  'LinkedIn',  'https://www.linkedin.com/in/francois-parlant/'],
+    ['facebook',  'Facebook',  'https://www.facebook.com/Edu.fpar/'],
+    ['instagram', 'Instagram', 'https://www.instagram.com/edu.fpar/'],
+    ['youtube',   'YouTube',   'https://www.youtube.com/c/enparlantdebureautiqueformezvous'],
+    ['orcid',     'ORCID',     'https://orcid.org/0009-0002-8059-6408'],
+    ['osf',       'OSF',       'https://osf.io/user/czqkv'],
+    ['zenodo',    'Zenodo',    'https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220009-0002-8059-6408%22'],
+  ],
+};
+AL.footer = () => { const A = AL.AUTEUR, ext = 'target="_blank" rel="noopener me"';
+  return `<div class="auteur">
+    <p class="auteur-nom">${t("Conçu par")} <b>${esc(A.nom)}</b> · <a href="${A.site}" ${ext}>edu-fpar.github.io</a> · <a href="${A.depot}" ${ext}>${t("code source")}</a></p>
+    <p class="auteur-liens">${A.liens.map(([id,nom,url])=>`<a class="soc soc-${id}" href="${url}" ${ext} title="${esc(nom)}"><svg class="ic" aria-hidden="true"><use href="#s-${id}"/></svg><span>${nom}</span></a>`).join('')}</p>
+    <p class="auteur-note">${t("Prototype de démonstration : contenu à valider par un enseignant de comptabilité. Aucune donnée n'est envoyée : tout tourne dans le navigateur.")} ${t("Une remarque, une erreur ? Écris-moi sur LinkedIn ou Facebook avec #AccountingLab.")}</p>
+  </div>`; };
 /** Page d'un thème : ses jeux et leurs niveaux, export SCORM du thème entier. */
 AL.renderTheme = id => {
   const th = AL.themes().find(x=>x.id===id);

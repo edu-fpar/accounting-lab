@@ -2,3 +2,9 @@
 _archives/
 *_local/
 node_modules/
+
+# anim-kit : outils de contrôle de l'intro (non publiés)
+intro/kit/controle.html
+intro/kit/planche.html
+intro/kit/repliques.json
+canva-video-exports/

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Intro animée d'Accounting Lab, faite avec anim-kit (edu-fpar/anim-kit).
+     intro/kit/anim.css et intro/kit/anim.js sont des copies du kit (copiées le 2026-12-03, avec les gabarits de jeux g-game,
+     g-mosaic, g-cover) : ne pas les modifier ici, les recopier depuis anim-kit/kit/ si le kit évolue.
+     Deux ouvertures, une seule page : par défaut l'image est composée dès t = 0 (vignette Instagram) ;
+     ?ouverture=fondu donne la version où tout entre en fondu. -->
+<title>Accounting Lab en 28 secondes</title>
+<meta name="author" content="François Parlant">
+<meta name="description" content="Accounting Lab en 28 secondes : 13 jeux gratuits pour s'entraîner à la comptabilité, sur téléphone et ordinateur. Français (PCG), anglais (FRS 102), espagnol (PGC).">
+<link rel="canonical" href="https://edu-fpar.github.io/accounting-lab/intro.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Accounting Lab">
+<meta property="og:title" content="Accounting Lab en 28 secondes">
+<meta property="og:description" content="13 jeux gratuits pour s'entraîner à la comptabilité : charge ou immo, messages client en live, webtoon, roue des comptes…">
+<meta property="og:url" content="https://edu-fpar.github.io/accounting-lab/intro.html">
+<meta property="og:image" content="https://edu-fpar.github.io/accounting-lab/og-fr.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📒%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="intro/kit/anim.css">
+<style>
+ /* ================= page de présentation (autour de l'animation), couleurs de css/app.css ================= */
+ :root { --pg-bg: #f6f7fb; --pg-surface: #fff; --pg-line: #d9dfea; --pg-ink: #1b2333; --pg-muted: #5d6b82; --pg-accent: #2f5bea; --pg-soft: #e5ecff; }
+ [hidden] { display: none !important; }
+ html, body { margin: 0; }
+ body { background: var(--pg-bg); color: var(--pg-ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
+ a { color: var(--pg-accent); }
+ :focus-visible { outline: 3px solid var(--pg-accent); outline-offset: 2px; border-radius: 8px; }
+ .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+ .pg-top { background: var(--pg-surface); border-bottom: 1px solid var(--pg-line); }
+ .pg-top .wrap { display: flex; align-items: center; gap: 12px; min-height: 64px; flex-wrap: wrap; padding-block: 8px; }
+ .pg-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; margin-right: auto; font-weight: 700; font-size: 19px; }
+ .pg-brand span { font-size: 26px; }
+ .pg-langs { display: flex; border: 1px solid var(--pg-line); border-radius: 999px; overflow: hidden; }
+ .pg-langs button { border: 0; background: transparent; padding: 6px 12px; cursor: pointer; font: 600 14px system-ui; color: var(--pg-muted); }
+ .pg-langs button[aria-pressed="true"] { background: var(--pg-accent); color: #fff; }
+ .pg-btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--pg-line); background: var(--pg-surface); border-radius: 10px;
+  padding: 8px 16px; font: 600 15px system-ui; text-decoration: none; color: var(--pg-ink); cursor: pointer; }
+ .pg-btn.primary { background: var(--pg-accent); border-color: var(--pg-accent); color: #fff; }
+ .pg-hero { padding: 24px 20px 16px; }
+ .pg-hero h1 { margin: 0; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; }
+ .pg-hero p { color: var(--pg-muted); max-width: 800px; margin: 8px 0 0; }
+ .pg-blk { padding: 40px 0 8px; }
+ .pg-blk h2 { margin: 0; font-size: 25px; }
+ .pg-blk .wrap > p { color: var(--pg-muted); margin: 6px 0 18px; max-width: 800px; }
+ .pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+ .pg-card { background: var(--pg-surface); border: 1px solid var(--pg-line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+ .pg-card h3 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+ .pg-card h3 span { width: 34px; height: 34px; border-radius: 10px; background: var(--pg-soft); display: grid; place-items: center; flex: none; }
+ .pg-card p { margin: 0; color: var(--pg-muted); font-size: 15px; }
+ .pg-card .pg-btn { margin-top: auto; align-self: flex-start; font-size: 14px; padding: 6px 14px; }
+ .pg-foot { padding: 36px 0; color: var(--pg-muted); font-size: 14px; }
+ .pg-foot .wrap { display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid var(--pg-line); padding-top: 16px; }
+
+ /* lecteur du kit, sans les commandes de fabrication (format, coulisses), sauf ?dev=1 */
+ .ap { --apa: #2f5bea; }
+ body:not(.dev) .ap-seg[data-group="format"], body:not(.dev) .ap [data-act="dbg"], body:not(.dev) .ap-dbg { display: none !important; }
+ .ap-end { gap: 12px; flex-wrap: wrap; }
+ .ap-end .pg-btn, .ap-end .ap-btn { font-size: 17px; padding: 12px 22px; }
+
+ /* rendu (?render=1 : planche contact, export vidéo) : l'animation seule */
+ .anim-render .pg-top, .anim-render .pg-hero, .anim-render .pg-blk, .anim-render .pg-foot { display: none !important; }
+ .anim-render .wrap { max-width: none; padding: 0; }
+
+ /* ================= thème Accounting Lab ================= */
+ .anim {
+  --bg1: #10163a; --bg2: #2a1a5e; --glow: 157, 180, 255;
+  --ink: #f3f5ff; --soft: #c9d2f5; --muted: #a3acd0;
+  --accent: #2f5bea; --accent2: #9db4ff; --ok: #16855a; --okL: #5fd39b; --warn: #f5a524; --ko: #d64534; --pur: #8f6cf0;
+  --paper: #ffffff; --paper2: #f6f7fb; --line: #d9dfea; --text: #1b2333; --text2: #5d6b82;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background:
+   radial-gradient(circle at 85% 10%, rgba(157,180,255,.22), transparent 45%),
+   radial-gradient(circle at 5% 95%, rgba(245,165,36,.20), transparent 42%),
+   radial-gradient(rgba(255,255,255,.07) 1.4px, transparent 1.6px) calc(var(--t, 0) * -8px) calc(var(--t, 0) * -4px) / 34px 34px,
+   linear-gradient(150deg, #10163a, #1d1a4f 55%, #2a1a5e);
+ }
+ .anim .k-kicker { color: var(--warn); letter-spacing: .1em; }
+ .anim .k-h1 { font-weight: 900; }
+ .anim .k-h1 em { font-style: normal; color: var(--warn); }
+ .anim .k-list li { font-size: .92em; }
+ .anim .k-list .ic { flex: none; font-size: 1.15em; }
+ .anim .k-logo { background: linear-gradient(#3d6cf0, #2f5bea); border-radius: 26%; }
+ .anim .k-logo span { font-size: 1.8em; }
+ .anim .k-btn { background: var(--warn); color: #2a1a00; border-radius: 999px; padding: .5em 1.4em; font-size: 1em; justify-self: center; }
+ .anim .k-url { font-family: var(--font); border-radius: 999px; padding: .35em 1.1em; }
+ .anim .k-pill.is-glass { font-weight: 600; }
+
+ /* effet propre à l'ouverture : l'éventail flotte doucement (à p = 0, il est à sa place : l'image t = 0 ne bouge pas) */
+ .fx-float { translate: 0 calc(var(--p, 0) * -.7em); }
+
+ /* ---------- éventail d'ouverture : trois petits écrans ---------- */
+ .al-fan .k-phone { --phone-w: 11.2em; }
+ .anim[data-format="9x16"] .al-fan .k-phone { --phone-w: 8.8em; }
+ .anim[data-format="9x16"] .al-fan > * { margin: 0 -1.6em; }
+ .anim[data-format="1x1"] .al-fan .k-phone { --phone-w: 7.6em; }
+ .al-fan .k-screen { --screen-fs: .5em; }
+ .al-fan .k-stack { padding: .6em; }
+ .al-mini-max { margin: .7em; }
+ .al-fan .k-swipe b { font-size: 1.05em; }
+ .al-mini-max p { margin: 0; font-weight: 600; font-size: 1.05em; }
+ .al-mini-q { padding: .6em .9em; font-weight: 700; }
+ /* case de webtoon (bande dessinée) */
+ .al-comic { flex: 1; display: grid; align-content: space-between; justify-items: center; padding: 1em .8em; text-align: center;
+  background: repeating-conic-gradient(from 0deg at 50% 62%, #ffd54a 0 9deg, #ffe892 9deg 18deg); font-family: "Comic Sans MS", "Segoe Print", var(--font); }
+ .al-comic h4 { margin: 0; font-size: 1.55em; line-height: 1.05; color: #e63b2e; font-weight: 900; text-transform: uppercase; -webkit-text-stroke: .04em #7a1a10; }
+ .al-comic .al-face { font-size: 4.4em; line-height: 1; }
+ .al-comic p { margin: 0; background: #fff; border: .15em solid #1b1b1b; border-radius: 1em; padding: .45em .6em; font-weight: 700; font-size: .95em; line-height: 1.25; color: #1b1b1b; }
+ .al-ep { justify-self: end; background: #1b1b1b; color: #fff; font: 800 .8em var(--font); padding: .15em .5em; border-radius: .3em; }
+
+ /* ---------- scène swipe ---------- */
+ .al-appico { flex: none; width: 2.3em; height: 2.3em; border-radius: .6em; display: grid; place-items: center; background: #e5ecff; font-size: .95em; }
+ .al-sc { display: inline-grid; } .al-sc > * { grid-area: 1 / 1; }
+ .al-swipe-ctx { color: var(--text2); font-size: .9em; }
+ .al-toast { position: absolute; left: 1em; right: 1em; bottom: 3.6em; z-index: 4; background: #1b2333; color: #fff; border-radius: .8em; padding: .55em .8em; font-weight: 600; font-size: .95em;
+  display: flex; gap: .5em; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+ .al-toast b { color: var(--okL); }
+ .al-toast.is-warn b { color: var(--warn); }
+
+ /* ---------- scène live ---------- */
+ /* Max arrive par-dessus le message déjà lu (16:9, 1:1) ; en 9:16, l'écran est assez haut : sous les choix */
+ .al-max { position: absolute; left: .7em; right: .7em; top: 4.6em; z-index: 3; }
+ .anim[data-format="9x16"] .al-max { top: auto; bottom: .9em; }
+ .al-max-head { display: flex; align-items: center; gap: .5em; flex-wrap: wrap; }
+ .al-max-head b { font-size: 1.1em; letter-spacing: .03em; }
+ .al-max p { margin: 0; font-weight: 600; }
+ .al-expected { font-size: .85em; opacity: .9; }
+ .al-choice-k { flex: none; font-variant-numeric: tabular-nums; font-weight: 800; color: var(--accent); min-width: 2.6em; }
+
+ /* ---------- mosaïque ---------- */
+ .al-langs { display: flex; gap: .5em; flex-wrap: wrap; justify-content: center; }
+ .al-langs .k-pill b { background: #fff; color: #1b2333; border-radius: .3em; padding: 0 .35em; font-size: .85em; }
+</style>
+</head>
+<body>
+
+<header class="pg-top"><div class="wrap">
+ <a class="pg-brand" href="index.html" data-app><span>📒</span> Accounting Lab</a>
+ <div class="pg-langs" role="group" aria-label="Langue"><button type="button" data-plang="fr">FR</button><button type="button" data-plang="en">EN</button><button type="button" data-plang="es">ES</button></div>
+ <a class="pg-btn primary" href="index.html" data-app>▶ <span data-p="play">Jouer</span></a>
+</div></header>
+
+<section class="pg-hero wrap">
+ <h1 data-p="h1">Accounting Lab en 28 secondes</h1>
+ <p data-p="lead">Des exercices courts et des jeux pour s'entraîner à ce que le logiciel comptable ne fait pas à ta place.</p>
+</section>
+
+<main class="wrap">
+<div class="anim" data-title="title">
+
+ <!-- ============ 1. Ouverture : image composée dès t = 0 (data-open : entrée seulement avec ?ouverture=fondu) ============ -->
+ <section class="scene g-cover" data-dur="3.6" data-chapter="ch1" data-say="say1" data-key="0">
+  <div class="g-side">
+   <p class="k-kicker" data-open="fade 0.2 0.5">Accounting Lab</p>
+   <h1 class="k-h1" data-open="fade-up 0.4 0.7" data-t-html="h1"></h1>
+   <p class="k-sub" data-open="fade-up 0.9 0.6" data-t="sub1"></p>
+   <div class="k-row hide-1x1" data-stagger="1.1 0.15">
+    <span class="k-pill is-glass" data-in="pop">Français</span><span class="k-pill is-glass" data-in="pop">English</span><span class="k-pill is-glass" data-in="pop">Español</span>
+   </div>
+  </div>
+  <div class="k-fan al-fan" data-in="float 0.9 2.7 inout">
+   <!-- swipe -->
+   <div class="k-phone" style="--r:-9deg; --y:.8em" data-open="zoom 1.1 0.6"><div class="k-screen">
+    <div class="k-statusbar"><span>9:41</span><span>●●●</span></div>
+    <div class="al-mini-q" data-t="swipeQ"></div>
+    <div class="k-stack"><div class="k-swipe"><span class="k-ico">💻</span><b data-t="s1short"></b><span class="k-amount" data-t="s1m"></span>
+     <span class="k-stamp" data-t="stampImmo"></span></div></div>
+    <div class="k-hints"><span data-t="hintL"></span><span data-t="hintR"></span></div>
+   </div></div>
+   <!-- live -->
+   <div class="k-phone" style="--r:0deg; --y:-.6em" data-open="zoom 1.3 0.6"><div class="k-screen">
+    <div class="k-statusbar"><span>9:41</span><span>●●●</span></div>
+    <div class="k-appbar"><span class="k-avatar" data-t="ini"></span><div><b data-t="client"></b><small data-t="online"></small></div></div>
+    <div class="k-banner al-mini-max"><div class="al-max-head"><b>MAX</b><span class="k-tag is-live">Live</span></div>
+     <span class="k-tag" data-t="missed"></span><p data-t="maxMini"></p></div>
+    <div class="k-feed"><div class="k-bubble" data-t="msg"></div></div>
+   </div></div>
+   <!-- webtoon -->
+   <div class="k-phone" style="--r:9deg; --y:.8em" data-open="zoom 1.5 0.6"><div class="k-screen">
+    <div class="al-comic"><h4 data-t="comicT"></h4><span class="al-face">😱</span><p data-t="comicP"></p><span class="al-ep" data-t="ep"></span></div>
+   </div></div>
+  </div>
+ </section>
+
+ <!-- ============ 2. Charge ou immo ? (swipe) ============ -->
+ <section class="scene g-game" data-dur="7.2" data-chapter="ch2" data-say="say2" data-key="5.45">
+  <div class="k-phone" data-in="fade-right 0 0.5"><div class="k-screen">
+   <div class="k-statusbar"><span>9:41</span><span>●●●</span></div>
+   <div class="k-appbar"><span class="al-appico">🧾</span><div><b data-t="swipeQ"></b><small data-t="swipeLvl"></small></div>
+    <span class="k-score">⭐ <span class="al-sc"><b data-out="fade 2.0 0.15">0</b><b data-in="pop 2.0 0.3" data-out="fade 4.0 0.15">1</b><b data-in="pop 4.0 0.3" data-out="fade 6.0 0.15">2</b><b data-in="pop 6.0 0.3">3</b></span></span></div>
+   <div class="k-stack">
+    <div data-in="zoom 3.9 0.4"><div class="k-swipe" data-out="swipe-up 5.7 0.6"><span class="k-ico">🏛️</span><b data-t="s3t"></b><span class="k-amount" data-t="s3m"></span><span class="al-swipe-ctx" data-t="s3c"></span>
+     <span class="k-stamp is-warn" data-in="stamp 5.1 0.4" data-t="stampDep"></span></div></div>
+    <div data-in="zoom 1.9 0.4"><div class="k-swipe" data-out="swipe-left 3.8 0.55"><span class="k-ico">🖨️</span><b data-t="s2t"></b><span class="k-amount" data-t="s2m"></span><span class="al-swipe-ctx" data-t="s2c"></span>
+     <span class="k-stamp is-left is-blue" data-in="stamp 3.2 0.4" data-t="stampCharge"></span></div></div>
+    <div class="k-swipe" data-out="swipe-right 1.8 0.55"><span class="k-ico">💻</span><b data-t="s1t"></b><span class="k-amount" data-t="s1m"></span><span class="al-swipe-ctx" data-t="s1c"></span>
+     <span class="k-stamp" data-in="stamp 1.2 0.4" data-t="stampImmo"></span></div>
+   </div>
+   <p class="al-toast" data-in="fade-up 2.1 0.3" data-out="fade 3.6 0.25">✓ <span data-t-html="s1a"></span></p>
+   <p class="al-toast" data-in="fade-up 4.1 0.3" data-out="fade 5.5 0.25">✓ <span data-t-html="s2a"></span></p>
+   <p class="al-toast is-warn" data-in="fade-up 6.1 0.3">✓ <span data-t-html="s3a"></span></p>
+   <div class="k-hints"><span data-t="hintL"></span><span data-t="hintU"></span><span data-t="hintR"></span></div>
+  </div></div>
+  <div class="g-side">
+   <p class="k-kicker" data-in="fade 0.4" data-t="swipeK"></p>
+   <h2 class="k-h2" data-in="fade-up 0.6" data-t="swipeH"></h2>
+   <ul class="k-list hide-9x16" data-stagger="1.4 0.5">
+    <li class="k-glass" data-in="fade-left"><span class="ic">👉</span><span data-t="swL1"></span></li>
+    <li class="k-glass" data-in="fade-left"><span class="ic">☝️</span><span data-t="swL2"></span></li>
+    <li class="k-glass hide-1x1" data-in="fade-left"><span class="ic">📘</span><span data-t="swL3"></span></li>
+   </ul>
+  </div>
+ </section>
+
+ <!-- ============ 3. Messages client en live (Max commente) ============ -->
+ <section class="scene g-game" data-dur="7.6" data-chapter="ch3" data-say="say3" data-key="7.2">
+  <div class="k-phone" data-in="fade-right 0 0.5"><div class="k-screen">
+   <div class="k-statusbar"><span>9:41</span><span>●●●</span></div>
+   <div class="k-appbar"><span class="k-avatar" data-t="ini"></span><div><b data-t="client"></b><small data-t="online"></small></div></div>
+   <div class="k-feed">
+    <div class="k-bubble" data-in="fade-up 0.4 0.4" data-t="msg"></div>
+    <div class="k-doc" data-in="fade-up 0.9 0.4"><b data-t="docT"></b><span data-t="docL1"></span><br><span data-t="docL2"></span></div>
+    <div class="k-choices" data-stagger="1.5 0.2">
+     <div data-in="fade-up"><div class="k-choice" id="c1" data-in="ok 4.7 0.4"><span class="al-choice-k" data-t="o1k"></span><span data-t="o1"></span></div></div>
+     <div data-in="fade-up"><div data-in="shake 2.9 0.6"><div class="k-choice" id="c2" data-in="ko 2.9 0.3"><span class="al-choice-k" data-t="o2k"></span><span data-t="o2"></span></div></div></div>
+     <div data-in="fade-up"><div class="k-choice"><span class="al-choice-k" data-t="o3k"></span><span data-t="o3"></span></div></div>
+    </div>
+   </div>
+   <div class="k-banner al-max" data-in="fade-down 3.3 0.4">
+    <div class="al-max-head"><b>MAX</b><span class="k-tag is-live">Live</span><span class="k-tag" data-t="missed"></span></div>
+    <p data-t="maxKo"></p>
+    <span class="al-expected" data-in="fade 4.7 0.4" data-t-html="expected"></span>
+   </div>
+  </div></div>
+  <div class="g-side">
+   <p class="k-kicker" data-in="fade 0.4" data-t="liveK"></p>
+   <h2 class="k-h2" data-in="fade-up 0.6" data-t="liveH"></h2>
+   <ul class="k-list hide-9x16" data-stagger="1.4 0.5">
+    <li class="k-glass" data-in="fade-left"><span class="ic">💬</span><span data-t="lvL1"></span></li>
+    <li class="k-glass" data-in="fade-left"><span class="ic">🤔</span><span data-t="lvL2"></span></li>
+    <li class="k-glass hide-1x1" data-in="fade-left"><span class="ic">🎚️</span><span data-t="lvL3"></span></li>
+   </ul>
+  </div>
+  <div class="k-pointer" data-from="90 95" data-in="fade 1.9 0.3" data-out="fade 4.2 0.3" data-moves="#c2 2.7" data-clicks="2.8"></div>
+ </section>
+
+ <!-- ============ 4. Les 13 jeux, trois comptabilités ============ -->
+ <section class="scene g-mosaic" data-dur="5.2" data-chapter="ch4" data-say="say4" data-key="4.8">
+  <p class="k-kicker" data-in="fade 0.1" data-t="mosK"></p>
+  <h2 class="k-h2" data-in="fade-up 0.3" data-t="mosH"></h2>
+  <div class="k-tiles" data-stagger="0.6 0.09">
+   <span class="k-tile" data-in="pop"><span class="k-ico">🔴</span><span data-t="g1"></span></span>
+   <span class="k-tile" data-in="pop"><span class="k-ico">🃏</span><span data-t="g2"></span></span>
+   <span class="k-tile" data-in="pop"><span class="k-ico">📖</span><span data-t="g3"></span></span>
+   <span class="k-tile" data-in="pop"><span class="k-ico">📸</span><span data-t="g4"></span></span>
+   <span class="k-tile" data-in="pop"><span class="k-ico">🎡</span><span data-t="g5"></span></span>
+   <span class="k-tile" data-in="pop"><span class="k-ico">👆</span><span data-t="g6"></span></span>
+   <span class="k-tile" data-in="pop"><span class="k-ico">🏦</span><span data-t="g7"></span></span>
+   <span class="k-tile" data-in="pop"><span class="k-ico">⚖️</span><span data-t="g8"></span></span>
+   <span class="k-tile" data-in="pop"><span class="k-ico">🚰</span><span data-t="g9"></span></span>
+   <span class="k-tile" data-in="pop"><span class="k-ico">🏙️</span><span data-t="g10"></span></span>
+   <span class="k-tile" data-in="pop"><span class="k-ico">🔍</span><span data-t="g11"></span></span>
+   <span class="k-tile" data-in="pop"><span class="k-ico">🔑</span><span data-t="g12"></span></span>
+   <span class="k-tile" data-in="pop"><span class="k-ico">📅</span><span data-t="g13"></span></span>
+  </div>
+  <div class="al-langs" data-stagger="2.2 0.15">
+   <span class="k-pill is-amber" data-in="pop"><b>FR</b> PCG</span><span class="k-pill is-amber" data-in="pop"><b>UK</b> FRS 102</span><span class="k-pill is-amber" data-in="pop"><b>ES</b> PGC</span>
+  </div>
+  <p class="k-sub" data-in="fade-up 2.8 0.5" data-t="mosS"></p>
+ </section>
+
+ <!-- ============ 5. Appel à l'action ============ -->
+ <section class="scene g-center" data-dur="4.4" data-chapter="ch5" data-say="say5" data-key="4.0">
+  <div class="k-logo" data-in="pop 0.1 0.6"><span>📒</span></div>
+  <h1 class="k-h1" data-in="fade-up 0.4 0.6" data-t="ctaH"></h1>
+  <p class="k-sub" data-in="fade-up 0.8 0.6" data-t="ctaS"></p>
+  <p class="k-url" data-in="pop 1.3 0.5" data-t="url"></p>
+  <div class="k-row k-center" data-stagger="1.9 0.2">
+   <span class="k-pill is-glass" data-in="fade-up" data-t="ctaP1"></span><span class="k-pill is-glass" data-in="fade-up" data-t="ctaP2"></span>
+  </div>
+ </section>
+</div>
+
+<script type="application/json" id="anim-texts">
+{
+ "fr": {
+  "title": "Accounting Lab en 28 secondes",
+  "ch1": "Accroche", "ch2": "Charge ou immo ?", "ch3": "Messages en live", "ch4": "13 jeux", "ch5": "À toi de jouer",
+  "say1": "Accounting Lab : la compta, ça se joue.",
+  "say2": "Une facture, un geste : charge, immobilisation… ou « ça dépend ».",
+  "say3": "La cliente t'envoie ses pièces. Max commente, sans pitié.",
+  "say4": "Treize jeux, en français, en anglais et en espagnol.",
+  "say5": "Gratuit, sans inscription : à toi de jouer !",
+  "h1": "La compta,<br><em>ça se joue.</em>", "sub1": "13 jeux gratuits, sur téléphone et ordinateur",
+  "swipeQ": "Charge ou immo ?", "swipeLvl": "La boulangerie · niveau 1",
+  "s1t": "Ordinateur portable pour la comptabilité", "s1short": "Ordinateur portable", "s1m": "1 100 €", "s1c": "Il servira 3 à 4 ans.",
+  "s2t": "Cartouches d'encre pour l'imprimante", "s2m": "85 €", "s2c": "Consommées en quelques semaines.",
+  "s3t": "Frais de notaire pour l'achat du local", "s3m": "8 000 €", "s3c": "Payés en plus du prix du local.",
+  "s1a": "Immo : <b>2183</b> Matériel informatique", "s2a": "Charge : <b>6064</b> Fournitures", "s3a": "Au choix : <b>21x</b> ou charges",
+  "stampImmo": "Immo ✓", "stampCharge": "Charge ✓", "stampDep": "Ça dépend ✓",
+  "hintL": "← Charge", "hintU": "↑ Ça dépend", "hintR": "Immo →",
+  "swipeK": "Charge ou immo ?", "swipeH": "Une facture, un geste.",
+  "swL1": "Immobilisation à droite, charge à gauche", "swL2": "« Ça dépend » : une vraie réponse", "swL3": "Le compte et l'explication à chaque carte",
+  "ini": "SB", "client": "Sonia · Au Bon Levain", "online": "en ligne",
+  "msg": "Coucou ! Voilà la facture du moulin pour la farine de la semaine 📎",
+  "docT": "Moulin de la Vallée", "docL1": "Farine T65 · 20 sacs de 25 kg", "docL2": "Total HT : 320,00 €",
+  "o1k": "601", "o1": "Achats de matières premières", "o2k": "607", "o2": "Achats de marchandises", "o3k": "6063", "o3": "Petit équipement",
+  "missed": "❌ Raté",
+  "maxKo": "Ohhh non… LA FARINE ! Personne n'achète un sac de 25 kg au comptoir : c'est du 601 ! 😱",
+  "maxMini": "LA FARINE ! C'est du 601 ! 😱",
+  "expected": "Réponse attendue : <b>601 Achats de matières premières</b>",
+  "liveK": "Messages client · en live", "liveH": "Max commente. Sans pitié.",
+  "lvL1": "La cliente t'envoie ses pièces", "lvL2": "Tu choisis le compte… ou tu demandes", "lvL3": "Humour au choix : sobre, fun ou trash",
+  "comicT": "Où est passé l'argent ?", "comicP": "18 000 € de bénéfice… et 400 € sur mon compte ?!", "ep": "Épisode 1",
+  "mosK": "Et ce n'est que le début", "mosH": "13 jeux · 7 thèmes",
+  "g1": "Messages client en live", "g2": "Trio compta", "g3": "Webtoon", "g4": "Photo ou film ?", "g5": "La roue des comptes",
+  "g6": "Charge ou immo ?", "g7": "L'appli bancaire", "g8": "La balance du bilan", "g9": "La plomberie de la trésorerie", "g10": "Les tours du bilan",
+  "g11": "Erreur d'abord", "g12": "Clés de répartition", "g13": "Fin d'exercice tactile",
+  "mosS": "Trois pays, trois comptabilités : adaptées, pas seulement traduites",
+  "ctaH": "À toi de jouer !", "ctaS": "Gratuit · sans inscription · téléphone et ordinateur",
+  "url": "edu-fpar.github.io/accounting-lab", "ctaP1": "Contenus en markdown", "ctaP2": "Export SCORM pour Moodle"
+ },
+ "en": {
+  "title": "Accounting Lab in 28 seconds",
+  "ch1": "Hook", "ch2": "Expense or asset?", "ch3": "Live messages", "ch4": "13 games", "ch5": "Your turn",
+  "say1": "Accounting Lab: bookkeeping you can play.",
+  "say2": "One invoice, one swipe: expense, fixed asset… or “it depends”.",
+  "say3": "Your client sends her documents. Max commentates, without mercy.",
+  "say4": "Thirteen games, in English, French and Spanish.",
+  "say5": "Free, no sign-up: your turn to play!",
+  "h1": "Bookkeeping,<br><em>but you play it.</em>", "sub1": "13 free games, on phone and computer",
+  "swipeQ": "Expense or asset?", "swipeLvl": "The bakery · level 1",
+  "s1t": "Laptop for the bookkeeping", "s1short": "Laptop", "s1m": "£950", "s1c": "It will be used for 3 to 4 years.",
+  "s2t": "Ink cartridges for the printer", "s2m": "£70", "s2c": "Used up within a few weeks.",
+  "s3t": "Interest on the loan for the bakehouse extension", "s3m": "£3,500", "s3c": "Paid during the building work.",
+  "s1a": "Fixed asset: <b>0030</b> Office Equipment", "s2a": "Expense: <b>7504</b> Office Stationery", "s3a": "Policy choice: <b>0010</b> or <b>7903</b>",
+  "stampImmo": "Asset ✓", "stampCharge": "Expense ✓", "stampDep": "It depends ✓",
+  "hintL": "← Expense", "hintU": "↑ It depends", "hintR": "Asset →",
+  "swipeK": "Expense or asset?", "swipeH": "One invoice, one swipe.",
+  "swL1": "Fixed asset right, expense left", "swL2": "“It depends” is a real answer", "swL3": "The account and the reason on every card",
+  "ini": "SB", "client": "Sonia · The Rising Loaf", "online": "online",
+  "msg": "Hiya! Here's the mill's invoice for this week's flour 📎",
+  "docT": "Dale Valley Mills", "docL1": "Strong white flour · 20 × 25 kg", "docL2": "Total excl. VAT: £320.00",
+  "o1k": "P&L", "o1": "Purchases – ingredients", "o2k": "BS", "o2": "Stock", "o3k": "FA", "o3": "Plant and machinery",
+  "missed": "❌ Missed",
+  "maxKo": "Oh no… THE FLOUR, folks! It's going in the dough this week: purchases, cost of sales! 😱",
+  "maxMini": "THE FLOUR! It's cost of sales! 😱",
+  "expected": "Expected answer: <b>Purchases – ingredients (cost of sales)</b>",
+  "liveK": "Client messages · live", "liveH": "Max commentates. No mercy.",
+  "lvL1": "Your client sends you her documents", "lvL2": "Pick the account… or ask her", "lvL3": "Humour to taste: plain, fun or trash",
+  "comicT": "Where did the money go?", "comicP": "£18,000 profit… and £400 in my account?!", "ep": "Episode 1",
+  "mosK": "And that's just the start", "mosH": "13 games · 7 themes",
+  "g1": "Client messages · live", "g2": "Accounting trio", "g3": "Webtoon", "g4": "Snapshot or film?", "g5": "The wheel of accounts",
+  "g6": "Expense or asset?", "g7": "The banking app", "g8": "The balance sheet scales", "g9": "Cash flow plumbing", "g10": "Balance sheet towers",
+  "g11": "Spot the error", "g12": "Allocation bases", "g13": "Year-end adjustments · touch",
+  "mosS": "Three countries, three accounting systems: adapted, not just translated",
+  "ctaH": "Your turn to play!", "ctaS": "Free · no sign-up · phone and computer",
+  "url": "edu-fpar.github.io/accounting-lab/en", "ctaP1": "Content in Markdown", "ctaP2": "SCORM export for Moodle"
+ },
+ "es": {
+  "title": "Accounting Lab en 28 segundos",
+  "ch1": "Gancho", "ch2": "¿Gasto o inmovilizado?", "ch3": "Mensajes en directo", "ch4": "13 juegos", "ch5": "Te toca",
+  "say1": "Accounting Lab: la contabilidad, jugando.",
+  "say2": "Una factura, un gesto: gasto, inmovilizado… o «depende».",
+  "say3": "La clienta te manda sus documentos. Max comenta, sin piedad.",
+  "say4": "Trece juegos, en español, en francés y en inglés.",
+  "say5": "Gratis y sin registro: ¡te toca jugar!",
+  "h1": "La contabilidad,<br><em>jugando.</em>", "sub1": "13 juegos gratis, en el móvil y el ordenador",
+  "swipeQ": "¿Gasto o inmovilizado?", "swipeLvl": "La panadería · nivel 1",
+  "s1t": "Ordenador portátil para la contabilidad", "s1short": "Ordenador portátil", "s1m": "1.100 €", "s1c": "Se usará 3 o 4 años.",
+  "s2t": "Cartuchos de tinta para la impresora", "s2m": "85 €", "s2c": "Se gastan en unas semanas.",
+  "s3t": "Estudio de un pan sin gluten con un laboratorio", "s3m": "8.000 €", "s3c": "Proyecto concreto, con buenas perspectivas.",
+  "s1a": "Inmovilizado: <b>217</b> Equipos informáticos", "s2a": "Gasto: <b>629</b> Otros servicios", "s3a": "Según el caso: <b>620</b> o <b>200</b>",
+  "stampImmo": "Inmov. ✓", "stampCharge": "Gasto ✓", "stampDep": "Depende ✓",
+  "hintL": "← Gasto", "hintU": "↑ Depende", "hintR": "Inmov. →",
+  "swipeK": "¿Gasto o inmovilizado?", "swipeH": "Una factura, un gesto.",
+  "swL1": "Inmovilizado a la derecha, gasto a la izquierda", "swL2": "«Depende» es una respuesta de verdad", "swL3": "La cuenta y la explicación en cada carta",
+  "ini": "SC", "client": "Sonia · Horno Santa Clara", "online": "en línea",
+  "msg": "¡Hola! Te paso la factura del molino por la harina de la semana 📎",
+  "docT": "Harinas del Valle", "docL1": "Harina panificable · 20 sacos de 25 kg", "docL2": "Base imponible: 320,00 €",
+  "o1k": "601", "o1": "Compras de materias primas", "o2k": "600", "o2": "Compras de mercaderías", "o3k": "629", "o3": "Otros servicios",
+  "missed": "❌ Fallo",
+  "maxKo": "Ohhh no… ¡LA HARINA! Nadie compra un saco de 25 kilos en el mostrador: ¡es la 601! 😱",
+  "maxMini": "¡LA HARINA! ¡Es la 601! 😱",
+  "expected": "Respuesta esperada: <b>601 Compras de materias primas</b>",
+  "liveK": "Mensajes del cliente · en directo", "liveH": "Max comenta. Sin piedad.",
+  "lvL1": "La clienta te manda sus documentos", "lvL2": "Eliges la cuenta… o preguntas", "lvL3": "Humor a elegir: sobrio, divertido o trash",
+  "comicT": "¿Dónde está el dinero?", "comicP": "18.000 € de beneficio… ¿y 400 € en mi cuenta?", "ep": "Episodio 1",
+  "mosK": "Y esto es solo el principio", "mosH": "13 juegos · 7 temas",
+  "g1": "Mensajes del cliente · en directo", "g2": "Trío contable", "g3": "Webtoon", "g4": "¿Foto o película?", "g5": "La rueda de las cuentas",
+  "g6": "¿Gasto o inmovilizado?", "g7": "La app del banco", "g8": "La balanza del balance", "g9": "La fontanería de la tesorería", "g10": "Las torres del balance",
+  "g11": "Primero, el error", "g12": "Claves de reparto", "g13": "Cierre del ejercicio · táctil",
+  "mosS": "Tres países, tres contabilidades: adaptadas, no solo traducidas",
+  "ctaH": "¡Te toca jugar!", "ctaS": "Gratis · sin registro · móvil y ordenador",
+  "url": "edu-fpar.github.io/accounting-lab/es", "ctaP1": "Contenidos en Markdown", "ctaP2": "Exportación SCORM para Moodle"
+ }
+}
+</script>
+</main>
+
+<section class="pg-blk"><div class="wrap">
+ <h2 data-p="startT">Par où commencer ?</h2>
+ <p data-p="startP">Chaque lien ouvre directement le jeu, dans la langue choisie en haut de la page.</p>
+ <div class="pg-grid">
+  <div class="pg-card"><h3><span>🔴</span><b data-p="c1T">Messages client en live</b></h3><p data-p="c1P"></p><a class="pg-btn" data-game="live/boulangerie/1" href="index.html#live/boulangerie/1" data-p="c1B">Jouer</a></div>
+  <div class="pg-card"><h3><span>👆</span><b data-p="c2T">Charge ou immo ?</b></h3><p data-p="c2P"></p><a class="pg-btn" data-game="swipe/boulangerie/1" href="index.html#swipe/boulangerie/1" data-p="c2B">Jouer</a></div>
+  <div class="pg-card"><h3><span>📖</span><b data-p="c3T">Webtoon</b></h3><p data-p="c3P"></p><a class="pg-btn" data-game="webtoon/boulangerie/1" href="index.html#webtoon/boulangerie/1" data-p="c3B">Lire</a></div>
+  <div class="pg-card"><h3><span>🥖</span><b data-p="c4T">Tous les jeux d'un thème</b></h3><p data-p="c4P"></p><a class="pg-btn" data-game="theme/boulangerie" href="index.html#theme/boulangerie" data-p="c4B">Voir</a></div>
+ </div>
+</div></section>
+
+<footer class="pg-foot"><div class="wrap"><span>© 2026 <a href="https://edu-fpar.github.io" rel="me">François Parlant</a> · CC BY-NC-SA 4.0</span><span class="pg-soc"><a href="https://www.linkedin.com/in/francois-parlant/" target="_blank" rel="noopener me">LinkedIn</a> · <a href="https://www.facebook.com/Edu.fpar/" target="_blank" rel="noopener me">Facebook</a> · <a href="https://www.instagram.com/edu.fpar/" target="_blank" rel="noopener me">Instagram</a> · <a href="https://www.youtube.com/c/enparlantdebureautiqueformezvous" target="_blank" rel="noopener me">YouTube</a> · <a href="https://orcid.org/0009-0002-8059-6408" target="_blank" rel="noopener me">ORCID</a> · <a href="https://osf.io/user/czqkv" target="_blank" rel="noopener me">OSF</a> · <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220009-0002-8059-6408%22" target="_blank" rel="noopener me">Zenodo</a></span><a href="index.html" data-app data-p="foot">Retour à l'appli</a></div></footer>
+
+<script src="intro/kit/anim.js"></script>
+
+<script type="application/json" id="page-texts">
+{
+ "fr": { "play": "Jouer", "h1": "Accounting Lab en 28 secondes",
+  "lead": "Des exercices courts et des jeux pour s'entraîner à ce que le logiciel comptable ne fait pas à ta place : choisir le compte, défendre une méthode, lire un bilan. Gratuit, sans inscription, sur téléphone et ordinateur.",
+  "startT": "Par où commencer ?", "startP": "Chaque lien ouvre directement le jeu, dans la langue choisie en haut de la page.",
+  "c1T": "Messages client en live", "c1P": "Sonia, boulangère, t'envoie ses factures. Max commente chaque réponse.", "c1B": "Jouer",
+  "c2T": "Charge ou immo ?", "c2P": "Douze factures à trancher d'un geste, et parfois « ça dépend ».", "c2B": "Jouer",
+  "c3T": "Webtoon", "c3P": "18 000 € de bénéfice et 400 € sur le compte : mène l'enquête, case après case.", "c3B": "Lire",
+  "c4T": "Tous les jeux d'un thème", "c4P": "La boulangerie : les jeux pour s'amuser d'abord, les exercices à la fin.", "c4B": "Voir",
+  "foot": "Retour à l'appli", "replay": "Revoir" },
+ "en": { "play": "Play", "h1": "Accounting Lab in 28 seconds",
+  "lead": "Short exercises and games to practise what accounting software won't do for you: choosing the account, defending a method, reading a balance sheet. Free, no sign-up, on phone and computer.",
+  "startT": "Where to start?", "startP": "Each link opens the game directly, in the language chosen at the top of the page.",
+  "c1T": "Client messages · live", "c1P": "Sonia, a baker, sends you her invoices. Max commentates every answer.", "c1B": "Play",
+  "c2T": "Expense or asset?", "c2P": "Twelve invoices to sort with a swipe, and sometimes “it depends”.", "c2B": "Play",
+  "c3T": "Webtoon", "c3P": "£18,000 profit and £400 in the bank: investigate, panel by panel.", "c3B": "Read",
+  "c4T": "Every game in a theme", "c4P": "The bakery: fun games first, classic exercises at the end.", "c4B": "View",
+  "foot": "Back to the app", "replay": "Watch again" },
+ "es": { "play": "Jugar", "h1": "Accounting Lab en 28 segundos",
+  "lead": "Ejercicios cortos y juegos para practicar lo que el programa de contabilidad no hace por ti: elegir la cuenta, defender un método, leer un balance. Gratis, sin registro, en el móvil y el ordenador.",
+  "startT": "¿Por dónde empezar?", "startP": "Cada enlace abre directamente el juego, en el idioma elegido arriba de la página.",
+  "c1T": "Mensajes del cliente · en directo", "c1P": "Sonia, panadera, te manda sus facturas. Max comenta cada respuesta.", "c1B": "Jugar",
+  "c2T": "¿Gasto o inmovilizado?", "c2P": "Doce facturas que decidir con un gesto, y a veces «depende».", "c2B": "Jugar",
+  "c3T": "Webtoon", "c3P": "18.000 € de beneficio y 400 € en la cuenta: investiga, viñeta a viñeta.", "c3B": "Leer",
+  "c4T": "Todos los juegos de un tema", "c4P": "La panadería: primero los juegos para divertirse, al final los ejercicios.", "c4B": "Ver",
+  "foot": "Volver a la app", "replay": "Ver de nuevo" }
+}
+</script>
+<script>
+/* Page de présentation : langue de la page, liens vers l'appli dans la bonne langue, boutons de fin, portrait sur téléphone.
+   L'animation et son lecteur viennent d'anim-kit (intro/kit/anim.js). */
+(function () {
+  "use strict";
+  const params = new URLSearchParams(location.search);
+  if (params.get("dev") === "1") document.body.classList.add("dev");
+  let T = {};
+  try { T = JSON.parse(document.getElementById("page-texts").textContent); } catch (e) { /* rien */ }
+  const lang = () => (T[document.documentElement.lang] ? document.documentElement.lang : "fr");
+  const app = (l, hash) => "index.html?lang=" + l + (hash ? "#" + hash : "");
+
+  function applyPage() {
+    const l = lang(), d = T[l] || T.fr;
+    document.querySelectorAll("[data-p]").forEach((e) => { const v = d[e.dataset.p]; if (v != null) e.textContent = v; });
+    document.querySelectorAll("a[data-app]").forEach((a) => { a.href = app(l); });
+    document.querySelectorAll("a[data-game]").forEach((a) => { a.href = app(l, a.dataset.game); });
+    document.querySelectorAll("[data-plang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.plang === l));
+    document.title = d.h1;
+  }
+  function start() {
+    const A = window.__ANIM; if (!A) return;
+    if (!params.get("format") && window.innerHeight > window.innerWidth * 1.15) A.setFormat("9x16");
+    const end = document.querySelector(".ap-end");
+    if (end) end.insertAdjacentHTML("afterbegin", '<a class="pg-btn primary" href="index.html" data-app>▶ <span data-p="play"></span></a>');
+    document.querySelectorAll("[data-plang]").forEach((b) => b.addEventListener("click", () => { A.setLang(b.dataset.plang); applyPage(); }));
+    new MutationObserver(applyPage).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    applyPage();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
+</body>
+</html>

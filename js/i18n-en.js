@@ -649,5 +649,8 @@ AL.addUI('en', {
  "Recommencer au premier niveau": "Start again from the first level",
  "Roue": "Wheel",
  "Fais tourner la roue et envoie chaque bille dans le bon tuyau : actif ou passif, charge ou produit, puis les comptes du plan comptable.": "Spin the wheel and send each ball into the right pipe: asset or liability, expense or income, then the accounts of the chart.",
- "≈ 5 min par niveau · tourner, pichenette": "≈ 5 min per level · spin, flick"
+ "≈ 5 min par niveau · tourner, pichenette": "≈ 5 min per level · spin, flick",
+ "Conçu par": "Created by",
+ "code source": "source code",
+ "Une remarque, une erreur ? Écris-moi sur LinkedIn ou Facebook avec #AccountingLab.": "A comment, a mistake? Message me on LinkedIn or Facebook with #AccountingLab."
 });

@@ -41,4 +41,10 @@ Sin instalación ni dependencias: abrir `index.html`, o `node tools/serve.js` �
 
 **Puntos por verificar**: las decisiones contables dudosas están listadas, cada una con una referencia, en [docs/points-a-verifier.md](docs/points-a-verifier.md). Responde citando la referencia (p. ej. `AL-ES-01`) con el hashtag **#AccountingLab**.
 
-Autor: François Parlant — [edu-fpar.github.io](https://edu-fpar.github.io)
+## Autor
+
+**François Parlant** — [edu-fpar.github.io](https://edu-fpar.github.io) (todas mis apps educativas)
+
+[LinkedIn](https://www.linkedin.com/in/francois-parlant/) · [Facebook](https://www.facebook.com/Edu.fpar/) · [Instagram](https://www.instagram.com/edu.fpar/) · [YouTube](https://www.youtube.com/c/enparlantdebureautiqueformezvous) · [ORCID 0009-0002-8059-6408](https://orcid.org/0009-0002-8059-6408) · [OSF](https://osf.io/user/czqkv) · [Zenodo (mis publicaciones)](https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220009-0002-8059-6408%22)
+
+¿Un comentario, un error contable, una idea de juego? Escríbeme en LinkedIn o en la página de Facebook Edu.fpar, con **#AccountingLab**.
