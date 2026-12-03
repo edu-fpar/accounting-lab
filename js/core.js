@@ -406,18 +406,51 @@ AL.renderTheme = id => {
     try{ const packs=th.jeux.flatMap(j=>j.packs); download(`accounting-lab-theme-${th.id}-${AL.lang}-scorm.zip`, await AL.scormPackage(null, packs[0], 'theme', packs)); m.textContent=t("Paquet SCORM téléchargé : dépose-le tel quel dans Moodle (activité « Paquetage SCORM »)."); }
     catch(e){ m.textContent=e.message; } };
 };
+/* Univers visuel de chaque thème (accueil) : dégradé, emoji principal et deux emojis de décor.
+   Un thème importé ou inconnu prend une couleur stable tirée de son identifiant. */
+AL.THEME_LOOK = {
+  boulangerie:   {e:'🥐', d:['🥖','🍞'], g:'linear-gradient(135deg,#ffb347 0%,#ff7a45 45%,#e8505b 100%)'},
+  foot:          {e:'⚽', d:['🥅','🏟️'], g:'linear-gradient(135deg,#34c26a 0%,#16924a 50%,#0b5e33 100%)'},
+  'foot-feminin':{e:'⚽', d:['🥅','🏅'], g:'linear-gradient(135deg,#b06cff 0%,#ec4899 100%)'},
+  startup:       {e:'👟', d:['🛍️','📦'], g:'linear-gradient(135deg,#7c3aed 0%,#c026d3 55%,#f43f5e 100%)'},
+  jeunes:        {e:'🎧', d:['📱','🎮'], g:'linear-gradient(135deg,#22d3ee 0%,#3b82f6 60%,#4f46e5 100%)'},
+  entreprise:    {e:'🏢', d:['📊','💼'], g:'linear-gradient(135deg,#64748b 0%,#2f5bea 100%)'},
+  fff:           {e:'🏆', d:['💶','🏟️'], g:'linear-gradient(135deg,#1e3a8a 0%,#2f5bea 55%,#dc2626 100%)'},
+};
+AL.themeLook = id => { if(AL.THEME_LOOK[id]) return AL.THEME_LOOK[id];
+  let h=0; for(const c of String(id)) h=(h*31+c.charCodeAt(0))%360;
+  return {e:'📒', d:['✨','📎'], g:`linear-gradient(135deg,hsl(${h} 75% 55%),hsl(${(h+40)%360} 70% 42%))`}; };
 AL.renderHome = () => {
   const G = AL.visibles().sort((a,b)=>(a.ordre||0)-(b.ordre||0));
   const card = g => { const p = g.sansContenu?null:AL.choosePack(g,{});
-    return `<a class="card home-card" href="#${g.id}"><div class="big">${ic(g.icon)}</div><h2>${esc((p&&(p.meta['carte_titre_'+g.id]||(g.pack===g.id&&p.meta.carte_titre)))||t(g.titre))}</h2><p>${esc((p&&(p.meta['carte_'+g.id]||(g.pack===g.id&&p.meta.carte)))||t(g.carte))}</p><span class="tag">${esc(t(g.duree))}</span></a>`; };
+    return `<a class="card home-card game-card" data-sec="${esc(g.section||'')}" href="#${g.id}"><div class="big">${ic(g.icon)}</div><h2>${esc((p&&(p.meta['carte_titre_'+g.id]||(g.pack===g.id&&p.meta.carte_titre)))||t(g.titre))}</h2><p>${esc((p&&(p.meta['carte_'+g.id]||(g.pack===g.id&&p.meta.carte)))||t(g.carte))}</p><span class="tag">${esc(t(g.duree))}</span></a>`; };
   const T = AL.themes();
-  const themeCard = th => `<a class="card home-card theme-card" href="#theme/${esc(th.id)}"><h2>${esc(th.accroche||th.titre)}${th.importe?' ★':''}${th.langue!==AL.lang?` <span class="tag">${th.langue.toUpperCase()}</span>`:''}</h2>${th.accroche?`<p class="muted">${esc(th.titre)}</p>`:''}
-    <div class="theme-icons">${th.jeux.map(j=>`<span title="${esc(t(j.g.titre))}">${ic(j.g.icon)}</span>`).join('')}</div>
-    <span class="tag">${(th.jeux.length>1?t("{n} jeux", {n: th.jeux.length}):t("1 jeu"))} · ${[...new Set(th.jeux.flatMap(j=>j.packs.map(p=>p.meta.niveau)))].sort().map(n=>t(AL.NIVEAUX[n])).join(', ')}</span></a>`;
-  $('#app').innerHTML = `<h1>Accounting Lab</h1>
-    <p class="lead">${t("Des exercices courts pour s'entraîner à ce que le logiciel comptable ne fait pas à ta place : <b>repérer une erreur</b>, <b>choisir et défendre une méthode</b>, <b>rattacher une opération à la bonne année</b>.")}</p>
-    <div class="section-title">${t("Choisis un thème")}</div><div class="grid3">${T.map(themeCard).join('')}</div>
-    <div class="section-title">${t("Ou choisis un jeu")}</div>
+  const themeCard = (th,i) => { const L = AL.themeLook(th.id);
+    const niv = [...new Set(th.jeux.flatMap(j=>j.packs.map(p=>p.meta.niveau)))].sort().map(n=>t(AL.NIVEAUX[n])).join(', ');
+    return `<a class="th-card" href="#theme/${esc(th.id)}" style="--g:${L.g};--i:${i}">
+    <div class="th-cover"><span class="th-emo" aria-hidden="true">${L.e}</span><span class="th-deco d1" aria-hidden="true">${L.d[0]}</span><span class="th-deco d2" aria-hidden="true">${L.d[1]}</span>
+      ${th.accroche?`<p class="th-kicker">${esc(th.titre)}</p>`:''}<h2>${esc(th.accroche||th.titre)}${th.importe?' ★':''}${th.langue!==AL.lang?` <span class="th-lang">${th.langue.toUpperCase()}</span>`:''}</h2></div>
+    <div class="th-body"><div class="th-games">${th.jeux.map(j=>`<span title="${esc(t(j.g.titre))}">${ic(j.g.icon)}</span>`).join('')}</div>
+      <div class="th-foot"><span>${(th.jeux.length>1?t("{n} jeux", {n: th.jeux.length}):t("1 jeu"))} · ${niv}</span><span class="th-go">${t("C'est parti")} ${ic('right')}</span></div></div></a>`; };
+  const intro = !window.AL_SCORM_DATA;   // js/intro-launcher.js est chargé après AL.start()
+  $('#app').innerHTML = `<section class="al-hero">
+      <div class="al-hero-txt">
+        <p class="al-hero-kick">Accounting Lab</p>
+        <h1>${t("La compta,")}<br><em>${t("ça se joue.")}</em></h1>
+        <p class="al-hero-sub">${t("Des exercices courts pour s'entraîner à ce que le logiciel comptable ne fait pas à ta place : <b>repérer une erreur</b>, <b>choisir et défendre une méthode</b>, <b>rattacher une opération à la bonne année</b>.")}</p>
+        <div class="al-hero-cta"><button class="hero-btn primary" type="button" id="al-hero-go">${t("Choisis un thème")} ${ic('down')}</button>
+          ${intro?`<button class="hero-btn" type="button" id="al-hero-intro">🎬 ${t("Voir l'intro (28 s)")}</button>`:''}</div>
+      </div>
+      <div class="al-hero-art" aria-hidden="true">
+        <div class="stk stk-card"><span class="stk-ico">💻</span><b>${t("Ordinateur portable")}</b><span class="stk-amt">${t("1 100 €")}</span><span class="stk-stamp">${t("Immo")} ✓</span></div>
+        <div class="stk stk-max"><span class="stk-live">MAX · LIVE</span><span class="stk-rate">${t("❌ Raté")}</span><span>${t("LA FARINE ! C'est du 601 ! 😱")}</span></div>
+        <div class="stk stk-bubble">${t("18 000 € de bénéfice… et 400 € sur mon compte ?!")}</div>
+        <span class="stk stk-score">⭐ 3 / 3</span>
+        <span class="stk-emo e1">🎡</span><span class="stk-emo e2">🥐</span><span class="stk-emo e3">⚽</span><span class="stk-emo e4">🔥</span>
+      </div>
+    </section>
+    <h2 class="home-h" id="al-themes">${t("Choisis un thème")}</h2><div class="th-grid">${T.map(themeCard).join('')}</div>
+    <h2 class="home-h">${t("Ou choisis un jeu")}</h2>
     ${AL.SECTIONS.map(([s,n],i)=>{ const L=G.filter(g=>g.section===s); return L.length?`<div class="section-sub">${t(n)}</div><div class="grid3">${L.map(card).join('')}</div>`:''; }).join('')}
     <div class="section-title">${t("Pour les enseignants")}</div>
     <div class="card prof-card"><h2>${ic('up')} ${t("Créer ou importer un contenu")}</h2>
@@ -425,4 +458,7 @@ AL.renderHome = () => {
       <p>${t("Pour partir d'un exemple : ouvre un jeu, puis « Importer » › « Télécharger le modèle ».")}</p>
       <div class="actions"><button class="btn primary" id="al-home-import">${ic('up')} ${t("Importer un contenu")}</button></div></div>`;
   $('#al-home-import').onclick = () => AL.importDialog(null);
+  $('#al-hero-go').onclick = () => $('#al-themes').scrollIntoView({behavior: AL.fx && AL.fx.actif() ? 'smooth' : 'auto'});
+  if($('#al-hero-intro')) $('#al-hero-intro').onclick = e => { if(window.AccountingLabIntro) window.AccountingLabIntro.open(e.currentTarget); else location.href='intro.html?lang='+AL.lang; };
+  document.documentElement.classList.toggle('al-calme', !!(AL.fx && !AL.fx.actif()));   // Réglages › Animations : non
 };

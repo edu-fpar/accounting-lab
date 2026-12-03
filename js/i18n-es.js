@@ -656,5 +656,13 @@ AL.addUI('es', {
  "code source": "código fuente",
  "Une remarque, une erreur ? Écris-moi sur LinkedIn ou Facebook avec #AccountingLab.": "¿Un comentario, un error? Escríbeme en LinkedIn o Facebook con #AccountingLab.",
  "Vidéo de présentation": "Vídeo de presentación",
- "Revoir la vidéo de présentation": "Volver a ver el vídeo de presentación"
+ "Revoir la vidéo de présentation": "Volver a ver el vídeo de presentación",
+ "La compta,": "La contabilidad,",
+ "ça se joue.": "jugando.",
+ "Voir l'intro (28 s)": "Ver la intro (28 s)",
+ "C'est parti": "¡Vamos!",
+ "Ordinateur portable": "Portátil",
+ "1 100 €": "1.100 €",
+ "LA FARINE ! C'est du 601 ! 😱": "¡LA HARINA! ¡Es la 601! 😱",
+ "18 000 € de bénéfice… et 400 € sur mon compte ?!": "18.000 € de beneficio… ¿y 400 € en mi cuenta?"
 });

@@ -654,5 +654,13 @@ AL.addUI('en', {
  "code source": "source code",
  "Une remarque, une erreur ? Écris-moi sur LinkedIn ou Facebook avec #AccountingLab.": "A comment, a mistake? Message me on LinkedIn or Facebook with #AccountingLab.",
  "Vidéo de présentation": "Introduction video",
- "Revoir la vidéo de présentation": "Watch the introduction video again"
+ "Revoir la vidéo de présentation": "Watch the introduction video again",
+ "La compta,": "Bookkeeping,",
+ "ça se joue.": "but you play it.",
+ "Voir l'intro (28 s)": "Watch the intro (28 s)",
+ "C'est parti": "Let's go",
+ "Ordinateur portable": "Laptop",
+ "1 100 €": "£950",
+ "LA FARINE ! C'est du 601 ! 😱": "THE FLOUR! It's cost of sales! 😱",
+ "18 000 € de bénéfice… et 400 € sur mon compte ?!": "£18,000 profit… and £400 in my account?!"
 });
