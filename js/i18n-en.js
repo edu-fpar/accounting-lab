@@ -652,5 +652,7 @@ AL.addUI('en', {
  "≈ 5 min par niveau · tourner, pichenette": "≈ 5 min per level · spin, flick",
  "Conçu par": "Created by",
  "code source": "source code",
- "Une remarque, une erreur ? Écris-moi sur LinkedIn ou Facebook avec #AccountingLab.": "A comment, a mistake? Message me on LinkedIn or Facebook with #AccountingLab."
+ "Une remarque, une erreur ? Écris-moi sur LinkedIn ou Facebook avec #AccountingLab.": "A comment, a mistake? Message me on LinkedIn or Facebook with #AccountingLab.",
+ "Vidéo de présentation": "Introduction video",
+ "Revoir la vidéo de présentation": "Watch the introduction video again"
 });

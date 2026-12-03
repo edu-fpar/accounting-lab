@@ -42,15 +42,6 @@
  .pg-hero { padding: 24px 20px 16px; }
  .pg-hero h1 { margin: 0; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; }
  .pg-hero p { color: var(--pg-muted); max-width: 800px; margin: 8px 0 0; }
- .pg-blk { padding: 40px 0 8px; }
- .pg-blk h2 { margin: 0; font-size: 25px; }
- .pg-blk .wrap > p { color: var(--pg-muted); margin: 6px 0 18px; max-width: 800px; }
- .pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
- .pg-card { background: var(--pg-surface); border: 1px solid var(--pg-line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
- .pg-card h3 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 10px; }
- .pg-card h3 span { width: 34px; height: 34px; border-radius: 10px; background: var(--pg-soft); display: grid; place-items: center; flex: none; }
- .pg-card p { margin: 0; color: var(--pg-muted); font-size: 15px; }
- .pg-card .pg-btn { margin-top: auto; align-self: flex-start; font-size: 14px; padding: 6px 14px; }
  .pg-foot { padding: 36px 0; color: var(--pg-muted); font-size: 14px; }
  .pg-foot .wrap { display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid var(--pg-line); padding-top: 16px; }
 
@@ -60,8 +51,26 @@
  .ap-end { gap: 12px; flex-wrap: wrap; }
  .ap-end .pg-btn, .ap-end .ap-btn { font-size: 17px; padding: 12px 22px; }
 
+ /* mode intégré (?embed=app) : ouverte par l'appli à la première visite ou par le bouton 🎬 */
+ .pg-embedbar { display: none; }
+ body.embed { background: #10163a; color: #e6eaf2; min-height: 100vh; }
+ body.embed .pg-top, body.embed .pg-hero, body.embed .pg-foot { display: none !important; }
+ body.embed .pg-embedbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
+ body.embed .pg-brand { color: #fff; }
+ body.embed .ap { --apb: #1a2048; --apl: #2f3870; --apt: #e6eaf2; --apm: #a3acd0; --apa: #f5a524; }
+ body.embed .ap-tb[aria-pressed="true"], body.embed .ap-seg button[aria-pressed="true"], body.embed .ap-chaps button[aria-current="true"] { color: #2a1a00; }
+ .pg-embed-r { display: flex; align-items: center; gap: 10px; }
+ body.embed .pg-langs { border-color: rgba(255,255,255,.25); }
+ body.embed .pg-langs button { color: #a3acd0; }
+ body.embed .pg-langs button[aria-pressed="true"] { background: #f5a524; color: #2a1a00; }
+ .pg-skip { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff;
+  border-radius: 8px; padding: 8px 14px; font: 600 15px system-ui, sans-serif; cursor: pointer; }
+ .pg-skip:hover { background: rgba(255,255,255,.16); }
+ .pg-skip svg { width: 16px; height: 16px; }
+ @media (max-width: 520px) { body.embed .pg-embedbar .pg-brand { display: none; } }
+
  /* rendu (?render=1 : planche contact, export vidéo) : l'animation seule */
- .anim-render .pg-top, .anim-render .pg-hero, .anim-render .pg-blk, .anim-render .pg-foot { display: none !important; }
+ .anim-render .pg-top, .anim-render .pg-hero, .anim-render .pg-foot, .anim-render .pg-embedbar { display: none !important; }
  .anim-render .wrap { max-width: none; padding: 0; }
 
  /* ================= thème Accounting Lab ================= */
@@ -144,10 +153,15 @@
 
 <section class="pg-hero wrap">
  <h1 data-p="h1">Accounting Lab en 28 secondes</h1>
- <p data-p="lead">Des exercices courts et des jeux pour s'entraîner à ce que le logiciel comptable ne fait pas à ta place.</p>
+ <p data-p="lead"></p>
 </section>
 
 <main class="wrap">
+<div class="pg-embedbar">
+ <span class="pg-brand"><span>📒</span> Accounting Lab</span>
+ <span class="pg-embed-r"><span class="pg-langs" role="group" aria-label="Langue / Language / Idioma"><button type="button" data-plang="fr">FR</button><button type="button" data-plang="en">EN</button><button type="button" data-plang="es">ES</button></span>
+ <button class="pg-skip" id="pg-skip" type="button"><span data-p="skip">Passer l'introduction</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 6 6-6 6M13 6l6 6-6 6"/></svg></button></span>
+</div>
 <div class="anim" data-title="title">
 
  <!-- ============ 1. Ouverture : image composée dès t = 0 (data-open : entrée seulement avec ?ouverture=fondu) ============ -->
@@ -400,16 +414,6 @@
 </script>
 </main>
 
-<section class="pg-blk"><div class="wrap">
- <h2 data-p="startT">Par où commencer ?</h2>
- <p data-p="startP">Chaque lien ouvre directement le jeu, dans la langue choisie en haut de la page.</p>
- <div class="pg-grid">
-  <div class="pg-card"><h3><span>🔴</span><b data-p="c1T">Messages client en live</b></h3><p data-p="c1P"></p><a class="pg-btn" data-game="live/boulangerie/1" href="index.html#live/boulangerie/1" data-p="c1B">Jouer</a></div>
-  <div class="pg-card"><h3><span>👆</span><b data-p="c2T">Charge ou immo ?</b></h3><p data-p="c2P"></p><a class="pg-btn" data-game="swipe/boulangerie/1" href="index.html#swipe/boulangerie/1" data-p="c2B">Jouer</a></div>
-  <div class="pg-card"><h3><span>📖</span><b data-p="c3T">Webtoon</b></h3><p data-p="c3P"></p><a class="pg-btn" data-game="webtoon/boulangerie/1" href="index.html#webtoon/boulangerie/1" data-p="c3B">Lire</a></div>
-  <div class="pg-card"><h3><span>🥖</span><b data-p="c4T">Tous les jeux d'un thème</b></h3><p data-p="c4P"></p><a class="pg-btn" data-game="theme/boulangerie" href="index.html#theme/boulangerie" data-p="c4B">Voir</a></div>
- </div>
-</div></section>
 
 <footer class="pg-foot"><div class="wrap"><span>© 2026 <a href="https://edu-fpar.github.io" rel="me">François Parlant</a> · CC BY-NC-SA 4.0</span><span class="pg-soc"><a href="https://www.linkedin.com/in/francois-parlant/" target="_blank" rel="noopener me">LinkedIn</a> · <a href="https://www.facebook.com/Edu.fpar/" target="_blank" rel="noopener me">Facebook</a> · <a href="https://www.instagram.com/edu.fpar/" target="_blank" rel="noopener me">Instagram</a> · <a href="https://www.youtube.com/c/enparlantdebureautiqueformezvous" target="_blank" rel="noopener me">YouTube</a> · <a href="https://orcid.org/0009-0002-8059-6408" target="_blank" rel="noopener me">ORCID</a> · <a href="https://osf.io/user/czqkv" target="_blank" rel="noopener me">OSF</a> · <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220009-0002-8059-6408%22" target="_blank" rel="noopener me">Zenodo</a></span><a href="index.html" data-app data-p="foot">Retour à l'appli</a></div></footer>
 
@@ -418,28 +422,13 @@
 <script type="application/json" id="page-texts">
 {
  "fr": { "play": "Jouer", "h1": "Accounting Lab en 28 secondes",
-  "lead": "Des exercices courts et des jeux pour s'entraîner à ce que le logiciel comptable ne fait pas à ta place : choisir le compte, défendre une méthode, lire un bilan. Gratuit, sans inscription, sur téléphone et ordinateur.",
-  "startT": "Par où commencer ?", "startP": "Chaque lien ouvre directement le jeu, dans la langue choisie en haut de la page.",
-  "c1T": "Messages client en live", "c1P": "Sonia, boulangère, t'envoie ses factures. Max commente chaque réponse.", "c1B": "Jouer",
-  "c2T": "Charge ou immo ?", "c2P": "Douze factures à trancher d'un geste, et parfois « ça dépend ».", "c2B": "Jouer",
-  "c3T": "Webtoon", "c3P": "18 000 € de bénéfice et 400 € sur le compte : mène l'enquête, case après case.", "c3B": "Lire",
-  "c4T": "Tous les jeux d'un thème", "c4P": "La boulangerie : les jeux pour s'amuser d'abord, les exercices à la fin.", "c4B": "Voir",
+  "lead": "13 jeux gratuits pour s'entraîner à la compta, sur téléphone et ordinateur.", "skip": "Passer l'introduction", "start": "Commencer",
   "foot": "Retour à l'appli", "replay": "Revoir" },
  "en": { "play": "Play", "h1": "Accounting Lab in 28 seconds",
-  "lead": "Short exercises and games to practise what accounting software won't do for you: choosing the account, defending a method, reading a balance sheet. Free, no sign-up, on phone and computer.",
-  "startT": "Where to start?", "startP": "Each link opens the game directly, in the language chosen at the top of the page.",
-  "c1T": "Client messages · live", "c1P": "Sonia, a baker, sends you her invoices. Max commentates every answer.", "c1B": "Play",
-  "c2T": "Expense or asset?", "c2P": "Twelve invoices to sort with a swipe, and sometimes “it depends”.", "c2B": "Play",
-  "c3T": "Webtoon", "c3P": "£18,000 profit and £400 in the bank: investigate, panel by panel.", "c3B": "Read",
-  "c4T": "Every game in a theme", "c4P": "The bakery: fun games first, classic exercises at the end.", "c4B": "View",
+  "lead": "13 free games to practise bookkeeping, on phone and computer.", "skip": "Skip intro", "start": "Get started",
   "foot": "Back to the app", "replay": "Watch again" },
  "es": { "play": "Jugar", "h1": "Accounting Lab en 28 segundos",
-  "lead": "Ejercicios cortos y juegos para practicar lo que el programa de contabilidad no hace por ti: elegir la cuenta, defender un método, leer un balance. Gratis, sin registro, en el móvil y el ordenador.",
-  "startT": "¿Por dónde empezar?", "startP": "Cada enlace abre directamente el juego, en el idioma elegido arriba de la página.",
-  "c1T": "Mensajes del cliente · en directo", "c1P": "Sonia, panadera, te manda sus facturas. Max comenta cada respuesta.", "c1B": "Jugar",
-  "c2T": "¿Gasto o inmovilizado?", "c2P": "Doce facturas que decidir con un gesto, y a veces «depende».", "c2B": "Jugar",
-  "c3T": "Webtoon", "c3P": "18.000 € de beneficio y 400 € en la cuenta: investiga, viñeta a viñeta.", "c3B": "Leer",
-  "c4T": "Todos los juegos de un tema", "c4P": "La panadería: primero los juegos para divertirse, al final los ejercicios.", "c4B": "Ver",
+  "lead": "13 juegos gratis para practicar contabilidad, en el móvil y el ordenador.", "skip": "Saltar la introducción", "start": "Empezar",
   "foot": "Volver a la app", "replay": "Ver de nuevo" }
 }
 </script>
@@ -450,6 +439,11 @@
   "use strict";
   const params = new URLSearchParams(location.search);
   if (params.get("dev") === "1") document.body.classList.add("dev");
+  const EMBED = params.get("embed") === "app";   // ouverte par l'appli (js/intro-launcher.js)
+  if (EMBED) document.body.classList.add("embed");
+  const closeEmbed = () => { try { parent.postMessage({ accountingLab: "intro-close" }, location.origin === "null" ? "*" : location.origin); } catch (e) { /* rien */ } };
+  document.getElementById("pg-skip").addEventListener("click", closeEmbed);
+  addEventListener("keydown", (e) => { if (EMBED && e.key === "Escape") closeEmbed(); });
   let T = {};
   try { T = JSON.parse(document.getElementById("page-texts").textContent); } catch (e) { /* rien */ }
   const lang = () => (T[document.documentElement.lang] ? document.documentElement.lang : "fr");
@@ -467,7 +461,9 @@
     const A = window.__ANIM; if (!A) return;
     if (!params.get("format") && window.innerHeight > window.innerWidth * 1.15) A.setFormat("9x16");
     const end = document.querySelector(".ap-end");
-    if (end) end.insertAdjacentHTML("afterbegin", '<a class="pg-btn primary" href="index.html" data-app>▶ <span data-p="play"></span></a>');
+    if (end && EMBED) { end.insertAdjacentHTML("afterbegin", '<button class="pg-btn primary" type="button" id="pg-start">▶ <span data-p="start"></span></button>');
+      document.getElementById("pg-start").addEventListener("click", closeEmbed); }
+    else if (end) end.insertAdjacentHTML("afterbegin", '<a class="pg-btn primary" href="index.html" data-app>▶ <span data-p="play"></span></a>');
     document.querySelectorAll("[data-plang]").forEach((b) => b.addEventListener("click", () => { A.setLang(b.dataset.plang); applyPage(); }));
     new MutationObserver(applyPage).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     applyPage();

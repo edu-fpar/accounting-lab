@@ -654,5 +654,7 @@ AL.addUI('es', {
  "≈ 5 min par niveau · tourner, pichenette": "≈ 5 min por nivel · girar, toquecito",
  "Conçu par": "Creado por",
  "code source": "código fuente",
- "Une remarque, une erreur ? Écris-moi sur LinkedIn ou Facebook avec #AccountingLab.": "¿Un comentario, un error? Escríbeme en LinkedIn o Facebook con #AccountingLab."
+ "Une remarque, une erreur ? Écris-moi sur LinkedIn ou Facebook avec #AccountingLab.": "¿Un comentario, un error? Escríbeme en LinkedIn o Facebook con #AccountingLab.",
+ "Vidéo de présentation": "Vídeo de presentación",
+ "Revoir la vidéo de présentation": "Volver a ver el vídeo de presentación"
 });
