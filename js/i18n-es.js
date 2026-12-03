@@ -664,5 +664,6 @@ AL.addUI('es', {
  "Ordinateur portable": "Portátil",
  "1 100 €": "1.100 €",
  "LA FARINE ! C'est du 601 ! 😱": "¡LA HARINA! ¡Es la 601! 😱",
- "18 000 € de bénéfice… et 400 € sur mon compte ?!": "18.000 € de beneficio… ¿y 400 € en mi cuenta?"
+ "18 000 € de bénéfice… et 400 € sur mon compte ?!": "18.000 € de beneficio… ¿y 400 € en mi cuenta?",
+ "Commencer par « {j} »": "Empezar por «{j}»"
 });

@@ -393,14 +393,27 @@ AL.renderTheme = id => {
   const scorm = !!window.AL_SCORM_DATA, fait = id => window.AL_SCORM && AL_SCORM.fait && AL_SCORM.fait(id);
   const titre = (g,p) => p.meta['carte_titre_'+g.id] || (g.pack===g.id && p.meta.carte_titre) || t(g.titre);
   const texte = (g,p) => p.meta['carte_'+g.id] || (g.pack===g.id && p.meta.carte) || t(g.carte);
-  $('#app').innerHTML = `${scorm?'':`<p class="muted" style="margin:0"><a href="#accueil">${ic('home')} ${t("Accueil")}</a></p>`}
-    <h1>${ic('book')} ${esc(th.titre)}</h1>
-    <p class="lead">${t("Les jeux de ce thème. Chaque niveau propose d'autres questions : on peut rejouer un jeu plusieurs fois.")}</p>
-    <div class="grid3">${th.jeux.map(({g,packs})=>{ const p0=packs[0];
-      return `<div class="card home-card"><a href="${AL.hashFor(g.id,p0)}" class="big">${ic(g.icon)}</a>
-        <h2><a href="${AL.hashFor(g.id,p0)}">${esc(titre(g,p0))}</a></h2><p>${esc(texte(g,p0))}</p>
-        <div class="niv-links">${packs.map(p=>`<a class="tag niv" href="${AL.hashFor(g.id,p)}">${t(AL.NIVEAUX[p.meta.niveau])}${fait(p.id)?' ✓':''}</a>`).join('')}</div></div>`; }).join('')}</div>
-    ${scorm?'':`<div class="actions" style="margin-top:1rem"><button class="btn" id="al-scorm-theme">${ic('box')} ${t("Tout le thème en paquet SCORM (.zip)")}</button><span id="al-th-msg" class="muted"></span></div>`}`;
+  const L = AL.themeLook(th.id), j0 = th.jeux[0];
+  const niveaux = [...new Set(th.jeux.flatMap(j=>j.packs.map(p=>p.meta.niveau)))].sort();
+  const gameCard = ({g,packs},i) => { const p0=packs[0], h=AL.hashFor(g.id,p0);
+    return `<div class="card home-card game-card tg-card" data-sec="${esc(g.section||'')}" style="--i:${i}">
+      <a href="${h}" class="tg-main"><span class="big">${ic(g.icon)}</span><span class="tg-txt"><h2>${esc(titre(g,p0))}</h2>${g.duree?`<span class="tg-dur">${esc(t(g.duree))}</span>`:''}</span></a>
+      <p>${esc(texte(g,p0))}</p>
+      <div class="niv-links">${packs.map(p=>`<a class="niv-pill n${p.meta.niveau}" href="${AL.hashFor(g.id,p)}">${t(AL.NIVEAUX[p.meta.niveau])}${fait(p.id)?' ✓':''}</a>`).join('')}</div></div>`; };
+  let k = 0;
+  $('#app').innerHTML = `<section class="th-hero" style="--g:${L.g}">
+      <span class="th-emo" aria-hidden="true">${L.e}</span><span class="th-deco d1" aria-hidden="true">${L.d[0]}</span><span class="th-deco d2" aria-hidden="true">${L.d[1]}</span>
+      ${scorm?'':`<a class="th-back" href="#accueil">${ic('left')} ${t("Accueil")}</a>`}
+      ${th.accroche?`<p class="th-kicker">${esc(th.titre)}</p>`:''}
+      <h1>${esc(th.accroche||th.titre)}</h1>
+      <p class="th-lead">${t("Les jeux de ce thème. Chaque niveau propose d'autres questions : on peut rejouer un jeu plusieurs fois.")}</p>
+      <div class="th-chips"><span>${(th.jeux.length>1?t("{n} jeux", {n: th.jeux.length}):t("1 jeu"))}</span>${niveaux.map(n=>`<span>${t(AL.NIVEAUX[n])}</span>`).join('')}</div>
+      ${j0?`<a class="hero-btn primary th-start" href="${AL.hashFor(j0.g.id,j0.packs[0])}">▶ ${t("Commencer par « {j} »",{j:esc(titre(j0.g,j0.packs[0]))})}</a>`:''}
+    </section>
+    ${AL.SECTIONS.map(([s,n])=>{ const J=th.jeux.filter(j=>j.g.section===s); return J.length?`<div class="section-sub">${t(n)}</div><div class="grid3">${J.map(j=>gameCard(j,k++)).join('')}</div>`:''; }).join('')}
+    ${(()=>{ const J=th.jeux.filter(j=>!AL.SECTIONS.some(([s])=>s===j.g.section)); return J.length?`<div class="grid3">${J.map(j=>gameCard(j,k++)).join('')}</div>`:''; })()}
+    ${scorm?'':`<div class="actions th-scorm"><button class="btn" id="al-scorm-theme">${ic('box')} ${t("Tout le thème en paquet SCORM (.zip)")}</button><span id="al-th-msg" class="muted"></span></div>`}`;
+  document.documentElement.classList.toggle('al-calme', !!(AL.fx && !AL.fx.actif()));
   const b = $('#al-scorm-theme');
   if(b) b.onclick = async () => { const m=$('#al-th-msg'); m.textContent=t("Préparation du paquet…");
     try{ const packs=th.jeux.flatMap(j=>j.packs); download(`accounting-lab-theme-${th.id}-${AL.lang}-scorm.zip`, await AL.scormPackage(null, packs[0], 'theme', packs)); m.textContent=t("Paquet SCORM téléchargé : dépose-le tel quel dans Moodle (activité « Paquetage SCORM »)."); }

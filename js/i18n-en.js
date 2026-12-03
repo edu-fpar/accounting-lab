@@ -662,5 +662,6 @@ AL.addUI('en', {
  "Ordinateur portable": "Laptop",
  "1 100 €": "£950",
  "LA FARINE ! C'est du 601 ! 😱": "THE FLOUR! It's cost of sales! 😱",
- "18 000 € de bénéfice… et 400 € sur mon compte ?!": "£18,000 profit… and £400 in my account?!"
+ "18 000 € de bénéfice… et 400 € sur mon compte ?!": "£18,000 profit… and £400 in my account?!",
+ "Commencer par « {j} »": "Start with “{j}”"
 });

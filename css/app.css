@@ -695,3 +695,43 @@ fieldset.al-field legend{font-weight:700;padding:0 .3rem}
   .stk-score{left:auto;right:6%;bottom:6%}
   .stk-emo.e2{left:46%;bottom:2%;font-size:2.2rem}
 }
+
+/* =========================================================
+   Page d'un thème (2026-12-03) : bandeau aux couleurs du thème, jeux par famille, niveaux en pastilles
+   ========================================================= */
+.th-hero{position:relative;overflow:hidden;margin:.2rem 0 1.2rem;padding:1.4rem 2rem 1.8rem;border-radius:24px;background:var(--g);color:#fff;box-shadow:0 18px 44px rgba(20,30,60,.22)}
+.th-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.16) 1.4px,transparent 1.6px) 0 0/24px 24px;pointer-events:none}
+.th-hero > *{position:relative}
+.th-hero .th-emo{position:absolute;right:2.2rem;top:1.2rem;font-size:7rem}
+.th-hero .th-deco{font-size:2.4rem}.th-hero .th-deco.d1{right:11rem;top:1.4rem}.th-hero .th-deco.d2{right:1.6rem;top:auto;bottom:1.2rem;font-size:2rem}
+.th-back{display:inline-flex;align-items:center;gap:.3rem;margin-bottom:1.1rem;padding:.3rem .8rem .3rem .55rem;border-radius:999px;background:rgba(0,0,0,.18);color:#fff;text-decoration:none;font-weight:700;font-size:.88rem}
+.th-back:hover{background:rgba(0,0,0,.3)}
+.th-hero .th-kicker{font-size:.8rem}
+.th-hero h1{margin:0;font-size:clamp(1.8rem,4.2vw,3rem);line-height:1.05;font-weight:900;letter-spacing:-.02em;max-width:75%;text-shadow:0 3px 14px rgba(0,0,0,.22)}
+.th-lead{margin:.7rem 0 .9rem;max-width:52ch;color:rgba(255,255,255,.92)}
+.th-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.1rem}
+.th-chips span{padding:.2rem .7rem;border-radius:999px;background:rgba(255,255,255,.2);font-weight:700;font-size:.82rem}
+.th-start{text-decoration:none}
+/* cartes de jeux du thème : tout le haut est cliquable, titres lisibles en jour comme en nuit */
+.tg-card{display:flex;flex-direction:column;gap:.6rem}
+.tg-main{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:var(--text)}
+.tg-main h2{margin:0;font-size:1.1rem;line-height:1.2}
+.tg-main:hover h2{color:var(--accent)}
+.tg-txt{display:grid;gap:.15rem}
+.tg-dur{font-size:.78rem;color:var(--muted)}
+.tg-card p{margin:0;color:var(--muted);font-size:.93rem}
+.tg-card .niv-links{margin-top:auto;padding-top:.3rem}
+.niv-pill{display:inline-flex;align-items:center;gap:.25rem;padding:.25rem .75rem;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none;color:#fff;
+  background:var(--np,#2f5bea);box-shadow:0 3px 8px rgba(20,30,60,.15);transition:transform .15s}
+.niv-pill:hover{transform:translateY(-1px) scale(1.04)}
+.niv-pill.n1{--np:#16a34a}.niv-pill.n2{--np:#e08a00}.niv-pill.n3{--np:#d6336c}
+.th-scorm{margin-top:1.4rem}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.al-calme) .tg-card{animation:al-pop-in .45s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:calc(var(--i,0) * 60ms)}
+  html:not(.al-calme) .th-hero .th-emo{animation:al-float 5s ease-in-out infinite}
+}
+@media (max-width:700px){
+  .th-hero{padding:1.1rem 1.2rem 1.4rem;border-radius:20px}
+  .th-hero .th-emo{font-size:4.2rem;right:1rem;top:.8rem}.th-hero .th-deco{display:none}
+  .th-hero h1{max-width:100%;padding-right:3.5rem}
+}
